@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osvaldo's Reading Obby — Thunder Rose & Luz Sees the Light</title>
+  <!-- Tailwind CSS for responsive layout and utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Roblox-style chunky display) & Poppins (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --rbx-red: #E2231A;
+      --rbx-red-dark: #A6140D;
+      --rbx-cyan: #00A2FF;
+      --rbx-cyan-dark: #0073B8;
+      --rbx-green: #2ECC71;
+      --rbx-green-dark: #1E9450;
+      --rbx-yellow: #F1C40F;
+      --rbx-yellow-dark: #B79207;
+      --rbx-bg: #191B1F;
+      --rbx-panel: #23262D;
+      --rbx-card: #2B2F38;
+      --rbx-border: #3B404C;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--rbx-bg);
+      color: #F8FAFC;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.04) 2px, transparent 2px),
+        radial-gradient(rgba(0, 162, 255, 0.05) 2px, transparent 2px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Poppins', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Chunky 3D Roblox Tactile Buttons */
+    .rbx-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border-radius: 12px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .rbx-btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+    }
+    .rbx-btn:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+    .rbx-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .rbx-btn-red {
+      background-color: var(--rbx-red);
+      color: #FFFFFF;
+      border: 2px solid #FF5A52;
+      box-shadow: 0 5px 0 var(--rbx-red-dark);
+    }
+    .rbx-btn-red:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--rbx-red-dark);
+    }
+
+    .rbx-btn-cyan {
+      background-color: var(--rbx-cyan);
+      color: #FFFFFF;
+      border: 2px solid #5CC4FF;
+      box-shadow: 0 5px 0 var(--rbx-cyan-dark);
+    }
+    .rbx-btn-cyan:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--rbx-cyan-dark);
+    }
+
+    .rbx-btn-green {
+      background-color: var(--rbx-green);
+      color: #0F291A;
+      border: 2px solid #6EE7A0;
+      box-shadow: 0 5px 0 var(--rbx-green-dark);
+    }
+    .rbx-btn-green:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--rbx-green-dark);
+    }
+
+    .rbx-btn-yellow {
+      background-color: var(--rbx-yellow);
+      color: #1F1902;
+      border: 2px solid #F9DC6B;
+      box-shadow: 0 5px 0 var(--rbx-yellow-dark);
+    }
+    .rbx-btn-yellow:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--rbx-yellow-dark);
+    }
+
+    .rbx-btn-dark {
+      background-color: #343946;
+      color: #F8FAFC;
+      border: 2px solid #4B5263;
+      box-shadow: 0 4px 0 #1E2128;
+    }
+    .rbx-btn-dark:active:not(:disabled) {
+      box-shadow: 0 1px 0 #1E2128;
+    }
+
+    /* Roblox Card Containers */
+    .rbx-panel {
+      background-color: var(--rbx-panel);
+      border: 2px solid var(--rbx-border);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .rbx-subcard {
+      background-color: var(--rbx-card);
+      border: 2px solid var(--rbx-border);
+      border-radius: 14px;
+    }
+
+    /* Quiz Answer Option Tiles */
+    .quiz-option {
+      background-color: #2B2F38;
+      border: 2px solid #444B59;
+      box-shadow: 0 4px 0 #181A20;
+      border-radius: 14px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--rbx-cyan);
+      background-color: #313744;
+    }
+    .quiz-option:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #181A20;
+    }
+    .quiz-option.opt-correct {
+      background-color: rgba(46, 204, 113, 0.22);
+      border-color: var(--rbx-green);
+      box-shadow: 0 4px 0 var(--rbx-green-dark);
+    }
+    .quiz-option.opt-wrong {
+      background-color: rgba(226, 35, 26, 0.24);
+      border-color: var(--rbx-red);
+      box-shadow: 0 4px 0 var(--rbx-red-dark);
+    }
+
+    /* Custom Toast Notification */
+    #toast-msg {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="pb-12">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 bg-slate-900 border-2 border-[#00A2FF] text-white px-4 py-3 rounded-xl shadow-2xl font-medium text-sm max-w-xs"></div>
+
+  <!-- ROBLOX LOBBY HEADER -->
+  <header class="sticky top-0 z-40 bg-[#14161A]/95 backdrop-blur border-b-2 border-[#343946] px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Avatar Badge -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-[#E2231A] border-2 border-[#FF6B63] shadow-[0_4px_0_#9E130D] flex items-center justify-center font-display font-bold text-xl text-white">
+          O
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-lg sm:text-xl text-white">READING OBBY</span>
+            <span class="text-xs font-bold uppercase px-2 py-0.5 rounded-md bg-[#00A2FF]/20 text-[#5CC4FF] border border-[#00A2FF]/40">Grade 3</span>
+          </div>
+          <p class="text-xs text-slate-300 font-medium">Player: <strong class="text-[#F1C40F]">Osvaldo Matías Obregón</strong></p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Audio Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <button id="nav-briefing" onclick="switchMainMode('briefing')" class="rbx-btn rbx-btn-cyan px-3.5 py-2 text-sm">
+          <span>📚 Study Briefing</span>
+        </button>
+        <button id="nav-arena" onclick="switchMainMode('arena')" class="rbx-btn rbx-btn-green px-3.5 py-2 text-sm">
+          <span>🎮 Challenge Arena</span>
+        </button>
+        <button id="btn-mute" onclick="toggleMute()" class="rbx-btn rbx-btn-dark px-3 py-2 text-sm" title="Toggle Sound Effects">
+          <span id="mute-icon">🔊 SFX On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="max-w-6xl mx-auto px-4 pt-6">
+
+    <!-- ========================================================= -->
+    <!-- MODE 1: STUDY BRIEFING (PREP & AUDIO HUB)                 -->
+    <!-- ========================================================= -->
+    <section id="mode-briefing" class="space-y-6">
+      <!-- Intro Banner -->
+      <div class="rbx-panel p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-l-8 border-l-[#00A2FF]">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#00A2FF]/20 text-[#5CC4FF] mb-2">Step 1: Warm-Up &amp; Audio Prep</span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white">Study Briefing Hub</h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-1 max-w-2xl">
+            Read or listen to the story files, practice all 18 Word Bank words with pronunciation audio, and check the Tricky Trap Alerts before entering the Challenge Arena!
+          </p>
+        </div>
+        <button onclick="switchMainMode('arena')" class="rbx-btn rbx-btn-yellow px-5 py-3 text-base shrink-0">
+          <span>I'm Ready! Go to Arena &rarr;</span>
+        </button>
+      </div>
+
+      <!-- Sub-Navigation Tabs -->
+      <div class="flex flex-wrap gap-3">
+        <button id="tab-btn-stories" onclick="switchBriefingTab('stories')" class="rbx-btn rbx-btn-cyan px-4 py-2.5 text-sm sm:text-base">
+          📖 Tab A: Story Files (2)
+        </button>
+        <button id="tab-btn-wordbank" onclick="switchBriefingTab('wordbank')" class="rbx-btn rbx-btn-dark px-4 py-2.5 text-sm sm:text-base">
+          🧠 Tab B: Word Bank (18 Words)
+        </button>
+        <button id="tab-btn-traps" onclick="switchBriefingTab('traps')" class="rbx-btn rbx-btn-dark px-4 py-2.5 text-sm sm:text-base">
+          ⚠️ Tab C: Tricky Trap Alerts (4)
+        </button>
+      </div>
+
+      <!-- TAB A: STORY FILES -->
+      <div id="briefing-tab-stories" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Story 1: Thunder Rose -->
+        <article class="rbx-panel p-5 sm:p-6 space-y-4 border-t-4 border-t-[#F1C40F]">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase px-2.5 py-1 rounded-md bg-[#F1C40F]/20 text-[#F1C40F]">Story 1 • Volume 2</span>
+              <h2 class="text-2xl font-bold text-white mt-1">Thunder Rose</h2>
+              <p class="text-sm text-slate-300">Author: <strong class="text-white">Jerdine Nolen</strong> • Illustrator: <strong class="text-white">Kadir Nelson</strong></p>
+            </div>
+            <button onclick="speakStorySummary('rose')" class="rbx-btn rbx-btn-yellow px-3.5 py-2 text-xs sm:text-sm">
+              🔊 Listen (Audio)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="rbx-subcard p-3">
+              <div class="text-xs font-bold uppercase text-[#F1C40F]">Genre</div>
+              <div class="font-semibold text-white mt-0.5">Tall Tale (Fiction)</div>
+              <div class="text-xs text-slate-400 mt-1">Uses funny, impossible exaggerations (hyperbole).</div>
+            </div>
+            <div class="rbx-subcard p-3">
+              <div class="text-xs font-bold uppercase text-[#F1C40F]">Setting</div>
+              <div class="font-semibold text-white mt-0.5">A Ranch on the Western Plains</div>
+              <div class="text-xs text-slate-400 mt-1">Texas, Chisholm Trail, Abilene &amp; Caldwell.</div>
+            </div>
+          </div>
+
+          <!-- Protagonist vs Supporting Box -->
+          <div class="rbx-subcard p-3.5 space-y-2 border-l-4 border-l-[#2ECC71]">
+            <div class="text-sm font-bold text-[#2ECC71]">⭐ Main Character (Write ONLY 1 name on test!):</div>
+            <p class="text-white font-semibold text-sm">Thunder Rose (Rose MacGruder)</p>
+            <div class="text-xs font-bold uppercase text-slate-400 pt-1">Other Characters (Supporting):</div>
+            <p class="text-slate-300 text-xs leading-relaxed">Ma (Millicent), Pa (Jackson), Doc Hollerday, Tater (the big lead steer), Outlaw Jesse Baines, Sheriff Weaver, Baby Barbara Jay.</p>
+          </div>
+
+          <!-- Narrator Box -->
+          <div class="rbx-subcard p-3.5 border-l-4 border-l-[#E2231A]">
+            <div class="text-sm font-bold text-[#FF7B75]">🎙️ Narrator: First Person</div>
+            <p class="text-xs text-slate-300 mt-1">
+              The storyteller begins with: <em>"<strong>I</strong> recall most vividly the night she came into this world."</em> Because the narrator uses the pronoun <strong>"I"</strong>, it is <strong>First Person</strong>!
+            </p>
+          </div>
+
+          <!-- Plot Sequence -->
+          <div class="rbx-subcard p-3.5 space-y-2 text-xs sm:text-sm">
+            <div class="font-bold text-[#5CC4FF] uppercase text-xs">Important Events (Beginning &rarr; Middle &rarr; End)</div>
+            <p><strong class="text-white">Beginning:</strong> Born during a huge storm, baby Rose grabs lightning, rolls it into a ball, lifts a whole cow to drink milk, and bends scrap iron into a thunderbolt named <em>Cole</em>.</p>
+            <p><strong class="text-white">Middle:</strong> Rose stops a stampeding herd, calms the lead bull <em>Tater</em> with her lullaby, invents barbed wire (<em>Barbara's Wire</em>), and ties up outlaw Jesse Baines.</p>
+            <p><strong class="text-white">End:</strong> During a dry drought, two tornadoes join together. Iron is not enough, so Rose sings her heart's lullaby song to calm the storm and bring gentle rain.</p>
+          </div>
+
+          <!-- Moral -->
+          <div class="bg-[#2ECC71]/15 border border-[#2ECC71]/40 rounded-xl p-3.5">
+            <div class="text-xs font-bold uppercase text-[#2ECC71]">💡 Message / Moral</div>
+            <p class="text-sm text-white font-medium mt-1">Love, kindness, and inner peace are stronger than anger or physical strength alone.</p>
+          </div>
+        </article>
+
+        <!-- Story 2: Luz Sees the Light -->
+        <article class="rbx-panel p-5 sm:p-6 space-y-4 border-t-4 border-t-[#2ECC71]">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase px-2.5 py-1 rounded-md bg-[#2ECC71]/20 text-[#2ECC71]">Story 2 • Volume 2</span>
+              <h2 class="text-2xl font-bold text-white mt-1">Luz Sees the Light</h2>
+              <p class="text-sm text-slate-300">Author &amp; Illustrator: <strong class="text-white">Claudia Dávila</strong></p>
+            </div>
+            <button onclick="speakStorySummary('luz')" class="rbx-btn rbx-btn-green px-3.5 py-2 text-xs sm:text-sm">
+              🔊 Listen (Audio)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="rbx-subcard p-3">
+              <div class="text-xs font-bold uppercase text-[#2ECC71]">Genre</div>
+              <div class="font-semibold text-white mt-0.5">Graphic Novel / Realistic Fiction</div>
+              <div class="text-xs text-slate-400 mt-1">Told with comic panels, speech bubbles, and realistic events.</div>
+            </div>
+            <div class="rbx-subcard p-3">
+              <div class="text-xs font-bold uppercase text-[#2ECC71]">Setting</div>
+              <div class="font-semibold text-white mt-0.5">A City Neighborhood</div>
+              <div class="text-xs text-slate-400 mt-1">Luz's street and an abandoned lot turned into Friendship Park.</div>
+            </div>
+          </div>
+
+          <!-- Protagonist vs Supporting Box -->
+          <div class="rbx-subcard p-3.5 space-y-2 border-l-4 border-l-[#2ECC71]">
+            <div class="text-sm font-bold text-[#2ECC71]">⭐ Main Character (Write ONLY 1 name on test!):</div>
+            <p class="text-white font-semibold text-sm">Luz</p>
+            <div class="text-xs font-bold uppercase text-slate-400 pt-1">Other Characters (Supporting):</div>
+            <p class="text-slate-300 text-xs leading-relaxed">Robert (new friend), Anika, Luz's Mother, Luz's Grandmother (Abuela), Neighbor Gord, and Fofo (the cat).</p>
+          </div>
+
+          <!-- Narrator Box -->
+          <div class="rbx-subcard p-3.5 border-l-4 border-l-[#00A2FF]">
+            <div class="text-sm font-bold text-[#5CC4FF]">🎙️ Narrator: Third Person / Dialogue</div>
+            <p class="text-xs text-slate-300 mt-1">
+              An outside narrator tells the captions (<em>"THE GANG DISCUSSES THEIR ACTION PLAN..."</em>) while characters speak in speech bubbles.
+            </p>
+          </div>
+
+          <!-- Plot Sequence -->
+          <div class="rbx-subcard p-3.5 space-y-2 text-xs sm:text-sm">
+            <div class="font-bold text-[#5CC4FF] uppercase text-xs">Important Events (Beginning &rarr; Middle &rarr; End)</div>
+            <p><strong class="text-white">Beginning:</strong> Frequent blackouts and rising gas prices stop Luz from watching TV or buying sneakers at the mall. Neighbor Gord warns them to become more self-sufficient.</p>
+            <p><strong class="text-white">Middle:</strong> Luz decides to turn an abandoned, trash-filled lot into a green oasis. She tries cleaning alone, gets exhausted, and feels sad until Robert and Anika apologize and join her.</p>
+            <p><strong class="text-white">End:</strong> Together with neighbors, they plant trees, install benches, and turn old tires into planter boxes. On Car-Free Sunday, they celebrate at <em>Friendship Park</em>, and Robert gifts Luz custom sneakers.</p>
+          </div>
+
+          <!-- Moral -->
+          <div class="bg-[#00A2FF]/15 border border-[#00A2FF]/40 rounded-xl p-3.5">
+            <div class="text-xs font-bold uppercase text-[#5CC4FF]">💡 Message / Moral</div>
+            <p class="text-sm text-white font-medium mt-1">When a community works together, people can solve big problems, protect the Earth, and become self-sufficient.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB B: INTERACTIVE WORD BANK (18 WORDS) -->
+      <div id="briefing-tab-wordbank" class="hidden space-y-4">
+        <div class="rbx-panel p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-white">Master Word Bank (18 Key Vocabulary Words)</h2>
+            <p class="text-xs sm:text-sm text-slate-300">Click <strong>Pronounce</strong> to hear the word in English, or click <strong>Show Español</strong> if you need a quick meaning check.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="filterWordBank('all')" id="wb-filter-all" class="rbx-btn rbx-btn-cyan px-3 py-1.5 text-xs">All (18)</button>
+            <button onclick="filterWordBank('Thunder Rose')" id="wb-filter-rose" class="rbx-btn rbx-btn-dark px-3 py-1.5 text-xs">Thunder Rose (9)</button>
+            <button onclick="filterWordBank('Luz Sees the Light')" id="wb-filter-luz" class="rbx-btn rbx-btn-dark px-3 py-1.5 text-xs">Luz Sees the Light (9)</button>
+          </div>
+        </div>
+        <div id="wordbank-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- TAB C: TRICKY TRAP ALERTS -->
+      <div id="briefing-tab-traps" class="hidden space-y-4">
+        <div class="rbx-panel p-5 border-l-8 border-l-[#E2231A]">
+          <h2 class="text-xl sm:text-2xl font-bold text-white">⚠️ Tricky Trap Alerts — Exam Shield!</h2>
+          <p class="text-sm text-slate-300 mt-1">Teachers love putting these 4 tricky questions on the exam. Master them here so you never lose easy points!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Trap 1 -->
+          <div class="rbx-panel p-5 space-y-2 border-t-4 border-t-[#E2231A]">
+            <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-[#E2231A]/20 text-[#FF7B75]">Trap #1 • Narrator Point of View</span>
+            <h3 class="text-lg font-bold text-white">Thunder Rose is FIRST PERSON!</h3>
+            <p class="text-sm text-slate-300">
+              Even though the story is about Rose, the storyteller starts by saying: <em>"<strong>I</strong> recall most vividly..."</em> and <em>"<strong>I</strong> believe..."</em>
+            </p>
+            <div class="rbx-subcard p-3 text-xs text-[#2ECC71] font-semibold">
+              Rule: Pronoun "I" = First Person Narrator!
+            </div>
+          </div>
+
+          <!-- Trap 2 -->
+          <div class="rbx-panel p-5 space-y-2 border-t-4 border-t-[#F1C40F]">
+            <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-[#F1C40F]/20 text-[#F1C40F]">Trap #2 • Character Boxes</span>
+            <h3 class="text-lg font-bold text-white">Main Character = ONLY 1 Name!</h3>
+            <p class="text-sm text-slate-300">
+              Never list 4 people under "Main Character". Put ONLY the single hero there, and put everyone else under "Other Characters".
+            </p>
+            <div class="rbx-subcard p-3 text-xs text-[#2ECC71] font-semibold">
+              Thunder Rose &rarr; Main: Thunder Rose | Others: Ma, Pa, Doc Hollerday, Tater<br/>
+              Luz Sees the Light &rarr; Main: Luz | Others: Robert, Anika, Mom, Gord
+            </div>
+          </div>
+
+          <!-- Trap 3 -->
+          <div class="rbx-panel p-5 space-y-2 border-t-4 border-t-[#00A2FF]">
+            <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-[#00A2FF]/20 text-[#5CC4FF]">Trap #3 • Author Spelling</span>
+            <h3 class="text-lg font-bold text-white">Spell Both Authors Correctly!</h3>
+            <p class="text-sm text-slate-300">
+              Don't mix up the author and the illustrator, and remember first + last names with capital letters.
+            </p>
+            <div class="rbx-subcard p-3 text-xs text-[#2ECC71] font-semibold">
+              Thunder Rose &rarr; Jerdine Nolen (Illustrator: Kadir Nelson)<br/>
+              Luz Sees the Light &rarr; Claudia Dávila
+            </div>
+          </div>
+
+          <!-- Trap 4 -->
+          <div class="rbx-panel p-5 space-y-2 border-t-4 border-t-[#2ECC71]">
+            <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-[#2ECC71]/20 text-[#2ECC71]">Trap #4 • Genre Comparison</span>
+            <h3 class="text-lg font-bold text-white">Tall Tale vs. Graphic Novel</h3>
+            <p class="text-sm text-slate-300">
+              Both stories have brave heroes, but they belong to completely different genres!
+            </p>
+            <div class="rbx-subcard p-3 text-xs text-[#2ECC71] font-semibold">
+              Thunder Rose = Tall Tale (superhuman exaggeration)<br/>
+              Luz Sees the Light = Graphic Novel / Realistic Fiction (comic panels)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: ROBLOX CHALLENGE ARENA                            -->
+    <!-- ========================================================= -->
+    <section id="mode-arena" class="hidden space-y-6">
+
+      <!-- LEVEL SELECTOR LOBBY -->
+      <div id="arena-lobby" class="space-y-6">
+        <div class="rbx-panel p-5 sm:p-6 border-l-8 border-l-[#2ECC71]">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#2ECC71]/20 text-[#2ECC71] mb-2">Step 2: Roblox Challenge Arena</span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white">Choose Your Obby Stage</h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-1">
+            Each stage is scored strictly out of <strong>100 points</strong>. Use the <strong>🔊 Listen</strong> button and the <strong>💡 Understand the Question</strong> helper whenever you need support!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Level 1 Card -->
+          <div class="rbx-panel p-5 flex flex-col justify-between border-t-4 border-t-[#2ECC71]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-[#2ECC71]/20 text-[#2ECC71]">Level 1 • Warm-Up</span>
+                <span id="best-lvl-1" class="text-xs font-bold text-[#F1C40F]">Best: -- / 100</span>
+              </div>
+              <h2 class="text-2xl font-bold text-white">Rookie Checkpoint</h2>
+              <p class="text-sm text-slate-300">10 direct questions &times; 10 points = <strong>100 pts</strong>. Build confidence with core vocabulary, authors, and story facts.</p>
+            </div>
+            <button onclick="startLevel(1)" class="rbx-btn rbx-btn-green w-full py-3 mt-6 text-base">
+              ▶ Play Level 1
+            </button>
+          </div>
+
+          <!-- Level 2 Card -->
+          <div class="rbx-panel p-5 flex flex-col justify-between border-t-4 border-t-[#00A2FF]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-[#00A2FF]/20 text-[#5CC4FF]">Level 2 • Exam Shield</span>
+                <span id="best-lvl-2" class="text-xs font-bold text-[#F1C40F]">Best: -- / 100</span>
+              </div>
+              <h2 class="text-2xl font-bold text-white">Pro Grinding</h2>
+              <p class="text-sm text-slate-300">20 questions &times; 5 points = <strong>100 pts</strong>. Master tricky traps, First Person narrator, Main vs. Other characters, and plot order.</p>
+            </div>
+            <button onclick="startLevel(2)" class="rbx-btn rbx-btn-cyan w-full py-3 mt-6 text-base">
+              ▶ Play Level 2
+            </button>
+          </div>
+
+          <!-- Level 3 Card -->
+          <div class="rbx-panel p-5 flex flex-col justify-between border-t-4 border-t-[#E2231A]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-[#E2231A]/20 text-[#FF7B75]">Level 3 • Deep Analysis</span>
+                <span id="best-lvl-3" class="text-xs font-bold text-[#F1C40F]">Best: -- / 100</span>
+              </div>
+              <h2 class="text-2xl font-bold text-white">Master Boss Battle</h2>
+              <p class="text-sm text-slate-300">5 critical-thinking questions &times; 20 points = <strong>100 pts</strong>. Cause-and-effect, character motivation, and story themes.</p>
+            </div>
+            <button onclick="startLevel(3)" class="rbx-btn rbx-btn-red w-full py-3 mt-6 text-base">
+              ▶ Play Level 3
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVE QUIZ VIEW -->
+      <div id="arena-quiz" class="hidden max-w-3xl mx-auto space-y-5">
+        <!-- Top HUD Bar -->
+        <div class="rbx-panel p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="exitToLobby()" class="rbx-btn rbx-btn-dark px-3 py-1.5 text-xs">&larr; Lobby</button>
+            <div>
+              <div id="quiz-level-label" class="font-display font-bold text-base sm:text-lg text-[#5CC4FF]">Level 1: Rookie Checkpoint</div>
+              <div id="quiz-progress-text" class="text-xs text-slate-300">Question 1 of 10</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-[#14161A] border border-[#3B404C] px-3 py-1.5 rounded-xl text-center">
+              <span class="text-[11px] uppercase text-slate-400 block font-bold">Streak</span>
+              <span id="quiz-streak" class="font-display font-bold text-[#2ECC71] text-base">0 🔥</span>
+            </div>
+            <div class="bg-[#14161A] border border-[#3B404C] px-3.5 py-1.5 rounded-xl text-center">
+              <span class="text-[11px] uppercase text-slate-400 block font-bold">Score</span>
+              <span id="quiz-score" class="font-display font-bold text-[#F1C40F] text-base">0 / 100</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3 bg-[#14161A] rounded-full overflow-hidden border border-[#3B404C]">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#00A2FF] to-[#2ECC71] transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="rbx-panel p-5 sm:p-7 space-y-5">
+          <!-- Question Action Helpers (Audio + Bilingual Breakdown) -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="quiz-tag" class="text-xs font-bold uppercase px-2.5 py-1 rounded-md bg-[#00A2FF]/20 text-[#5CC4FF]">Vocabulary</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="speakCurrentQuestion()" class="rbx-btn rbx-btn-yellow px-3 py-1.5 text-xs">
+                🔊 Listen
+              </button>
+              <button onclick="toggleQuestionHelper()" class="rbx-btn rbx-btn-cyan px-3 py-1.5 text-xs">
+                💡 Understand the Question / Entender la pregunta
+              </button>
+            </div>
+          </div>
+
+          <!-- Anti-Frustration Bilingual Helper Drawer (Zero Answer Spoilers) -->
+          <div id="question-helper-box" class="hidden rbx-subcard p-4 border-l-4 border-l-[#00A2FF] space-y-2 text-sm">
+            <div>
+              <span class="text-xs font-bold uppercase text-[#5CC4FF]">Simple English Breakdown:</span>
+              <p id="helper-simple-en" class="text-white font-medium mt-0.5"></p>
+            </div>
+            <div class="pt-1 border-t border-slate-700">
+              <span class="text-xs font-bold uppercase text-[#F1C40F]">Traducción al Español (Pregunta):</span>
+              <p id="helper-es" class="text-slate-200 mt-0.5"></p>
+            </div>
+          </div>
+
+          <!-- Main Question Text -->
+          <h2 id="quiz-question-text" class="text-xl sm:text-2xl font-bold text-white leading-snug">
+            Question text appears here...
+          </h2>
+
+          <!-- Answer Choices -->
+          <div id="quiz-options-container" class="space-y-3"></div>
+
+          <!-- Immediate Feedback Banner -->
+          <div id="quiz-feedback" class="hidden rounded-xl p-4 text-sm leading-relaxed"></div>
+
+          <!-- Next Button -->
+          <div id="quiz-next-wrap" class="hidden pt-2">
+            <button id="quiz-next-btn" onclick="handleNextQuestion()" class="rbx-btn rbx-btn-green w-full py-3.5 text-base">
+              Next Question &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS & CERTIFICATE SCREEN -->
+      <div id="arena-results" class="hidden max-w-4xl mx-auto space-y-6">
+        <div class="rbx-panel p-6 sm:p-8 text-center space-y-4 border-t-4 border-t-[#F1C40F]">
+          <span id="res-rank-badge" class="inline-block text-xs sm:text-sm font-bold uppercase tracking-wider px-4 py-1.5 rounded-full bg-[#F1C40F]/20 text-[#F1C40F] border border-[#F1C40F]/50">
+            🏆 LEGENDARY STORY MASTER
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-bold text-white">Stage Complete, Osvaldo!</h1>
+
+          <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-2">
+            <div class="rbx-subcard p-3">
+              <div class="text-xs uppercase text-slate-400 font-bold">Final Score</div>
+              <div id="res-score" class="font-display text-2xl sm:text-3xl font-bold text-[#F1C40F]">100 / 100</div>
+            </div>
+            <div class="rbx-subcard p-3">
+              <div class="text-xs uppercase text-slate-400 font-bold">Accuracy</div>
+              <div id="res-accuracy" class="font-display text-2xl sm:text-3xl font-bold text-[#2ECC71]">100%</div>
+            </div>
+            <div class="rbx-subcard p-3">
+              <div class="text-xs uppercase text-slate-400 font-bold">Studs Earned</div>
+              <div id="res-studs" class="font-display text-2xl sm:text-3xl font-bold text-[#00A2FF]">+500</div>
+            </div>
+          </div>
+
+          <!-- HTML5 Canvas Achievement Certificate (800x500) -->
+          <div class="pt-4 flex justify-center">
+            <div class="w-full max-w-[800px] rounded-2xl overflow-hidden border-4 border-[#F1C40F] shadow-2xl bg-[#14161A]">
+              <canvas id="certificate-canvas" width="800" height="500" class="w-full h-auto block"></canvas>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+            <button onclick="downloadCertificate()" class="rbx-btn rbx-btn-yellow px-5 py-3 text-sm sm:text-base">
+              ⬇️ Download Certificate (PNG)
+            </button>
+            <button onclick="shareScoreWithParents()" class="rbx-btn rbx-btn-cyan px-5 py-3 text-sm sm:text-base">
+              📤 Share Score with Parents
+            </button>
+            <button onclick="exitToLobby()" class="rbx-btn rbx-btn-green px-5 py-3 text-sm sm:text-base">
+              🎮 Choose Another Level
+            </button>
+          </div>
+        </div>
+
+        <!-- Missed Questions Review Box -->
+        <div id="res-missed-panel" class="rbx-panel p-5 sm:p-6 space-y-3">
+          <h3 class="text-lg font-bold text-white">📋 Stage Battle Log</h3>
+          <div id="res-missed-list" class="space-y-2.5 text-sm"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       1. PROCEDURAL WEB AUDIO ENGINE (NO EXTERNAL MP3s NEEDED)
+       ===================================================================== */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (isMuted) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(260, now + 0.06);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'correct') {
+          const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+          notes.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.07);
+            gain.gain.setValueAtTime(0.16, now + i * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.07);
+            osc.stop(now + i * 0.07 + 0.22);
+          });
+        } else if (type === 'wrong') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(170, now);
+          osc.frequency.linearRampToValueAtTime(125, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+          const times = [0, 0.1, 0.2, 0.32, 0.48, 0.62];
+          notes.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + times[i]);
+            gain.gain.setValueAtTime(0.2, now + times[i]);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + times[i] + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + times[i]);
+            osc.stop(now + times[i] + 0.35);
+          });
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('mute-icon').textContent = isMuted ? '🔇 SFX Off' : '🔊 SFX On';
+      if (!isMuted) playSound('click');
+    }
+
+    /* =====================================================================
+       2. TEXT-TO-SPEECH (WEB SPEECH API) FOR ENGLISH LISTENING SUPPORT
+       ===================================================================== */
+    function speakText(text, rate = 0.94) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio speech is not supported on this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      utter.pitch = 1.02;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakStorySummary(storyKey) {
+      playSound('click');
+      if (storyKey === 'rose') {
+        speakText(
+          "Story 1: Thunder Rose, written by Jerdine Nolen and illustrated by Kadir Nelson. Genre: Tall Tale. Main Character: Thunder Rose. Other Characters: Ma, Pa, Doc Hollerday, Tater the steer, and outlaw Jesse Baines. Narrator: First Person, because the narrator says I recall most vividly. Message: Love, kindness, and inner peace are stronger than anger or physical strength alone."
+        );
+      } else {
+        speakText(
+          "Story 2: Luz Sees the Light, written by Claudia Davila. Genre: Graphic Novel and Realistic Fiction. Main Character: Luz. Other Characters: Robert, Anika, Luz's Mother, Grandmother, and neighbor Gord. Setting: A city neighborhood and Friendship Park. Message: When a community works together, people can solve big problems, protect the Earth, and become self-sufficient."
+        );
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    /* =====================================================================
+       3. STUDY BRIEFING DATA: 18 KEY WORD BANK WORDS
+       ===================================================================== */
+    const wordBankData = [
+      { word: "recall", story: "Thunder Rose", def: "To tell about something you remember from the past.", ex: "I recall most vividly the night Thunder Rose was born.", es: "Recordar / relatar algo de memoria" },
+      { word: "vividly", story: "Thunder Rose", def: "In a way that shows a clear, detailed picture in your mind.", ex: "The narrator remembers the stormy night vividly.", es: "Vívida o claramente (con mucho detalle)" },
+      { word: "accentuated", story: "Thunder Rose", def: "Had special attention drawn to it; made more noticeable.", ex: "Holding lightning accentuated Rose's amazing power.", es: "Acentuado / resaltado" },
+      { word: "partial", story: "Thunder Rose", def: "Preferring or liking something more than other things.", ex: "Baby Rose said she was partial to the name Rose.", es: "Tener preferencia o inclinación por algo" },
+      { word: "splendor", story: "Thunder Rose", def: "Great beauty or a magnificent, wonderful appearance.", ex: "Ma and Pa looked at their baby in watchful splendor.", es: "Esplendor / gran belleza" },
+      { word: "resourceful", story: "Thunder Rose", def: "Good at solving problems quickly and cleverly.", ex: "Rose was resourceful when she bent scrap iron into tools.", es: "Ingenioso / recursivo para resolver problemas" },
+      { word: "disposition", story: "Thunder Rose", def: "The natural way a person tends to act or feel (personality).", ex: "Rose had the sweetest disposition, even though she was super strong.", es: "Carácter / temperamento / actitud" },
+      { word: "commendable", story: "Thunder Rose", def: "Done so well that it earns praise from others.", ex: "At age five, Rose did a commendable job staking the fence.", es: "Elogiable / digno de felicitación" },
+      { word: "devastation", story: "Thunder Rose", def: "Terrible damage or complete destruction.", ex: "The tornadoes threatened the town with terrible devastation.", es: "Devastación / destrucción total" },
+      { word: "chores", story: "Thunder Rose", def: "Everyday jobs or tasks done around a home or farm.", ex: "Rose hummed a sweet tune while doing her ranch chores.", es: "Quehaceres / tareas diarias" },
+      { word: "frequent", story: "Luz Sees the Light", def: "Happening often, many times.", ex: "Frequent blackouts turned off the TV and air conditioning.", es: "Frecuente (que pasa a menudo)" },
+      { word: "sufficient", story: "Luz Sees the Light", def: "Just what is needed and no more (enough).", ex: "Gord warned them to become more self-sufficient.", es: "Suficiente / autosuficiente" },
+      { word: "oasis", story: "Luz Sees the Light", def: "A relaxing, peaceful green spot in an unpleasant area.", ex: "Luz turned the garbage lot into a green oasis in the city.", es: "Oasis (lugar verde y agradable)" },
+      { word: "permission", story: "Luz Sees the Light", def: "When someone in charge allows you to do what you asked.", ex: "Luz wanted to apply for permission from the city to use the lot.", es: "Permiso / autorización" },
+      { word: "installing", story: "Luz Sees the Light", def: "Setting something up so it is ready to use.", ex: "Neighbors helped by installing park benches and planting trees.", es: "Instalando / colocando" },
+      { word: "abandoned", story: "Luz Sees the Light", def: "No longer cared for or used; left empty.", ex: "The abandoned lot on the corner was full of trash.", es: "Abandonado / descuidado" },
+      { word: "outage", story: "Luz Sees the Light", def: "A temporary loss of electrical power (blackout).", ex: "During a power outage, the neighborhood had no electricity.", es: "Apagón / corte de energía" },
+      { word: "neighborhood", story: "Luz Sees the Light", def: "The area and community of people living near each other.", ex: "Friendship Park brought the whole neighborhood together.", es: "Vecindario / barrio" }
+    ];
+
+    function renderWordBank(filter = 'all') {
+      const grid = document.getElementById('wordbank-grid');
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? wordBankData : wordBankData.filter(w => w.story === filter);
+
+      filtered.forEach((item, index) => {
+        const badgeColor = item.story === 'Thunder Rose'
+          ? 'bg-[#F1C40F]/20 text-[#F1C40F]'
+          : 'bg-[#2ECC71]/20 text-[#2ECC71]';
+
+        const card = document.createElement('div');
+        card.className = 'rbx-panel p-4 flex flex-col justify-between space-y-3';
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${item.story}</span>
+              <button onclick="playSound('click'); speakText('${item.word}. ${item.def.replace(/'/g, "\\'")}')" class="rbx-btn rbx-btn-yellow px-2.5 py-1 text-xs">
+                🔊 Pronounce
+              </button>
+            </div>
+            <h3 class="text-xl font-bold text-white">${item.word}</h3>
+            <p class="text-sm text-slate-200 leading-snug">${item.def}</p>
+            <p class="text-xs text-slate-400 italic">"${item.ex}"</p>
+          </div>
+          <div class="pt-2 border-t border-slate-700/80">
+            <button onclick="toggleWordEs('es-${index}', this)" class="text-xs font-bold text-[#5CC4FF] hover:underline cursor-pointer">
+              🌐 Show Español
+            </button>
+            <p id="es-${index}" class="hidden text-xs font-semibold text-[#F1C40F] mt-1">🇪🇸 ${item.es}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterWordBank(filter) {
+      playSound('click');
+      ['all', 'rose', 'luz'].forEach(key => {
+        const btn = document.getElementById('wb-filter-' + key);
+        btn.classList.remove('rbx-btn-cyan');
+        btn.classList.add('rbx-btn-dark');
+      });
+      const activeKey = filter === 'all' ? 'all' : (filter === 'Thunder Rose' ? 'rose' : 'luz');
+      const activeBtn = document.getElementById('wb-filter-' + activeKey);
+      activeBtn.classList.remove('rbx-btn-dark');
+      activeBtn.classList.add('rbx-btn-cyan');
+      renderWordBank(filter);
+    }
+
+    function toggleWordEs(id, btn) {
+      playSound('click');
+      const el = document.getElementById(id);
+      const isHidden = el.classList.contains('hidden');
+      el.classList.toggle('hidden');
+      btn.textContent = isHidden ? '🌐 Hide Español' : '🌐 Show Español';
+    }
+
+    /* =====================================================================
+       4. NAVIGATION BETWEEN MODES & TABS
+       ===================================================================== */
+    function switchMainMode(mode) {
+      playSound('click');
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      const briefing = document.getElementById('mode-briefing');
+      const arena = document.getElementById('mode-arena');
+
+      if (mode === 'briefing') {
+        briefing.classList.remove('hidden');
+        arena.classList.add('hidden');
+      } else {
+        briefing.classList.add('hidden');
+        arena.classList.remove('hidden');
+        exitToLobby(true);
+      }
+    }
+
+    function switchBriefingTab(tab) {
+      playSound('click');
+      ['stories', 'wordbank', 'traps'].forEach(t => {
+        document.getElementById('briefing-tab-' + t).classList.add('hidden');
+        const btn = document.getElementById('tab-btn-' + t);
+        btn.classList.remove('rbx-btn-cyan');
+        btn.classList.add('rbx-btn-dark');
+      });
+      document.getElementById('briefing-tab-' + tab).classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-btn-' + tab);
+      activeBtn.classList.remove('rbx-btn-dark');
+      activeBtn.classList.add('rbx-btn-cyan');
+    }
+
+    /* =====================================================================
+       5. CHALLENGE ARENA QUESTION BANKS (STRICTLY 100 PTS PER LEVEL)
+          - Level 1: 10 questions x 10 pts = 100 pts
+          - Level 2: 20 questions x 5 pts  = 100 pts
+          - Level 3: 5 questions  x 20 pts = 100 pts
+       ===================================================================== */
+    const quizLevels = {
+      1: {
+        name: "Level 1: Rookie Checkpoint",
+        pointsPerQ: 10,
+        questions: [
+          {
+            tag: "Author Check",
+            q: "Who is the author of the story 'Thunder Rose'?",
+            simpleEn: "Pick the name of the writer who wrote 'Thunder Rose'.",
+            es: "¿Quién es la autora de la historia 'Thunder Rose'?",
+            opts: ["Jerdine Nolen", "Claudia Dávila", "Doc Hollerday"],
+            ans: 0,
+            exp: "Awesome! Jerdine Nolen wrote 'Thunder Rose' (and Kadir Nelson illustrated it)."
+          },
+          {
+            tag: "Author Check",
+            q: "Who is the author of 'Luz Sees the Light'?",
+            simpleEn: "Pick the name of the writer who created 'Luz Sees the Light'.",
+            es: "¿Quién es la autora de 'Luz Sees the Light'?",
+            opts: ["Jerdine Nolen", "Claudia Dávila", "Sheriff Weaver"],
+            ans: 1,
+            exp: "Spot on! Claudia Dávila wrote and illustrated 'Luz Sees the Light'."
+          },
+          {
+            tag: "Word Bank",
+            q: "What does the vocabulary word 'frequent' mean?",
+            simpleEn: "Choose the correct definition for the word 'frequent'.",
+            es: "¿Qué significa la palabra de vocabulario 'frequent'?",
+            opts: ["Happening often", "Never happening", "Very expensive"],
+            ans: 0,
+            exp: "Great job! 'Frequent' means happening often—like the frequent blackouts in Luz's neighborhood."
+          },
+          {
+            tag: "Word Bank",
+            q: "An 'abandoned' lot in the city is a place that is...",
+            simpleEn: "What does 'abandoned' mean when describing the empty lot?",
+            es: "Un lote 'abandoned' en la ciudad es un lugar que está...",
+            opts: ["no longer cared for or used", "full of brand-new swings", "guarded by a sheriff"],
+            ans: 0,
+            exp: "Correct! 'Abandoned' means left empty and no longer cared for or used."
+          },
+          {
+            tag: "Word Bank",
+            q: "What is an 'oasis' in 'Luz Sees the Light'?",
+            simpleEn: "Choose what the word 'oasis' describes.",
+            es: "¿Qué es un 'oasis' en la historia 'Luz Sees the Light'?",
+            opts: ["A relaxing, peaceful green spot in an unpleasant area", "A giant shopping mall", "A loud thunderstorm"],
+            ans: 0,
+            exp: "Yes! Luz wanted to turn an ugly gravel lot into a peaceful green oasis."
+          },
+          {
+            tag: "Story Facts",
+            q: "What did Thunder Rose name her black iron thunderbolt?",
+            simpleEn: "Pick the name Rose gave to the iron lightning bolt she made.",
+            es: "¿Cómo llamó Thunder Rose a su rayo de hierro negro?",
+            opts: ["Cole", "Tater", "Fofo"],
+            ans: 0,
+            exp: "Nailed it! Rose shaped a piece of scrap iron into a black thunderbolt and named it Cole."
+          },
+          {
+            tag: "Word Bank",
+            q: "When Luz's neighborhood has a power 'outage', what happens?",
+            simpleEn: "What happens during an 'outage'?",
+            es: "Cuando el vecindario de Luz tiene un 'outage', ¿qué sucede?",
+            opts: ["There is no electricity (a blackout)", "It starts snowing indoors", "Everyone gets free sneakers"],
+            ans: 0,
+            exp: "Correct! A power outage (blackout) means the electricity goes out."
+          },
+          {
+            tag: "Story Facts",
+            q: "What did Luz and her neighbors name their new community park?",
+            simpleEn: "Pick the final name of the park they built together.",
+            es: "¿Cómo llamaron Luz y sus vecinos al nuevo parque comunitario?",
+            opts: ["Friendship Park", "Thunder Ranch", "Abilene Plaza"],
+            ans: 0,
+            exp: "Yes! The sign at the celebration says 'FRIENDSHIP PARK'."
+          },
+          {
+            tag: "Word Bank",
+            q: "Rose was 'resourceful' because she was good at...",
+            simpleEn: "What does it mean that Rose was 'resourceful'?",
+            es: "Rose era 'resourceful' porque era buena para...",
+            opts: ["solving problems quickly and cleverly", "sleeping all day long", "hiding from storms"],
+            ans: 0,
+            exp: "Awesome! 'Resourceful' means being clever and good at solving problems quickly."
+          },
+          {
+            tag: "Story Facts",
+            q: "Who are Luz's two friends who help her build the park?",
+            simpleEn: "Choose the names of Luz's two friends.",
+            es: "¿Quiénes son los dos amigos de Luz que la ayudan a construir el parque?",
+            opts: ["Robert and Anika", "Jesse Baines and Gord", "Ma and Pa MacGruder"],
+            ans: 0,
+            exp: "Victory! Robert and Anika apologized and helped Luz turn the lot into a park."
+          }
+        ]
+      },
+
+      2: {
+        name: "Level 2: Pro Grinding",
+        pointsPerQ: 5,
+        questions: [
+          {
+            tag: "⚠️ Tricky Trap",
+            q: "TRICKY TRAP: What type of narrator tells 'Thunder Rose'?",
+            simpleEn: "Look at the first sentence: 'I recall most vividly...' Which point of view uses 'I'?",
+            es: "TRAMPA: ¿Qué tipo de narrador cuenta 'Thunder Rose'? Fíjate en la frase: 'I recall most vividly...'",
+            opts: ["First Person", "Third Person", "No Narrator"],
+            ans: 0,
+            exp: "Trap dodged! Because the storyteller says 'I recall...' and 'I believe...', the exam classifies it as First Person."
+          },
+          {
+            tag: "⚠️ Tricky Trap",
+            q: "TRICKY TRAP: On the test, what should you write for 'Main Character' in Thunder Rose?",
+            simpleEn: "Remember: Main Character means ONLY the single hero of the story.",
+            es: "TRAMPA: En el examen, ¿qué debes escribir en 'Main Character' para Thunder Rose?",
+            opts: ["Thunder Rose (ONLY 1 name)", "Thunder Rose, Ma, Pa, Doc Hollerday, and Tater", "Tater the Steer"],
+            ans: 0,
+            exp: "Boom! Write ONLY 'Thunder Rose' under Main Character, and list everyone else under Other Characters."
+          },
+          {
+            tag: "⚠️ Tricky Trap",
+            q: "TRICKY TRAP: What should you write for 'Main Character' in Luz Sees the Light?",
+            simpleEn: "Pick ONLY the single hero of 'Luz Sees the Light'.",
+            es: "TRAMPA: ¿Qué debes escribir en 'Main Character' para 'Luz Sees the Light'?",
+            opts: ["Luz (ONLY 1 name)", "Luz, Robert, Anika, and Mom", "Neighbor Gord"],
+            ans: 0,
+            exp: "Locked in! Main Character = Luz (just one name!). Robert, Anika, Mom, and Gord are Other Characters."
+          },
+          {
+            tag: "Genre Check",
+            q: "What is the genre of 'Thunder Rose'?",
+            simpleEn: "Which genre has impossible, funny exaggerations like lifting a whole cow?",
+            es: "¿Cuál es el género literario de 'Thunder Rose'?",
+            opts: ["Tall Tale", "Graphic Novel", "Biography"],
+            ans: 0,
+            exp: "Correct! 'Thunder Rose' is a Tall Tale filled with superhuman exaggerations."
+          },
+          {
+            tag: "Genre Check",
+            q: "What is the genre of 'Luz Sees the Light'?",
+            simpleEn: "Which genre uses comic panels and speech bubbles to tell a realistic story?",
+            es: "¿Cuál es el género literario de 'Luz Sees the Light'?",
+            opts: ["Graphic Novel / Realistic Fiction", "Tall Tale", "Fairy Tale"],
+            ans: 0,
+            exp: "Yes! 'Luz Sees the Light' is a Graphic Novel (and Realistic Fiction)."
+          },
+          {
+            tag: "Word Bank",
+            q: "What does the word 'devastation' mean?",
+            simpleEn: "Pick the meaning of 'devastation'.",
+            es: "¿Qué significa la palabra 'devastation'?",
+            opts: ["Terrible damage or complete destruction", "A sweet lullaby song", "A gentle rain shower"],
+            ans: 0,
+            exp: "Spot on! 'Devastation' means terrible damage or complete destruction."
+          },
+          {
+            tag: "Word Bank",
+            q: "If you are 'partial' to something, you...",
+            simpleEn: "What does it mean when baby Rose says she is 'partial' to the name Rose?",
+            es: "Si eres 'partial' a algo, tú...",
+            opts: ["prefer it more than other things", "are afraid of it", "cannot remember it"],
+            ans: 0,
+            exp: "Great! Being 'partial' to something means liking or preferring it more than other things."
+          },
+          {
+            tag: "Word Bank",
+            q: "At age five, Rose did a 'commendable' job staking the fence. What does 'commendable' mean?",
+            simpleEn: "Choose the meaning of 'commendable'.",
+            es: "A los cinco años, Rose hizo un trabajo 'commendable'. ¿Qué significa 'commendable'?",
+            opts: ["Done so well that it earns praise", "Careless and messy", "Very slow and tiring"],
+            ans: 0,
+            exp: "Yes! 'Commendable' means worthy of praise."
+          },
+          {
+            tag: "Word Bank",
+            q: "What does 'sufficient' mean in the phrase 'self-sufficient'?",
+            simpleEn: "Choose the meaning of 'sufficient'.",
+            es: "¿Qué significa 'sufficient' en la frase 'self-sufficient'?",
+            opts: ["Just what is needed and no more (enough)", "Buying everything at the mall", "Wasting electricity"],
+            ans: 0,
+            exp: "Correct! 'Sufficient' means just what is needed—having enough on your own."
+          },
+          {
+            tag: "Word Bank",
+            q: "Before building the park, why did Luz want to contact the city for 'permission'?",
+            simpleEn: "What does 'permission' mean?",
+            es: "Antes de construir el parque, ¿por qué Luz quería pedir 'permission' a la ciudad?",
+            opts: ["So someone in charge would allow them to use the lot", "To buy a new tractor", "To ask for a power outage"],
+            ans: 0,
+            exp: "Right! 'Permission' means getting approval from someone in charge."
+          },
+          {
+            tag: "Word Bank",
+            q: "In the action plan, 'installing' park benches means...",
+            simpleEn: "What does 'installing' mean?",
+            es: "En el plan de acción, 'installing' bancas de parque significa...",
+            opts: ["setting them up so they are ready to use", "throwing them in the trash", "painting them black"],
+            ans: 0,
+            exp: "Yes! 'Installing' means setting something up so it is ready to use."
+          },
+          {
+            tag: "Tall Tale Analysis",
+            q: "Which detail proves 'Thunder Rose' is a Tall Tale with hyperbole (exaggeration)?",
+            simpleEn: "Pick the event that could NEVER happen in real life.",
+            es: "¿Qué detalle demuestra que 'Thunder Rose' es un 'Tall Tale' con exageración?",
+            opts: ["Newborn Rose rolled lightning into a ball and lifted a whole cow.", "Rose helped her parents sort cattle.", "Rose blushed when her mother praised her."],
+            ans: 0,
+            exp: "Awesome! Lifting a cow as a newborn baby is classic Tall Tale exaggeration."
+          },
+          {
+            tag: "Plot Details",
+            q: "How did Thunder Rose invent barbed wire ('Barbara's Wire')?",
+            simpleEn: "Why did Rose twist the fence wire into a funny shape?",
+            es: "¿Cómo inventó Thunder Rose el alambre de púas ('Barbara's Wire')?",
+            opts: ["She twisted wire into a funny pattern to make baby Barbara Jay laugh.", "She bought it from Jesse Baines.", "A tornado twisted the wire for her."],
+            ans: 0,
+            exp: "Correct! She twisted the wire to entertain little Barbara Jay while staking the fence."
+          },
+          {
+            tag: "Plot Details",
+            q: "Who was Tater in 'Thunder Rose'?",
+            simpleEn: "Identify the character named Tater.",
+            es: "¿Quién era Tater en 'Thunder Rose'?",
+            opts: ["The big lead longhorn steer that Rose calmed with a lullaby", "The town doctor", "An outlaw who tried to steal cattle"],
+            ans: 0,
+            exp: "Yes! Rose named the huge lead steer Tater because potatoes were his favorite vegetable."
+          },
+          {
+            tag: "Sequence",
+            q: "What happened FIRST in 'Thunder Rose'?",
+            simpleEn: "Pick the event from the Beginning of 'Thunder Rose'.",
+            es: "¿Qué ocurrió PRIMERO en 'Thunder Rose'?",
+            opts: ["Baby Rose grabbed lightning during a storm and spoke to Doc Hollerday.", "Rose tied up outlaw Jesse Baines and his gang.", "Two tornadoes joined together during a drought."],
+            ans: 0,
+            exp: "Spot on! That happened on the very night Rose was born."
+          },
+          {
+            tag: "Sequence",
+            q: "What happened in the MIDDLE of 'Luz Sees the Light'?",
+            simpleEn: "Pick what happened after Luz decided to build the park, before Sunday's party.",
+            es: "¿Qué pasó en el MEDIO (Middle) de 'Luz Sees the Light'?",
+            opts: ["Luz tried cleaning alone, got tired, and then Robert and Anika joined to help.", "Luz bought expensive sneakers at the mall.", "Gord moved away from the city."],
+            ans: 0,
+            exp: "Correct! Cleaning alone was too hard, so teamwork saved the project."
+          },
+          {
+            tag: "Plot Details",
+            q: "How did the kids reuse the old tires found in the abandoned lot?",
+            simpleEn: "What did the old tires become in Friendship Park?",
+            es: "¿Cómo reutilizaron los niños las llantas viejas del lote abandonado?",
+            opts: ["They turned them into new planter boxes for trees and plants.", "They rolled them down the highway.", "They burned them for light."],
+            ans: 0,
+            exp: "Yes! Old tires became new planter boxes—great recycling!"
+          },
+          {
+            tag: "Setting Check",
+            q: "Where is the setting of 'Thunder Rose'?",
+            simpleEn: "Choose the main place where 'Thunder Rose' takes place.",
+            es: "¿Cuál es el escenario (Setting) de 'Thunder Rose'?",
+            opts: ["A ranch on the western plains / Texas", "A crowded subway station", "A tropical island"],
+            ans: 0,
+            exp: "Right! The story takes place on a ranch on the western plains and along the Chisholm Trail."
+          },
+          {
+            tag: "Word Bank",
+            q: "What does 'accentuated' mean in 'Thunder Rose'?",
+            simpleEn: "Choose the meaning of 'accentuated'.",
+            es: "¿Qué significa 'accentuated' en 'Thunder Rose'?",
+            opts: ["Had attention drawn to it; highlighted", "Hidden in the dark", "Broken into pieces"],
+            ans: 0,
+            exp: "Awesome! Holding lightning accentuated (highlighted) Rose's special power."
+          },
+          {
+            tag: "Word Bank",
+            q: "What are 'chores'?",
+            simpleEn: "Pick the best definition for 'chores'.",
+            es: "¿Qué son los 'chores'?",
+            opts: ["Everyday jobs or tasks around a home or farm", "Video games played at night", "Violent windstorms"],
+            ans: 0,
+            exp: "Victory! Chores are everyday jobs done around the house or farm."
+          }
+        ]
+      },
+
+      3: {
+        name: "Level 3: Master Boss Battle",
+        pointsPerQ: 20,
+        questions: [
+          {
+            tag: "Cause & Effect",
+            q: "Why was Thunder Rose's physical strength NOT enough to stop the two tornadoes at the climax?",
+            simpleEn: "Why couldn't Rose use her iron rods or muscles to beat the two tornadoes?",
+            es: "¿Por qué la fuerza física de Thunder Rose NO fue suficiente para detener los dos tornados en el clímax?",
+            opts: [
+              "She only had one iron rod left, and anger only made the storm worse—until she sang her heart's lullaby.",
+              "Because she forgot how to ride Tater.",
+              "Because Doc Hollerday told her not to go outside."
+            ],
+            ans: 0,
+            exp: "Master-level thinking! Physical force and anger couldn't stop nature; reaching into her heart to sing brought gentle rain."
+          },
+          {
+            tag: "Character Motivation",
+            q: "How did the frequent blackouts and high gas prices change Luz's goals in the story?",
+            simpleEn: "Why did Luz stop caring about shopping for sneakers and start building a park instead?",
+            es: "¿Cómo cambiaron los apagones frecuentes y los altos precios de la gasolina las metas de Luz?",
+            opts: [
+              "She realized her community needed to save energy, grow food locally, and rely on each other instead of malls.",
+              "She decided to move to a ranch in Texas.",
+              "She wanted to charge neighbors money to enter the lot."
+            ],
+            ans: 0,
+            exp: "Spot on! Luz realized self-sufficiency and community care mattered way more than mall trends."
+          },
+          {
+            tag: "Cause & Effect",
+            q: "On Car-Free Sunday at 12:00, another blackout hits—yet nobody panics. Why?",
+            simpleEn: "Why didn't the Sunday blackout ruin the neighborhood celebration?",
+            es: "El domingo sin autos a las 12:00 ocurre otro apagón, pero nadie entra en pánico. ¿Por qué?",
+            opts: [
+              "Because neighbors were walking outside together at Friendship Park, which needs no electricity!",
+              "Because everyone was asleep in bed.",
+              "Because the city fixed the power in two seconds."
+            ],
+            ans: 0,
+            exp: "Yes! Friendship Park gave the community a joyful place to gather without needing electricity."
+          },
+          {
+            tag: "Compare & Contrast",
+            q: "How are Thunder Rose and Luz SIMILAR as heroes in their stories?",
+            simpleEn: "Find one important character trait that BOTH Rose and Luz share.",
+            es: "¿En qué se PARECEN Thunder Rose y Luz como heroínas en sus historias?",
+            opts: [
+              "Both are resourceful problem-solvers who use creativity and heart to help their communities.",
+              "Both girls have superhuman powers to lift cows and control lightning.",
+              "Both stories happen in a modern city with comic panels."
+            ],
+            ans: 0,
+            exp: "Brilliant! Even though Rose is a Tall Tale hero and Luz is a realistic kid, both are resourceful leaders who care for others."
+          },
+          {
+            tag: "Theme & Message",
+            q: "Which statement best combines the main messages of BOTH 'Thunder Rose' and 'Luz Sees the Light'?",
+            simpleEn: "Choose the big life lesson that fits both stories together.",
+            es: "¿Qué oración combina mejor los mensajes principales de 'Thunder Rose' y 'Luz Sees the Light'?",
+            opts: [
+              "True strength comes from love, teamwork, and caring for our community and Earth.",
+              "Winning is only possible when you work completely alone.",
+              "Buying new things is the best way to solve problems."
+            ],
+            ans: 0,
+            exp: "BOSS DEFEATED! You mastered the deeper meaning of both stories!"
+          }
+        ]
+      }
+    };
+
+    /* =====================================================================
+       6. QUIZ ENGINE STATE & HANDLERS
+       ===================================================================== */
+    let currentLevelNum = 1;
+    let currentQIndex = 0;
+    let currentScore = 0;
+    let currentStreak = 0;
+    let levelHistory = [];
+    let bestScores = { 1: null, 2: null, 3: null };
+
+    function exitToLobby(silent = false) {
+      if (!silent) playSound('click');
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      document.getElementById('arena-lobby').classList.remove('hidden');
+      document.getElementById('arena-quiz').classList.add('hidden');
+      document.getElementById('arena-results').classList.add('hidden');
+    }
+
+    function startLevel(lvl) {
+      playSound('click');
+      currentLevelNum = lvl;
+      currentQIndex = 0;
+      currentScore = 0;
+      currentStreak = 0;
+      levelHistory = [];
+
+      document.getElementById('arena-lobby').classList.add('hidden');
+      document.getElementById('arena-results').classList.add('hidden');
+      document.getElementById('arena-quiz').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const lvlObj = quizLevels[currentLevelNum];
+      const qObj = lvlObj.questions[currentQIndex];
+      const total = lvlObj.questions.length;
+
+      document.getElementById('quiz-level-label').textContent = lvlObj.name;
+      document.getElementById('quiz-progress-text').textContent = `Question ${currentQIndex + 1} of ${total} (${lvlObj.pointsPerQ} pts each)`;
+      document.getElementById('quiz-streak').textContent = `${currentStreak} 🔥`;
+      document.getElementById('quiz-score').textContent = `${currentScore} / 100`;
+      document.getElementById('quiz-progress-bar').style.width = `${(currentQIndex / total) * 100}%`;
+
+      document.getElementById('quiz-tag').textContent = qObj.tag;
+      document.getElementById('quiz-question-text').textContent = qObj.q;
+
+      // Reset bilingual helper box
+      const helperBox = document.getElementById('question-helper-box');
+      helperBox.classList.add('hidden');
+      document.getElementById('helper-simple-en').textContent = qObj.simpleEn;
+      document.getElementById('helper-es').textContent = qObj.es;
+
+      // Reset feedback & next button
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.add('hidden');
+      fb.innerHTML = '';
+      document.getElementById('quiz-next-wrap').classList.add('hidden');
+
+      // Render answer options
+      const container = document.getElementById('quiz-options-container');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C'];
+
+      qObj.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option w-full p-4 text-left flex items-center gap-3.5 text-white font-medium text-base';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg bg-[#191B1F] border border-[#4B5263] flex items-center justify-center font-display font-bold text-sm shrink-0">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.onclick = () => submitAnswer(idx, btn);
+        container.appendChild(btn);
+      });
+    }
+
+    function toggleQuestionHelper() {
+      playSound('click');
+      document.getElementById('question-helper-box').classList.toggle('hidden');
+    }
+
+    function speakCurrentQuestion() {
+      playSound('click');
+      const qObj = quizLevels[currentLevelNum].questions[currentQIndex];
+      const fullSpeech = `${qObj.q}. Option A: ${qObj.opts[0]}. Option B: ${qObj.opts[1]}. Option C: ${qObj.opts[2]}.`;
+      speakText(fullSpeech, 0.92);
+    }
+
+    function submitAnswer(selectedIdx, clickedBtn) {
+      const lvlObj = quizLevels[currentLevelNum];
+      const qObj = lvlObj.questions[currentQIndex];
+      const allBtns = document.querySelectorAll('#quiz-options-container .quiz-option');
+      allBtns.forEach(b => b.disabled = true);
+
+      const isCorrect = selectedIdx === qObj.ans;
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        playSound('correct');
+        clickedBtn.classList.add('opt-correct');
+        currentScore += lvlObj.pointsPerQ;
+        currentStreak++;
+        fb.className = 'rounded-xl p-4 text-sm leading-relaxed bg-[#2ECC71]/20 border-2 border-[#2ECC71] text-white';
+        fb.innerHTML = `<strong class="text-[#2ECC71] font-display text-base">+${lvlObj.pointsPerQ} PTS! Awesome!</strong><br/>${qObj.exp}`;
+      } else {
+        playSound('wrong');
+        clickedBtn.classList.add('opt-wrong');
+        allBtns[qObj.ans].classList.add('opt-correct');
+        currentStreak = 0;
+        fb.className = 'rounded-xl p-4 text-sm leading-relaxed bg-[#E2231A]/20 border-2 border-[#E2231A] text-white';
+        fb.innerHTML = `<strong class="text-[#FF7B75] font-display text-base">Good try! Check the green answer:</strong><br/>${qObj.exp}`;
+      }
+
+      levelHistory.push({
+        q: qObj.q,
+        correctAnswer: qObj.opts[qObj.ans],
+        isCorrect: isCorrect
+      });
+
+      document.getElementById('quiz-score').textContent = `${currentScore} / 100`;
+      document.getElementById('quiz-streak').textContent = `${currentStreak} 🔥`;
+
+      const nextWrap = document.getElementById('quiz-next-wrap');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextWrap.classList.remove('hidden');
+      nextBtn.textContent = currentQIndex === lvlObj.questions.length - 1
+        ? '🏆 Finish Stage & Claim Certificate!'
+        : 'Next Question \u2192';
+    }
+
+    function handleNextQuestion() {
+      playSound('click');
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      const total = quizLevels[currentLevelNum].questions.length;
+      currentQIndex++;
+      if (currentQIndex < total) {
+        renderQuestion();
+      } else {
+        showResultsScreen();
+      }
+    }
+
+    /* =====================================================================
+       7. RESULTS SCREEN & 800x500 HTML5 CANVAS ROBLOX CERTIFICATE
+       ===================================================================== */
+    function showResultsScreen() {
+      playSound('fanfare');
+      document.getElementById('arena-quiz').classList.add('hidden');
+      document.getElementById('arena-results').classList.remove('hidden');
+
+      const lvlObj = quizLevels[currentLevelNum];
+      const totalQ = lvlObj.questions.length;
+      const correctCount = levelHistory.filter(h => h.isCorrect).length;
+      const accuracy = Math.round((correctCount / totalQ) * 100);
+      const studs = currentScore * 5;
+
+      // Save best score for this stage
+      if (bestScores[currentLevelNum] === null || currentScore > bestScores[currentLevelNum]) {
+        bestScores[currentLevelNum] = currentScore;
+        document.getElementById(`best-lvl-${currentLevelNum}`).textContent = `Best: ${currentScore} / 100`;
+      }
+
+      let rankTitle = 'ROOKIE READING EXPLORER';
+      if (currentScore >= 90) rankTitle = '🏆 LEGENDARY STORY MASTER';
+      else if (currentScore >= 75) rankTitle = '⭐ PRO READING BUILDER';
+
+      document.getElementById('res-rank-badge').textContent = rankTitle;
+      document.getElementById('res-score').textContent = `${currentScore} / 100`;
+      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('res-studs').textContent = `+${studs}`;
+
+      // Render battle log
+      const logList = document.getElementById('res-missed-list');
+      logList.innerHTML = levelHistory.map((item, idx) => `
+        <div class="rbx-subcard p-3 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-bold ${item.isCorrect ? 'text-[#2ECC71]' : 'text-[#FF7B75]'}">
+              ${item.isCorrect ? '✅' : '❌'} Q${idx + 1}:
+            </span>
+            <span class="text-slate-200">${item.q}</span>
+            <div class="text-xs text-[#2ECC71] font-semibold mt-1">Correct Answer: ${item.correctAnswer}</div>
+          </div>
+        </div>
+      `).join('');
+
+      drawCertificateCanvas(lvlObj.name, currentScore, rankTitle);
+    }
+
+    function drawCertificateCanvas(levelName, score, rankTitle) {
+      const canvas = document.getElementById('certificate-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // Dark Roblox Studio Background
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#14161A');
+      bgGrad.addColorStop(1, '#23262D');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Roblox Stud Grid Pattern
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+      for (let x = 24; x < W; x += 36) {
+        for (let y = 24; y < H; y += 36) {
+          ctx.beginPath();
+          ctx.arc(x, y, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Outer Gold Frame & Inner Cyan Accent Frame
+      ctx.strokeStyle = '#F1C40F';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(14, 14, W - 28, H - 28);
+
+      ctx.strokeStyle = '#00A2FF';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+
+      // Top Roblox Red Banner
+      ctx.fillStyle = '#E2231A';
+      ctx.fillRect(140, 44, W - 280, 44);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 20px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ROBLOX READING OBBY • OFFICIAL ACHIEVEMENT', W / 2, 73);
+
+      // Certificate Heading
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 17px Poppins, sans-serif';
+      ctx.fillText('THIS CERTIFICATE IS PROUDLY AWARDED TO', W / 2, 126);
+
+      // Student Name
+      ctx.fillStyle = '#F1C40F';
+      ctx.font = 'bold 40px Fredoka, sans-serif';
+      ctx.fillText('Osvaldo Matías Obregón', W / 2, 176);
+
+      // Underline under name
+      ctx.strokeStyle = 'rgba(241, 196, 15, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(160, 190);
+      ctx.lineTo(W - 160, 190);
+      ctx.stroke();
+
+      // Subject & Stage Info
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '500 18px Poppins, sans-serif';
+      ctx.fillText('For completing the Global Review Challenge in:', W / 2, 226);
+
+      ctx.fillStyle = '#5CC4FF';
+      ctx.font = 'bold 21px Fredoka, sans-serif';
+      ctx.fillText('Conversation & Reading: Thunder Rose & Luz Sees the Light', W / 2, 258);
+
+      // Stage Pill Box
+      ctx.fillStyle = '#2B2F38';
+      ctx.fillRect(180, 278, W - 360, 38);
+      ctx.strokeStyle = '#2ECC71';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(180, 278, W - 360, 38);
+
+      ctx.fillStyle = '#2ECC71';
+      ctx.font = 'bold 18px Fredoka, sans-serif';
+      ctx.fillText(`${levelName} • ${rankTitle.replace(/[^\w\s-]/g, '').trim()}`, W / 2, 303);
+
+      // Prominent Score Badge
+      ctx.fillStyle = '#14161A';
+      ctx.fillRect(285, 334, 230, 74);
+      ctx.strokeStyle = '#F1C40F';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(285, 334, 230, 74);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = 'bold 13px Poppins, sans-serif';
+      ctx.fillText('FINAL SCORE', W / 2, 355);
+
+      ctx.fillStyle = '#F1C40F';
+      ctx.font = 'bold 36px Fredoka, sans-serif';
+      ctx.fillText(`${score} / 100`, W / 2, 395);
+
+      // Footer Date & Verification
+      const today = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 15px Poppins, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Date: ${today}`, 55, 448);
+
+      ctx.textAlign = 'right';
+      ctx.fillText('Grade 3 • Exam Shield Verified ✔', W - 55, 448);
+    }
+
+    function downloadCertificate() {
+      playSound('click');
+      const canvas = document.getElementById('certificate-canvas');
+      const link = document.createElement('a');
+      link.download = `Osvaldo_Reading_Obby_Level_${currentLevelNum}_${currentScore}pts.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Certificate PNG downloaded!');
+    }
+
+    async function shareScoreWithParents() {
+      playSound('click');
+      const lvlName = quizLevels[currentLevelNum].name;
+      const summaryText = `🏆 Osvaldo Matías Obregón completed "${lvlName}" (Thunder Rose & Luz Sees the Light) with a score of ${currentScore} / 100!`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Osvaldo's Reading Obby Result",
+            text: summaryText
+          });
+          return;
+        } catch (err) {
+          // User cancelled or share unsupported; fall back to clipboard copy
+        }
+      }
+
+      // Clipboard fallback using textarea + execCommand('copy')
+      const ta = document.createElement('textarea');
+      ta.value = summaryText;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Score summary copied to clipboard! Ready to paste & send.');
+      } catch (e) {
+        showToast(summaryText);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Initialize Word Bank on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWordBank('all');
+    });
+  </script>
+</body>
+</html>
