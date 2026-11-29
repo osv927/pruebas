@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R.A.D.A.R. Science Arena — Exhaustive Mastery Test</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #1e293b;
+    --border: #334155;
+    --primary: #3b82f6;
+    --primary-shadow: #1d4ed8;
+    --success: #10b981;
+    --success-shadow: #047857;
+    --warn: #f59e0b;
+    --warn-shadow: #b45309;
+    --danger: #ef4444;
+    --danger-shadow: #b91c1c;
+    --text: #f8fafc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+  header {
+    background: #0f172a;
+    border-bottom: 3px solid var(--primary);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .hud-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .container {
+    max-width: 860px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+  .level-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .lvl-card {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .lvl-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+  .lvl-card.active {
+    border-color: var(--success);
+    background: #172554;
+  }
+  .lvl-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--primary);
+    margin-bottom: 8px;
+  }
+  .lvl-card h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.15rem;
+  }
+  .lvl-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+  }
+
+  /* Quiz Arena Box */
+  .quiz-box {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 18px;
+    padding: 26px;
+    border-bottom: 8px solid #94a3b8;
+  }
+  .progress-wrap {
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--success);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .q-badge {
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  .retry-badge {
+    background: #fef3c7;
+    color: #b45309;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  .help-btn {
+    background: var(--warn);
+    color: #0f172a;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--warn-shadow);
+  }
+  .help-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--warn-shadow);
+  }
+  .hint-drawer {
+    display: none;
+    background: #fffbeb;
+    border-left: 4px solid var(--warn);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    color: #78350f;
+    font-size: 0.98rem;
+  }
+  .hint-drawer.open {
+    display: block;
+  }
+  .question-text {
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 18px 0;
+    color: #0f172a;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .opt-btn {
+    background: #f8fafc;
+    color: #0f172a;
+    border: 2px solid #cbd5e1;
+    border-bottom: 5px solid #94a3b8;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.1s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: var(--primary);
+    border-bottom-color: var(--primary-shadow);
+  }
+  .opt-btn.correct {
+    background: #d1fae5;
+    border-color: var(--success);
+    border-bottom-color: var(--success-shadow);
+    color: #065f46;
+  }
+  .opt-btn.wrong {
+    background: #fee2e2;
+    border-color: var(--danger);
+    border-bottom-color: var(--danger-shadow);
+    color: #991b1b;
+  }
+  .written-input {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border: 2px solid #94a3b8;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .submit-btn {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--primary-shadow);
+  }
+  .feedback-banner {
+    display: none;
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .feedback-banner.ok {
+    display: block;
+    background: #d1fae5;
+    color: #065f46;
+    border-left: 5px solid var(--success);
+  }
+  .feedback-banner.bad {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+    border-left: 5px solid var(--danger);
+  }
+  .next-btn {
+    margin-top: 14px;
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .victory-card {
+    text-align: center;
+    padding: 20px 10px;
+  }
+  .victory-card h2 {
+    font-size: 1.8rem;
+    color: var(--success-shadow);
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <strong style="font-size:1.2rem; color:#60a5fa;">R.A.D.A.R. SCIENCE ARENA</strong>
+    <div style="font-size:0.85rem; color:#94a3b8;">Exhaustive Spaced-Repetition Exam Trainer • Osvaldo Matías</div>
+  </div>
+  <div class="hud-stats">
+    <div class="stat-pill" id="scorePill">🏆 Score: 0 / 100</div>
+    <div class="stat-pill" id="streakPill">🔥 Streak: 0</div>
+    <div class="stat-pill" id="queuePill">📋 Remaining: 10</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="level-selector">
+    <div class="lvl-card active" id="card-lvl1" onclick="startLevel(1)">
+      <span class="lvl-tag">Level 1 • Checkpoint</span>
+      <h3>Vocabulary &amp; Core Facts</h3>
+      <p>10 direct drills × 10 pts = 100 pts. Master all 8 book definitions.</p>
+    </div>
+    <div class="lvl-card" id="card-lvl2" onclick="startLevel(2)">
+      <span class="lvl-tag" style="background:#7c3aed;">Level 2 • Deep Grinding</span>
+      <h3>Repetitive Concept Drills</h3>
+      <p>20 cross-drills × 5 pts = 100 pts. Plants, wheat, bonsai, moths &amp; mouse.</p>
+    </div>
+    <div class="lvl-card" id="card-lvl3" onclick="startLevel(3)">
+      <span class="lvl-tag" style="background:#f59e0b; color:#0f172a;">Level 3 • Boss Battle</span>
+      <h3>Written Reasoning Arena</h3>
+      <p>5 analytical challenges × 20 pts = 100 pts. Type real exam answers!</p>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="quizBox"></div>
+</div>
+
+<script>
+  const levelData = {
+    1: [
+      {
+        topic: "Page 63 • Vocabulary",
+        q: "Which science word means: 'a living thing that has young'?",
+        hint: "En español: Un ser vivo (planta o animal) que tiene crías o hijos.",
+        opts: ["offspring", "parent", "variation", "factor"],
+        ans: 1,
+        exp: "Correct! A parent is a living thing that has young."
+      },
+      {
+        topic: "Page 63 • Vocabulary",
+        q: "Which science word means: 'young organism produced by parent organisms'?",
+        hint: "En español: La cría o el hijo joven producido por sus padres.",
+        opts: ["offspring", "environment", "trait", "parent"],
+        ans: 0,
+        exp: "Yes! Offspring means young organism produced by parent organisms."
+      },
+      {
+        topic: "Page 63 • Vocabulary",
+        q: "What does the word 'inherit' mean in science?",
+        hint: "En español: Recibir algo (una característica o rasgo) de tus padres.",
+        opts: ["To hide from predators", "To get something from a parent", "To change the weather", "To live in a pot"],
+        ans: 1,
+        exp: "Spot on! Inherit means to get something (like a trait) from a parent."
+      },
+      {
+        topic: "Page 63 • Vocabulary",
+        q: "Which science word means 'characteristic'?",
+        hint: "En español: Una característica física de un ser vivo (color, tamaño, 4 patas).",
+        opts: ["factor", "influence", "trait", "environment"],
+        ans: 2,
+        exp: "Great! A trait is a characteristic of a living thing."
+      },
+      {
+        topic: "Page 63 • Vocabulary",
+        q: "Which science word means 'difference'?",
+        hint: "En español: Lo que hace diferentes a dos seres vivos del mismo tipo.",
+        opts: ["variation", "inherit", "parent", "offspring"],
+        ans: 0,
+        exp: "Awesome! Variation means difference between individuals."
+      },
+      {
+        topic: "Page 95 • Vocabulary",
+        q: "Which word means: 'all living and nonliving things in one place'?",
+        hint: "En español: Todo lo vivo (animales, plantas) y no vivo (luz, agua, tierra) en un lugar.",
+        opts: ["trait", "environment", "offspring", "variation"],
+        ans: 1,
+        exp: "Correct! Environment includes all living and nonliving things in one place."
+      },
+      {
+        topic: "Page 95 • Vocabulary",
+        q: "What is the official book meaning of 'factor'?",
+        hint: "En español: Una condición del ambiente (como la cantidad de agua o luz).",
+        opts: ["Condition", "Parent", "Predator", "Camouflage"],
+        ans: 0,
+        exp: "Yes! In science, a factor is a condition."
+      },
+      {
+        topic: "Page 95 • Vocabulary",
+        q: "What does 'influence' mean?",
+        hint: "En español: Tener un efecto sobre algo o alguien (modificar cómo crece).",
+        opts: ["To have young", "Have an effect on something or someone", "To be identical", "To eat scorpions"],
+        ans: 1,
+        exp: "Right! Influence means to have an effect on something or someone."
+      },
+      {
+        topic: "Page 99 • Plants",
+        q: "What do plants use sunlight to make?",
+        hint: "En español: Las plantas usan la luz del sol para fabricar su propio...",
+        opts: ["Scorpions", "Food", "Rocks", "Bark"],
+        ans: 1,
+        exp: "Yes! Plants use sunlight to make food so they can grow."
+      },
+      {
+        topic: "Page 109 • Moth Survival",
+        q: "What does it mean when a moth 'blends in' with a tree?",
+        hint: "En español: Cuando su color se mezcla con el árbol para que no la vean.",
+        opts: ["It matches the tree color so predators cannot see it", "It grows taller than the tree", "It drinks water from leaves", "It turns into a bonsai"],
+        ans: 0,
+        exp: "Correct! Blending in is camouflage that hides moths from predators."
+      }
+    ],
+    2: [
+      {
+        topic: "Page 61 & 63 • Repetition Drill",
+        q: "A puppy has brown fur and floppy ears like its mother. Why does it have those traits?",
+        hint: "En español: El cachorro recibió esos rasgos de su mamá.",
+        opts: ["It inherited those traits from its parent", "It grew in a small pot", "It blended in with dark trees", "It ate scorpions"],
+        ans: 0,
+        exp: "Yes! Offspring inherit traits from their parents."
+      },
+      {
+        topic: "Page 63 • Repetition Drill",
+        q: "Two puppies have the SAME parents, but one is bigger and has white spots. This is an example of:",
+        hint: "En español: Diferencia entre hermanos o seres del mismo tipo.",
+        opts: ["Variation", "Environment", "Predator", "Factor"],
+        ans: 0,
+        exp: "Correct! Differences among offspring of the same parents are called variation."
+      },
+      {
+        topic: "Page 65 • Animal Traits",
+        q: "Which group lists ONLY physical traits of a favorite animal?",
+        hint: "En español: Rasgos del cuerpo del animal (tamaño, color, patas, cola).",
+        opts: ["Medium size, brown color, four legs, long tail", "Food bowl, leash, backyard, toy", "Sunlight, water, soil, nutrients", "Light bark, dark bark, rocks"],
+        ans: 0,
+        exp: "Exact! Size, color, four legs, and long tail are traits of the animal."
+      },
+      {
+        topic: "Page 73 • Different Plant Sizes",
+        q: "One sunflower grows indoors in a pot, and another grows outdoors in the ground. Which plant grows taller?",
+        hint: "En español: ¿Cuál girasol crece más alto: el de adentro o el de afuera?",
+        opts: ["The outdoor sunflower", "The indoor sunflower", "Both are always exact twins", "Neither plant needs light"],
+        ans: 0,
+        exp: "Yes! The outdoor sunflower gets more direct sunlight and space to grow taller."
+      },
+      {
+        topic: "Page 73 • Different Plant Sizes",
+        q: "WHY does the outdoor sunflower grow taller than the indoor potted sunflower?",
+        hint: "En español: ¿Qué recibe afuera que le ayuda a crecer más?",
+        opts: ["More direct sunlight and space", "Less water and less light", "It has predators", "It is a bonsai tree"],
+        ans: 0,
+        exp: "Right! Direct sunlight and open space allow the outdoor plant to grow taller."
+      },
+      {
+        topic: "Page 91 • Wheat Field (2-A)",
+        q: "A farmer notices wheat plants in one section of his field are shorter. Which is the BEST scientific question to ask the farmer?",
+        hint: "En español: Una pregunta científica para investigar qué falta en esa parte del campo.",
+        opts: ["Does that section get less water, sunlight, or nutrients?", "What is your favorite movie?", "Do wheat plants hunt scorpions?", "Why are moths dark?"],
+        ans: 0,
+        exp: "Great job! Asking about water, sunlight, or nutrients investigates environmental factors."
+      },
+      {
+        topic: "Page 91 • Wheat Field (2-B)",
+        q: "Which three environmental factors could cause wheat plants in one part of a field to grow shorter?",
+        hint: "En español: Los 3 factores ambientales de la página 91.",
+        opts: ["Less water, less sunlight, or fewer nutrients", "More parents, more offspring, more traits", "Dark bark, light bark, and wings", "Four legs, fur, and tail"],
+        ans: 0,
+        exp: "100% right! Less water, less sunlight, or fewer nutrients make wheat plants grow shorter."
+      },
+      {
+        topic: "Page 95 • Vocabulary Check",
+        q: "Water, air, rocks, sunlight, plants, and animals in a desert make up the desert's:",
+        hint: "En español: Todas las cosas vivas y no vivas en un mismo lugar.",
+        opts: ["Environment", "Offspring", "Variation", "Bark"],
+        ans: 0,
+        exp: "Yes! Environment = all living and nonliving things in one place."
+      },
+      {
+        topic: "Page 95 • Vocabulary Check",
+        q: "When sunlight and water change how tall a plant grows, they _______________ the plant's traits.",
+        hint: "En español: Tienen un efecto sobre cómo crece la planta.",
+        opts: ["influence", "inherit", "blend in", "hunt"],
+        ans: 0,
+        exp: "Correct! Environmental factors influence (have an effect on) traits."
+      },
+      {
+        topic: "Page 99 • Floor vs. Window",
+        q: "A student puts one plant in a sunny window and a sibling plant on the dark floor. Why does the floor plant grow shorter?",
+        hint: "En español: La planta del piso recibe menos luz para fabricar alimento.",
+        opts: ["It gets less sunlight to make food", "It inherited bonsai genes", "It gets too much direct sun", "It has no roots"],
+        ans: 0,
+        exp: "Yes! Plants need sunlight to make food, so the floor plant grows shorter."
+      },
+      {
+        topic: "Page 99 • Bonsai Tree",
+        q: "Which trait of a bonsai tree is INHERITED from its parent tree?",
+        hint: "En español: ¿Qué rasgo hereda el bonsái de su árbol padre (igual que un árbol grande)?",
+        opts: ["Leaf shape and woody bark", "Its tiny pot", "Being trimmed with scissors", "Having almost no soil"],
+        ans: 0,
+        exp: "Spot on! Leaf shape and woody bark are inherited traits."
+      },
+      {
+        topic: "Page 99 • Bonsai Tree",
+        q: "Which ENVIRONMENTAL factors keep a bonsai tree small?",
+        hint: "En español: ¿Qué condiciones del ambiente mantienen pequeño al bonsái?",
+        opts: ["Small pot, limited soil/space, and trimming", "Leaf shape and tree species", "Dark tree bark", "Scorpion venom"],
+        ans: 0,
+        exp: "Awesome! A small pot, less soil, and trimming are environmental factors."
+      },
+      {
+        topic: "Page 99 • Bonsai Synthesis",
+        q: "A bonsai tree's traits are a combination of:",
+        hint: "En español: El bonsái combina dos cosas: herencia y...",
+        opts: ["Inheritance and environment", "Moths and predators", "Scorpions and rocks", "Only water"],
+        ans: 0,
+        exp: "Yes! Both inheritance (species traits) and environment (pot/trimming) shape a bonsai."
+      },
+      {
+        topic: "Page 109 • Moth Survival",
+        q: "How does a light-colored moth survive on a light-colored tree?",
+        hint: "En español: Se camufla con la corteza clara del árbol.",
+        opts: ["It blends in with the light bark so predators cannot see it", "It fights predators with claws", "It grows bigger than the tree", "It lives underground"],
+        ans: 0,
+        exp: "Correct! Blending in hides the moth from predators."
+      },
+      {
+        topic: "Page 109 • Moth Survival",
+        q: "How does a dark-colored moth survive on a dark-colored tree?",
+        hint: "En español: Su color oscuro se mezcla con el tronco oscuro.",
+        opts: ["It blends in with the dark bark", "It turns white during the day", "It eats the tree bark", "It flies underwater"],
+        ans: 0,
+        exp: "Yes! Dark moths blend in with dark trees."
+      },
+      {
+        topic: "Page 109 • Moth History",
+        q: "Before tree trunks became darker in color, what happened to dark-colored moths?",
+        hint: "En español: Antes de que los árboles se oscurecieran, los troncos eran claros y las polillas oscuras resaltaban.",
+        opts: ["They stood out on light trees and were eaten by predators", "They blended in with light trees", "They became indoor plants", "They turned into light moths"],
+        ans: 0,
+        exp: "Exact! Dark moths could not blend in on light trees, so predators ate them."
+      },
+      {
+        topic: "Page 113 • Animal Survival",
+        q: "Where does the desert mouse in the Everyday Phenomenon live?",
+        hint: "En español: En un ambiente rocoso y seco cerca de los escorpiones.",
+        opts: ["In a rocky environment near scorpions", "In a fish tank", "On top of a sunflower", "In a snowy ocean"],
+        ans: 0,
+        exp: "Right! The mouse lives on the rocky ground near scorpions."
+      },
+      {
+        topic: "Page 113 • Animal Survival",
+        q: "Why is the desert mouse able to survive and hunt near scorpions?",
+        hint: "En español: Tiene rasgos especiales (adaptaciones) contra el veneno del escorpión.",
+        opts: ["It has special traits (adaptations) that protect it from scorpion venom", "Scorpions have no stingers", "The mouse is made of rock", "The mouse never eats"],
+        ans: 0,
+        exp: "Yes! Special body traits protect it from scorpion venom so it can hunt safely."
+      },
+      {
+        topic: "Review Cross-Check",
+        q: "If you move a short plant from a dark floor to a sunny window and water it, what will happen?",
+        hint: "En español: Al darle más luz solar para hacer alimento, ¿cómo cambiará?",
+        opts: ["It will make more food and grow taller", "It will turn into a scorpion", "Its inherited species will change", "It will stop needing water"],
+        ans: 0,
+        exp: "Great! More sunlight lets it make more food and grow taller."
+      },
+      {
+        topic: "Review Cross-Check",
+        q: "Which statement is TRUE about traits?",
+        hint: "En español: Los rasgos pueden ser heredados de los padres Y también influenciados por el ambiente.",
+        opts: ["Traits can be inherited from parents AND influenced by the environment", "All traits come only from pots", "Animals never inherit traits", "Environment never affects plants"],
+        ans: 0,
+        exp: "Master level! Traits come from inheritance and can be influenced by the environment."
+      }
+    ],
+    3: [
+      {
+        topic: "Boss Challenge 1 • Page 91 (Farmer's Wheat)",
+        q: "Write a complete answer explaining to the farmer what THREE environmental factors could make his wheat plants grow shorter:",
+        hint: "Incluye en tu respuesta las 3 palabras clave: water, sunlight, nutrients.",
+        keywords: ["water", "sunlight", "nutrients"],
+        model: "Less water, less sunlight, or fewer nutrients in the soil can make the wheat plants grow shorter."
+      },
+      {
+        topic: "Boss Challenge 2 • Page 99 (Floor vs. Window)",
+        q: "Explain in English why the plant on the floor grew shorter than the plant in the sunny window:",
+        hint: "Menciona que recibió menos luz solar (less sunlight) para hacer alimento (food).",
+        keywords: ["sunlight", "food"],
+        model: "The plant on the floor got less sunlight to make food, so it grew shorter than the plant in the window."
+      },
+      {
+        topic: "Boss Challenge 3 • Page 99 (Bonsai Tree)",
+        q: "Explain how a bonsai tree is a combination of BOTH inheritance and environment:",
+        hint: "Menciona un rasgo heredado (leaf/leaves o bark) y un factor del ambiente (pot o space o trimming).",
+        keywords: ["leaf", "pot"],
+        altKeywords: ["leaves", "bark", "trim", "soil", "space"],
+        model: "A bonsai inherits its leaf shape and bark from its parent tree, while a small pot and trimming keep it small."
+      },
+      {
+        topic: "Boss Challenge 4 • Page 109 (Moth Survival)",
+        q: "Explain what happened to dark-colored moths BEFORE tree trunks became darker:",
+        hint: "Usa las palabras: blend in (o light trees) y predators (o eaten).",
+        keywords: ["predators", "light"],
+        altKeywords: ["blend", "eaten", "ate"],
+        model: "Before trees became darker, dark moths could not blend in with light trees and were eaten by predators."
+      },
+      {
+        topic: "Boss Challenge 5 • Page 113 (Mouse & Scorpion)",
+        q: "Explain scientifically how the mouse is able to survive near scorpions (remember: do NOT just say 'it is strong'!):",
+        hint: "Usa las palabras: traits (o adaptations) y venom (o hunt).",
+        keywords: ["traits", "venom"],
+        altKeywords: ["adaptation", "adaptations", "hunt", "protect"],
+        model: "The mouse has special traits and adaptations that protect it from scorpion venom and help it hunt."
+      }
+    ]
+  };
+
+  let currentLevel = 1;
+  let queue = [];
+  let totalInLevel = 10;
+  let pointsPerQ = 10;
+  let score = 0;
+  let streak = 0;
+  let answered = false;
+
+  function startLevel(lvl) {
+    currentLevel = lvl;
+    document.querySelectorAll('.lvl-card').forEach(c => c.classList.remove('active'));
+    document.getElementById(`card-lvl${lvl}`).classList.add('active');
+
+    queue = levelData[lvl].map((item, i) => ({ ...item, id: i, isRetry: false }));
+    totalInLevel = queue.length;
+    pointsPerQ = Math.round(100 / totalInLevel);
+    score = 0;
+    streak = 0;
+    updateHUD();
+    renderQuestion();
+  }
+
+  function updateHUD() {
+    document.getElementById('scorePill').textContent = `🏆 Score: ${score} / 100`;
+    document.getElementById('streakPill').textContent = `🔥 Streak: ${streak}`;
+    document.getElementById('queuePill').textContent = `📋 Remaining: ${queue.length}`;
+  }
+
+  function renderQuestion() {
+    const box = document.getElementById('quizBox');
+    if (queue.length === 0) {
+      box.innerHTML = `
+        <div class="victory-card">
+          <div style="font-size:3.5rem;">🏆</div>
+          <h2>Level ${currentLevel} Mastered! (100 / 100 pts)</h2>
+          <p style="font-size:1.1rem; color:#334155; margin-bottom:18px;">
+            Amazing job, Osvaldo Matías! You completed every question—including any missed ones in the repetition loop!
+          </p>
+          <button class="submit-btn" onclick="startLevel(${currentLevel < 3 ? currentLevel + 1 : 1})">
+            ${currentLevel < 3 ? `Start Level ${currentLevel + 1} →` : 'Play Again from Level 1'}
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    answered = false;
+    const qObj = queue[0];
+    const completed = totalInLevel - queue.filter(x => !x.isRetry).length;
+    const pct = Math.min(100, Math.round((completed / totalInLevel) * 100));
+
+    let bodyHTML = '';
+    if (currentLevel < 3) {
+      bodyHTML = `
+        <div class="options-list">
+          ${qObj.opts.map((opt, idx) => `
+            <button class="opt-btn" id="opt-${idx}" onclick="checkMC(${idx})">${opt}</button>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      bodyHTML = `
+        <textarea class="written-input" id="bossInput" rows="3" placeholder="Write your answer in English here..."></textarea>
+        <button class="submit-btn" id="bossSubmit" onclick="checkBoss()">Check Written Answer</button>
+      `;
+    }
+
+    box.innerHTML = `
+      <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+      <div class="q-meta">
+        <div>
+          <span class="q-badge">${qObj.topic}</span>
+          ${qObj.isRetry ? '<span class="retry-badge">🔁 Spaced Repetition Retry</span>' : ''}
+        </div>
+        <button class="help-btn" onclick="document.getElementById('hintDrawer').classList.toggle('open')">
+          🌐 Understand the Question / Entender la pregunta
+        </button>
+      </div>
+      <div class="hint-drawer" id="hintDrawer">💡 ${qObj.hint}</div>
+      <h2 class="question-text">${qObj.q}</h2>
+      ${bodyHTML}
+      <div class="feedback-banner" id="fbBanner"></div>
+      <div id="nextWrap" style="display:none;">
+        <button class="next-btn" onclick="nextQuestion()">Continue →</button>
+      </div>
+    `;
+  }
+
+  function checkMC(chosenIdx) {
+    if (answered) return;
+    answered = true;
+    const qObj = queue[0];
+    const fb = document.getElementById('fbBanner');
+    document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+
+    if (chosenIdx === qObj.ans) {
+      document.getElementById(`opt-${chosenIdx}`).classList.add('correct');
+      if (!qObj.isRetry) score = Math.min(100, score + pointsPerQ);
+      streak++;
+      fb.className = 'feedback-banner ok';
+      fb.textContent = `✅ ${qObj.exp}`;
+      queue.shift();
+    } else {
+      document.getElementById(`opt-${chosenIdx}`).classList.add('wrong');
+      document.getElementById(`opt-${qObj.ans}`).classList.add('correct');
+      streak = 0;
+      fb.className = 'feedback-banner bad';
+      fb.textContent = `❌ Not quite! ${qObj.exp} (We will practice this one again shortly!)`;
+      const missed = queue.shift();
+      missed.isRetry = true;
+      queue.splice(Math.min(2, queue.length), 0, missed);
+    }
+    updateHUD();
+    document.getElementById('nextWrap').style.display = 'block';
+  }
+
+  function checkBoss() {
+    if (answered) return;
+    const val = document.getElementById('bossInput').value.trim().toLowerCase();
+    if (val.length < 6) {
+      alert("Write a complete sentence in English first!");
+      return;
+    }
+    answered = true;
+    document.getElementById('bossSubmit').disabled = true;
+    const qObj = queue[0];
+    const fb = document.getElementById('fbBanner');
+
+    const hasPrimary = qObj.keywords.every(k => val.includes(k));
+    const hasAlt = qObj.altKeywords ? qObj.altKeywords.some(k => val.includes(k)) : false;
+    const passed = hasPrimary || (val.split(' ').length >= 5 && hasAlt && qObj.keywords.some(k => val.includes(k)));
+
+    if (passed) {
+      if (!qObj.isRetry) score = Math.min(100, score + pointsPerQ);
+      streak++;
+      fb.className = 'feedback-banner ok';
+      fb.innerHTML = `✅ Great written reasoning!<br><strong>Model Exam Answer:</strong> ${qObj.model}`;
+      queue.shift();
+    } else {
+      streak = 0;
+      fb.className = 'feedback-banner bad';
+      fb.innerHTML = `❌ Missing key science words! Compare yours with the <strong>Model Exam Answer:</strong><br><em>"${qObj.model}"</em><br>(We will retry this question in a moment!)`;
+      const missed = queue.shift();
+      missed.isRetry = true;
+      queue.push(missed);
+    }
+    updateHUD();
+    document.getElementById('nextWrap').style.display = 'block';
+  }
+
+  function nextQuestion() {
+    renderQuestion();
+  }
+
+  startLevel(1);
+</script>
+</body>
+</html>
