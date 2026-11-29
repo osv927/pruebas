@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R.A.D.A.R. Science Lab — Topics 4 & 5 Interactive Review</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-light: #334155;
+    --card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #10b981;
+    --accent-dark: #059669;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --purple: #7c3aed;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  header {
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 3px solid var(--accent);
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .badge-radar {
+    background: var(--accent);
+    color: #0f172a;
+    font-weight: 900;
+    padding: 6px 12px;
+    border-radius: 8px;
+    letter-spacing: 0.08em;
+    font-size: 0.9rem;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  .brand p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #94a3b8;
+  }
+  .lang-toggle-btn {
+    background: var(--warn);
+    color: #0f172a;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 0 #b45309;
+    transition: transform 0.1s;
+  }
+  .lang-toggle-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #b45309;
+  }
+  nav.tabs {
+    max-width: 1040px;
+    margin: 20px auto 0 auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .tab-btn {
+    background: var(--surface);
+    color: #cbd5e1;
+    border: 2px solid #334155;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover {
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: #60a5fa;
+    color: #ffffff;
+    box-shadow: 0 4px 0 var(--primary-dark);
+  }
+  main {
+    max-width: 1040px;
+    margin: 20px auto 0 auto;
+    padding: 0 16px;
+  }
+  .panel {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  .panel.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section-intro {
+    background: var(--surface);
+    border-left: 5px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+  .section-intro h2 {
+    margin: 0 0 6px 0;
+    font-size: 1.35rem;
+  }
+  .section-intro p {
+    margin: 0;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+  .es-box {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: rgba(245, 158, 11, 0.16);
+    border-left: 3px solid var(--warn);
+    color: #fde68a;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  body.show-es .es-box {
+    display: block;
+  }
+  .es-inline {
+    display: none;
+    color: #b45309;
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-top: 6px;
+    background: #fef3c7;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+  body.show-es .es-inline {
+    display: block;
+  }
+
+  /* Flashcards Grid */
+  .flashcards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+  }
+  .flashcard {
+    background: #ffffff;
+    color: var(--text-main);
+    border-radius: 16px;
+    padding: 18px;
+    border-bottom: 6px solid #cbd5e1;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+  }
+  .flashcard:hover {
+    transform: translateY(-3px);
+    border-bottom-color: var(--primary);
+  }
+  .flashcard.flipped {
+    background: #eff6ff;
+    border-bottom-color: var(--accent);
+  }
+  .fc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .fc-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .audio-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .audio-btn:hover { background: var(--primary-dark); }
+  .fc-word {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin: 14px 0 6px 0;
+    text-align: center;
+  }
+  .fc-hint {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #64748b;
+  }
+  .fc-back {
+    display: none;
+  }
+  .flashcard.flipped .fc-front { display: none; }
+  .flashcard.flipped .fc-back { display: block; }
+  .fc-def {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 10px 0 6px 0;
+  }
+  .fc-ex {
+    font-size: 0.9rem;
+    color: #334155;
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+  }
+
+  /* Interactive Labs */
+  .lab-card {
+    background: #ffffff;
+    color: var(--text-main);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-bottom: 6px solid #94a3b8;
+  }
+  .lab-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.3rem;
+    color: var(--primary-dark);
+  }
+  .lab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 16px;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .lab-grid { grid-template-columns: 1fr; }
+  }
+  .controls-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .slider-row {
+    margin-bottom: 14px;
+  }
+  .slider-row label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .slider-row input[type=range] {
+    width: 100%;
+    accent-color: var(--primary);
+  }
+  .stage-box {
+    background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 75%, #854d0e 75%, #713f12 100%);
+    border: 2px solid #94a3b8;
+    border-radius: 12px;
+    height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .plant-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+  .flower-head {
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+  .plant-stem {
+    width: 10px;
+    height: 90px;
+    background: #16a34a;
+    border-radius: 4px;
+    transition: height 0.3s ease, background 0.3s ease;
+  }
+  .lab-readout {
+    margin-top: 12px;
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  /* Hotspot buttons */
+  .hotspot-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .hs-btn {
+    background: #e2e8f0;
+    color: #0f172a;
+    border: 2px solid #94a3b8;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hs-btn.active {
+    background: var(--purple);
+    color: #ffffff;
+    border-color: #5b21b6;
+  }
+
+  /* Moth Arena */
+  .moth-arena {
+    border-radius: 12px;
+    padding: 20px;
+    transition: background 0.3s;
+    border: 2px solid #475569;
+  }
+  .moth-arena.light-bark {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  .moth-arena.dark-bark {
+    background: #1e293b;
+    color: #f8fafc;
+  }
+  .moths-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 20px 0;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .moth-card {
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    text-align: center;
+    border: 2px dashed rgba(148, 163, 184, 0.6);
+  }
+  .moth-light-specimen {
+    background: #f1f5f9;
+    color: #64748b;
+  }
+  .moth-dark-specimen {
+    background: #0f172a;
+    color: #cbd5e1;
+  }
+
+  /* Sentence Builder */
+  .builder-card {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-bottom: 5px solid #cbd5e1;
+  }
+  .answer-slot {
+    min-height: 54px;
+    background: #f1f5f9;
+    border: 2px dashed #64748b;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .chips-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .word-chip {
+    background: #dbeafe;
+    color: #1e3a8a;
+    border: 2px solid #93c5fd;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+  .word-chip.in-slot {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary-dark);
+  }
+  .action-btn {
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-right: 8px;
+  }
+  .reset-btn {
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="badge-radar">R.A.D.A.R. LAB</span>
+    <div>
+      <h1>Science Interactive Study Lab • 3º Euclides</h1>
+      <p>Topics 4 &amp; 5: Traits, Environment &amp; Survival (Miss Theeksha Sheety)</p>
+    </div>
+  </div>
+  <button class="lang-toggle-btn" onclick="toggleSpanish()">🌐 Mostrar / Ocultar Apoyo en Español</button>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="openTab('tab1', this)">1. Vocabulary Cards (8 Words)</button>
+  <button class="tab-btn" onclick="openTab('tab2', this)">2. Topic 4 Labs: Plants &amp; Bonsai</button>
+  <button class="tab-btn" onclick="openTab('tab3', this)">3. Topic 5 Labs: Moths &amp; Mouse</button>
+  <button class="tab-btn" onclick="openTab('tab4', this)">4. Written Exam Sentence Builder</button>
+</nav>
+
+<main>
+  <!-- TAB 1: VOCABULARY FLASHCARDS -->
+  <section id="tab1" class="panel active">
+    <div class="section-intro">
+      <h2>Step 1: Master the 8 Official Vocabulary Words (Pages 63 &amp; 95)</h2>
+      <p>Click any card to flip between the <strong>Science Word</strong> and its <strong>Official Book Definition</strong>. Click <strong>Listen</strong> to hear the English pronunciation!</p>
+      <div class="es-box">💡 <strong>Instrucción en español:</strong> Haz clic en cada tarjeta para voltearla y ver su significado oficial del libro y su ejemplo. Usa el botón de audio para practicar cómo suena en inglés.</div>
+    </div>
+    <div class="flashcards-grid" id="flashcardsContainer"></div>
+  </section>
+
+  <!-- TAB 2: TOPIC 4 INTERACTIVE LABS -->
+  <section id="tab2" class="panel">
+    <div class="section-intro">
+      <h2>Step 2: Topic 4 Visual Labs — Inheritance vs. Environment</h2>
+      <p>Explore how <strong>sunlight, water, nutrients, and pot space</strong> change plant traits even when plants inherit the same genes.</p>
+      <div class="es-box">💡 <strong>Idea clave:</strong> Aunque dos plantas hereden los mismos rasgos, los factores del ambiente cambian qué tan altas o grandes crecen (págs. 73, 91 y 99).</div>
+    </div>
+
+    <!-- Lab 1: Sunflower & Wheat Simulator -->
+    <div class="lab-card">
+      <h3>Lab A: Sunflower &amp; Wheat Field Growth Simulator (Pages 73 &amp; 91)</h3>
+      <p>Move the environmental sliders to see how <strong>sunlight, water, and soil nutrients</strong> influence plant height:</p>
+      <div class="es-inline">Mueve los controles de luz solar, agua y nutrientes para ver cómo afectan la altura de la planta.</div>
+      <div class="lab-grid">
+        <div class="controls-box">
+          <div class="slider-row">
+            <label><span>☀️ Sunlight (Luz solar):</span> <span id="sunVal">High (Outdoor / Window)</span></label>
+            <input type="range" id="sunSlider" min="1" max="3" value="3" oninput="updatePlantLab()">
+          </div>
+          <div class="slider-row">
+            <label><span>💧 Water (Agua):</span> <span id="waterVal">Plenty</span></label>
+            <input type="range" id="waterSlider" min="1" max="3" value="3" oninput="updatePlantLab()">
+          </div>
+          <div class="slider-row">
+            <label><span>🌱 Soil Nutrients &amp; Space:</span> <span id="soilVal">Rich &amp; Wide</span></label>
+            <input type="range" id="soilSlider" min="1" max="3" value="3" oninput="updatePlantLab()">
+          </div>
+          <div class="lab-readout" id="plantReadout">
+            Outdoor / Window Plant: Gets plenty of sunlight, water, and nutrients. It makes food and grows TALL!
+          </div>
+        </div>
+        <div class="stage-box">
+          <div class="plant-visual">
+            <div class="flower-head">🌻</div>
+            <div class="plant-stem" id="plantStem"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lab 2: Bonsai Tree X-Ray -->
+    <div class="lab-card">
+      <h3>Lab B: Bonsai Tree X-Ray — Inheritance vs. Environment (Page 99)</h3>
+      <p>Click each button below to inspect what makes a bonsai tree look the way it does:</p>
+      <div class="es-inline">Haz clic en cada botón para separar qué rasgos del bonsái son heredados y cuáles vienen del ambiente.</div>
+      <div class="hotspot-btns">
+        <button class="hs-btn active" onclick="showBonsaiInfo('leaves', this)">🍃 Leaf Shape &amp; Woody Bark</button>
+        <button class="hs-btn" onclick="showBonsaiInfo('pot', this)">🪴 Small Pot &amp; Limited Soil</button>
+        <button class="hs-btn" onclick="showBonsaiInfo('trim', this)">✂️ Trimming &amp; Care</button>
+      </div>
+      <div class="lab-readout" id="bonsaiReadout">
+        <strong>INHERITED TRAIT:</strong> A bonsai tree inherits its leaf shape, bark type, and woody trunk from its parent tree. Even though it is small, it is the exact same species as a full-size tree!
+      </div>
+      <div class="es-inline" id="bonsaiEs">En español: La forma de sus hojas y su tronco leñoso son rasgos HEREDADOS de su árbol padre.</div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TOPIC 5 INTERACTIVE LABS -->
+  <section id="tab3" class="panel">
+    <div class="section-intro">
+      <h2>Step 3: Topic 5 Visual Labs — Adaptations and Survival</h2>
+      <p>See how physical traits help animals survive in their environments (Pages 109 &amp; 113).</p>
+      <div class="es-box">💡 <strong>Idea clave:</strong> Las adaptaciones (rasgos especiales) permiten que los animales se camuflen o cacen sin morir en ambientes peligrosos.</div>
+    </div>
+
+    <!-- Lab C: Moth Camouflage Simulator -->
+    <div class="lab-card">
+      <h3>Lab C: Peppered Moth Survival Simulator (Page 109)</h3>
+      <p>Switch the tree bark color between <strong>Before (Light Trees)</strong> and <strong>After (Dark Trees)</strong> to see which moth blends in and which moth predators eat:</p>
+      <div class="es-inline">Cambia el color de la corteza del árbol para ver qué polilla se camufla (blend in) y cuál es comida por los depredadores.</div>
+      <div style="margin: 12px 0;">
+        <button class="action-btn" onclick="setBark('light')">🌳 Light-Colored Trees (Before)</button>
+        <button class="action-btn" style="background:#334155; color:#fff;" onclick="setBark('dark')">🌑 Dark-Colored Trees (After)</button>
+      </div>
+      <div class="moth-arena light-bark" id="mothArena">
+        <div class="moths-row">
+          <div class="moth-card moth-light-specimen">
+            🦋 Light-Colored Moth<br><span id="lightMothStatus">✅ BLENDS IN! Hard for predators to see.</span>
+          </div>
+          <div class="moth-card moth-dark-specimen">
+            🦋 Dark-Colored Moth<br><span id="darkMothStatus">⚠️ STANDS OUT! Eaten by predators.</span>
+          </div>
+        </div>
+        <p id="mothSummary" style="font-weight:700; margin:0;">
+          Before trees became darker: Light moths blended in with light trees and survived, while dark moths stood out and were eaten by predators.
+        </p>
+      </div>
+    </div>
+
+    <!-- Lab D: Desert Mouse vs Scorpion -->
+    <div class="lab-card">
+      <h3>Lab D: Desert Mouse vs. Scorpion Survival Breakdown (Page 113)</h3>
+      <p><strong>Exam Warning:</strong> Do NOT just write <em>"because the mouse is strong."</em> Click the 3 scientific traits that explain how the mouse survives near scorpions:</p>
+      <div class="es-inline">¡Ojo para el examen! No pongas solo "porque es fuerte". Aprende los 3 rasgos científicos reales del ratón:</div>
+      <div class="hotspot-btns">
+        <button class="hs-btn active" onclick="showMouseTrait(1, this)">1. Rocky Desert Habitat</button>
+        <button class="hs-btn" onclick="showMouseTrait(2, this)">2. Venom Resistance Trait</button>
+        <button class="hs-btn" onclick="showMouseTrait(3, this)">3. Fast Hunting Adaptation</button>
+      </div>
+      <div class="lab-readout" id="mouseReadout">
+        <strong>HABITAT (Notice):</strong> The desert mouse lives in a dry, rocky environment on the ground right next to dangerous scorpions.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SENTENCE BUILDER -->
+  <section id="tab4" class="panel">
+    <div class="section-intro">
+      <h2>Step 4: Written Exam Sentence Builder (Práctica de Redacción)</h2>
+      <p>Click the English word blocks in the right order to build complete answers for the written exam!</p>
+      <div class="es-box">💡 <strong>Entrenamiento para examen escrito:</strong> Ordena los bloques para practicar cómo escribir respuestas completas de 10 puntos en inglés.</div>
+    </div>
+    <div id="buildersContainer"></div>
+  </section>
+</main>
+
+<script>
+  const vocabData = [
+    {
+      word: "parent",
+      page: "Page 63",
+      def: "A living thing that has young",
+      es: "Padre / Madre (progenitor): Ser vivo que tiene crías.",
+      ex: "A mother dog is the parent of her puppies."
+    },
+    {
+      word: "offspring",
+      page: "Page 63",
+      def: "Young organism produced by parent organisms",
+      es: "Cría / Hijo: El bebé de un animal o planta nueva.",
+      ex: "Puppies and kittens are offspring."
+    },
+    {
+      word: "inherit",
+      page: "Page 63",
+      def: "To get something from a parent",
+      es: "Heredar: Recibir rasgos de tus padres al nacer.",
+      ex: "Offspring inherit fur color and body shape from parents."
+    },
+    {
+      word: "trait",
+      page: "Page 63",
+      def: "Characteristic",
+      es: "Rasgo / Característica: Cómo es un ser vivo (color, patas, hojas).",
+      ex: "Four legs, brown fur, and a long tail are traits of a dog."
+    },
+    {
+      word: "variation",
+      page: "Page 63",
+      def: "Difference",
+      es: "Variación / Diferencia: Lo que hace distintos a dos seres del mismo tipo.",
+      ex: "One kitten is black and one is white; that is variation."
+    },
+    {
+      word: "environment",
+      page: "Page 95",
+      def: "All living and nonliving things in one place",
+      es: "Ambiente: Todo lo vivo (plantas, animales) y no vivo (luz, agua, tierra).",
+      ex: "Sunlight, water, soil, and insects are part of a plant's environment."
+    },
+    {
+      word: "factor",
+      page: "Page 95",
+      def: "Condition",
+      es: "Factor / Condición: Elemento del ambiente que afecta el crecimiento.",
+      ex: "Sunlight and water are environmental factors."
+    },
+    {
+      word: "influence",
+      page: "Page 95",
+      def: "Have an effect on something or someone",
+      es: "Influenciar / Afectar: Cambiar o modificar cómo crece algo.",
+      ex: "The environment can influence how tall a plant grows."
+    }
+  ];
+
+  function toggleSpanish() {
+    document.body.classList.toggle('show-es');
+  }
+
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function speakWord(e, text) {
+    e.stopPropagation();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  function renderFlashcards() {
+    const container = document.getElementById('flashcardsContainer');
+    container.innerHTML = vocabData.map((item, idx) => `
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="fc-top">
+          <span class="fc-tag">${item.page}</span>
+          <button class="audio-btn" onclick="speakWord(event, '${item.word}. ${item.def}')">🔊 Listen</button>
+        </div>
+        <div class="fc-front">
+          <div class="fc-word">${item.word}</div>
+          <div class="fc-hint">Click card to flip &amp; see meaning</div>
+        </div>
+        <div class="fc-back">
+          <div class="fc-def">${item.def}</div>
+          <div class="fc-ex"><strong>Example:</strong> ${item.ex}</div>
+          <div class="es-inline">${item.es}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function updatePlantLab() {
+    const sun = parseInt(document.getElementById('sunSlider').value);
+    const water = parseInt(document.getElementById('waterSlider').value);
+    const soil = parseInt(document.getElementById('soilSlider').value);
+
+    const labels = ["Low / Less", "Medium", "High / Plenty"];
+    document.getElementById('sunVal').textContent = labels[sun - 1];
+    document.getElementById('waterVal').textContent = labels[water - 1];
+    document.getElementById('soilVal').textContent = labels[soil - 1];
+
+    const score = sun + water + soil; // 3 to 9
+    const heightPx = 30 + (score - 3) * 14;
+    const stem = document.getElementById('plantStem');
+    stem.style.height = heightPx + 'px';
+    stem.style.background = score <= 4 ? '#ca8a04' : '#16a34a';
+
+    const readout = document.getElementById('plantReadout');
+    if (score >= 8) {
+      readout.innerHTML = "<strong>TALL &amp; HEALTHY PLANT:</strong> With plenty of sunlight, water, and nutrients (like the outdoor sunflower or sunny window plant), the plant makes plenty of food and grows tall!";
+    } else if (score >= 5) {
+      readout.innerHTML = "<strong>MEDIUM PLANT:</strong> When one environmental factor is lower (less space in a pot or partial shade), growth is limited.";
+    } else {
+      readout.innerHTML = "<strong>SHORTER PLANT (Floor / Dry Wheat Section):</strong> Less sunlight, less water, or fewer nutrients prevent the plant from making enough food, so it grows shorter!";
+    }
+  }
+
+  function showBonsaiInfo(type, btn) {
+    btn.parentElement.querySelectorAll('.hs-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const readout = document.getElementById('bonsaiReadout');
+    const es = document.getElementById('bonsaiEs');
+    if (type === 'leaves') {
+      readout.innerHTML = "<strong>INHERITED TRAIT:</strong> A bonsai tree inherits its leaf shape, bark texture, and woody trunk from its parent tree.";
+      es.textContent = "En español: La forma de las hojas y el tronco leñoso son rasgos HEREDADOS del árbol padre.";
+    } else if (type === 'pot') {
+      readout.innerHTML = "<strong>ENVIRONMENTAL FACTOR:</strong> Growing in a small pot with less soil and limited space for roots keeps the bonsai tree miniature.";
+      es.textContent = "En español: La maceta pequeña y poca tierra son factores del AMBIENTE que limitan su tamaño.";
+    } else {
+      readout.innerHTML = "<strong>ENVIRONMENTAL FACTOR:</strong> Regular trimming (pruning) by a gardener is an environmental factor that shapes its small size.";
+      es.textContent = "En español: La poda constante es otro factor del AMBIENTE que mantiene pequeño al bonsái.";
+    }
+  }
+
+  function setBark(mode) {
+    const arena = document.getElementById('mothArena');
+    const lightStatus = document.getElementById('lightMothStatus');
+    const darkStatus = document.getElementById('darkMothStatus');
+    const summary = document.getElementById('mothSummary');
+    if (mode === 'light') {
+      arena.className = 'moth-arena light-bark';
+      lightStatus.textContent = "✅ BLENDS IN! Hard for predators to see.";
+      darkStatus.textContent = "⚠️ STANDS OUT! Eaten by predators.";
+      summary.textContent = "Before trees became darker: Light moths blended in with light trees and survived, while dark moths stood out and were eaten by predators.";
+    } else {
+      arena.className = 'moth-arena dark-bark';
+      lightStatus.textContent = "⚠️ STANDS OUT! Eaten by predators.";
+      darkStatus.textContent = "✅ BLENDS IN! Hard for predators to see.";
+      summary.textContent = "After trees became darker: Dark moths blended in with dark tree bark and survived, while light moths stood out.";
+    }
+  }
+
+  function showMouseTrait(num, btn) {
+    btn.parentElement.querySelectorAll('.hs-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const readout = document.getElementById('mouseReadout');
+    if (num === 1) {
+      readout.innerHTML = "<strong>1. HABITAT (Notice):</strong> The desert mouse lives in a dry, rocky environment on the ground right next to dangerous scorpions.";
+    } else if (num === 2) {
+      readout.innerHTML = "<strong>2. VENOM RESISTANCE (Adaptation):</strong> The mouse has a special inherited body trait that blocks scorpion venom from hurting it!";
+    } else {
+      readout.innerHTML = "<strong>3. HUNTING ADAPTATION:</strong> Its fast reflexes and special traits allow it to hunt and eat scorpions safely to survive in the desert.";
+    }
+  }
+
+  const builderPrompts = [
+    {
+      title: "Challenge 1 (Page 91 - Farmer's Wheat Field):",
+      question: "What environmental factors make wheat plants grow shorter?",
+      es: "Ordena las palabras para responder qué factores hacen que el trigo crezca más bajo:",
+      chunks: ["Less water,", "sunlight,", "or nutrients", "make plants", "grow shorter."]
+    },
+    {
+      title: "Challenge 2 (Page 99 - Plant on the Floor):",
+      question: "Why did the plant on the floor grow shorter than the plant in the window?",
+      es: "Ordena los bloques para explicar por qué la planta del piso creció más baja:",
+      chunks: ["The plant on the floor", "got less sunlight", "to make food,", "so it grew shorter."]
+    },
+    {
+      title: "Challenge 3 (Page 109 - Moth Survival):",
+      question: "What happened to dark moths before trees became darker?",
+      es: "Ordena los bloques para explicar qué pasó con las polillas oscuras antes de que los árboles se oscurecieran:",
+      chunks: ["Dark moths", "could not blend in", "with light trees", "and were eaten by predators."]
+    },
+    {
+      title: "Challenge 4 (Page 113 - Mouse & Scorpion):",
+      question: "How is the mouse able to live near scorpions?",
+      es: "Ordena los bloques para dar la respuesta científica correcta del ratón:",
+      chunks: ["The mouse has", "special traits", "that protect it", "from scorpion venom."]
+    }
+  ];
+
+  function renderBuilders() {
+    const container = document.getElementById('buildersContainer');
+    container.innerHTML = builderPrompts.map((b, bIdx) => {
+      const shuffled = [...b.chunks].sort(() => Math.random() - 0.5);
+      return `
+        <div class="builder-card" id="bcard-${bIdx}">
+          <h4 style="margin:0 0 4px 0; color:#1d4ed8;">${b.title}</h4>
+          <p style="margin:0; font-weight:700;">${b.question}</p>
+          <div class="es-inline">${b.es}</div>
+          <div class="answer-slot" id="slot-${bIdx}"></div>
+          <div class="chips-pool" id="pool-${bIdx}">
+            ${shuffled.map(chunk => `<span class="word-chip" onclick="toggleChunk(this, ${bIdx})">${chunk}</span>`).join('')}
+          </div>
+          <button class="action-btn" onclick="checkBuilder(${bIdx})">Check Sentence</button>
+          <button class="reset-btn" onclick="resetBuilder(${bIdx})">Reset</button>
+          <div id="fb-${bIdx}" style="margin-top:10px; font-weight:700;"></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function toggleChunk(chip, bIdx) {
+    const slot = document.getElementById(`slot-${bIdx}`);
+    const pool = document.getElementById(`pool-${bIdx}`);
+    if (chip.parentElement === pool) {
+      chip.classList.add('in-slot');
+      slot.appendChild(chip);
+    } else {
+      chip.classList.remove('in-slot');
+      pool.appendChild(chip);
+    }
+  }
+
+  function checkBuilder(bIdx) {
+    const slot = document.getElementById(`slot-${bIdx}`);
+    const userWords = Array.from(slot.children).map(c => c.textContent).join(' ');
+    const target = builderPrompts[bIdx].chunks.join(' ');
+    const fb = document.getElementById(`fb-${bIdx}`);
+    if (userWords === target) {
+      fb.style.color = '#059669';
+      fb.textContent = "✅ Perfect! Great sentence for the written exam!";
+    } else {
+      fb.style.color = '#dc2626';
+      fb.textContent = "❌ Not quite in order yet. Read it aloud and check the flow!";
+    }
+  }
+
+  function resetBuilder(bIdx) {
+    const slot = document.getElementById(`slot-${bIdx}`);
+    const pool = document.getElementById(`pool-${bIdx}`);
+    Array.from(slot.children).forEach(c => {
+      c.classList.remove('in-slot');
+      pool.appendChild(c);
+    });
+    document.getElementById(`fb-${bIdx}`).textContent = '';
+  }
+
+  renderFlashcards();
+  renderBuilders();
+</script>
+</body>
+</html>
