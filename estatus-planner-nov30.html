@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estatus Operativo — Equipo de Diseño | Grupo Rey</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11px !important;
+      }
+      .print-clean {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased">
+
+  <!-- Toast de confirmación (sin alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-slate-700 dark:border-slate-200">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
+      <span id="toast-msg">Listo</span>
+    </div>
+  </div>
+
+  <!-- 1. HEADER EJECUTIVO MINIMALISTA -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-600 flex items-center justify-center text-white shadow-sm shrink-0">
+            <i data-lucide="briefcase" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Estatus Operativo — Equipo de Diseño
+              </h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                <i data-lucide="calendar" class="w-3 h-3"></i>
+                Corte: 30 Nov 2026
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Grupo Rey / Team Rey • 9 Diseñadores Operativos en Ejecución
+            </p>
+          </div>
+        </div>
+
+        <!-- Acciones rápidas -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="copyReport()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition active:scale-95 cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copiar Reporte (WhatsApp/Email)</span>
+          </button>
+
+          <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition active:scale-95 cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Exportar CSV</span>
+          </button>
+
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition active:scale-95 cursor-pointer">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Imprimir / PDF</span>
+          </button>
+
+          <button onclick="toggleTheme()" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer" title="Modo Día / Noche">
+            <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- 2. BLOQUE SUPERIOR COMPACTO DE STATS DE RESUMEN -->
+    <section class="space-y-3">
+      <!-- 3 KPIs Principales Compactos -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Total Proyectos -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl px-4 py-3.5 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between print-clean">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Proyectos Activos Únicos</p>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="stat-total" class="text-2xl font-extrabold text-slate-900 dark:text-white">60</span>
+              <span id="stat-total-ref" class="text-xs text-slate-500 dark:text-slate-400">de 60 consolidados</span>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center">
+            <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <!-- En Progreso vs Sin Iniciar -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl px-4 py-3.5 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between print-clean">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">En Progreso vs. Sin Iniciar</p>
+            <div class="flex items-center gap-3 mt-1">
+              <span class="inline-flex items-center gap-1.5 text-sm font-bold text-sky-600 dark:text-sky-400">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                <span id="stat-progress">46</span> En progreso
+              </span>
+              <span class="text-slate-300 dark:text-slate-700">|</span>
+              <span class="inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 dark:text-amber-400">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span id="stat-notstarted">14</span> Sin iniciar
+              </span>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <!-- Proyectos Compartidos -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl px-4 py-3.5 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between print-clean">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Compartidos (2+ Diseñadores)</p>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="stat-shared" class="text-2xl font-extrabold text-purple-600 dark:text-purple-400">27</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">proyectos colaborativos</span>
+            </div>
+          </div>
+          <button onclick="toggleSharedQuick()" id="btn-quick-shared" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 hover:bg-purple-100 transition cursor-pointer no-print">
+            Filtrar
+          </button>
+        </div>
+      </div>
+
+      <!-- Chips Interactivos de los 9 Diseñadores Operativos -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 print-clean">
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+            <i data-lucide="users" class="w-3.5 h-3.5 text-rose-500"></i>
+            Carga Individual por Diseñador (9 Operativos — clic para filtrar)
+          </span>
+          <span id="designer-chip-hint" class="text-[11px] text-slate-400 hidden sm:inline">
+            Incluye proyectos individuales y compartidos
+          </span>
+        </div>
+        <div id="designer-chips" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2">
+          <!-- Renderizado dinámico de los 9 diseñadores -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BARRA DE FILTROS SENCILLA + SELECTOR DE VISTA -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800 no-print">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
+        <!-- Buscador -->
+        <div class="lg:col-span-4">
+          <label for="filter-search" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Buscar Proyecto o Marca</label>
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="filter-search" placeholder="Ej. Toallas, Navidad, Grilla..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500" />
+          </div>
+        </div>
+
+        <!-- Selector Diseñador -->
+        <div class="lg:col-span-2">
+          <label for="filter-designer" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Diseñador</label>
+          <select id="filter-designer" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500">
+            <option value="ALL">Todos (9)</option>
+            <option value="Ashley">Ashley</option>
+            <option value="Chrystyn">Chrystyn</option>
+            <option value="Ildeana">Ildeana</option>
+            <option value="Ana">Ana</option>
+            <option value="Marissa">Marissa</option>
+            <option value="Mateo">Mateo</option>
+            <option value="Melissa">Melissa</option>
+            <option value="Nancy">Nancy</option>
+            <option value="Osvaldo">Osvaldo</option>
+          </select>
+        </div>
+
+        <!-- Selector Marca -->
+        <div class="lg:col-span-3">
+          <label for="filter-brand" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Marca</label>
+          <select id="filter-brand" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500">
+            <option value="ALL">Todas las marcas</option>
+            <option value="Metro Plus">Metro Plus</option>
+            <option value="Farma Ahorro">Farma Ahorro</option>
+            <option value="SM Rey">SM Rey</option>
+            <option value="Multimarcas">Multimarcas</option>
+            <option value="Romero">Romero</option>
+            <option value="ZAZ">ZAZ</option>
+            <option value="Delivery">Delivery</option>
+            <option value="Mr. Precio">Mr. Precio</option>
+            <option value="Metro Farmacias">Metro Farmacias</option>
+            <option value="Punto de Oro">Punto de Oro</option>
+            <option value="Hiper Rey">Hiper Rey</option>
+            <option value="Rey / Romero">Rey / Romero</option>
+          </select>
+        </div>
+
+        <!-- Selector Estatus -->
+        <div class="lg:col-span-2">
+          <label for="filter-status" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Estatus</label>
+          <select id="filter-status" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500">
+            <option value="ALL">Todos</option>
+            <option value="In progress">En progreso</option>
+            <option value="Not started">Sin iniciar</option>
+          </select>
+        </div>
+
+        <!-- Botón Limpiar -->
+        <div class="lg:col-span-1">
+          <button onclick="resetFilters()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700 transition flex items-center justify-center gap-1 cursor-pointer" title="Limpiar filtros">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span class="lg:hidden">Limpiar filtros</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra secundaria: Alternador de Vista -->
+      <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 self-start">
+          <button onclick="setViewMode('consolidated')" id="btn-view-consolidated" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">
+            Vista Consolidada por Proyecto
+          </button>
+          <button onclick="setViewMode('grouped')" id="btn-view-grouped" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            Vista Agrupada por Diseñador
+          </button>
+        </div>
+
+        <div class="text-xs text-slate-500 dark:text-slate-400">
+          Mostrando <strong id="showing-label" class="text-slate-900 dark:text-white">60 proyectos</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TABLA PRINCIPAL PROTAGONISTA -->
+    <section id="consolidated-section" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden print-clean">
+      <!-- Vista Desktop (Tabla de 4 Columnas Exactas) -->
+      <div class="hidden md:block overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <th class="py-3.5 px-5 w-[26%]">Diseñador</th>
+              <th class="py-3.5 px-5 w-[34%]">Proyecto</th>
+              <th class="py-3.5 px-5 w-[18%]">Marca</th>
+              <th class="py-3.5 px-5 w-[22%]">Estatus</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+            <!-- Filas renderizadas por JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Vista Móvil (Tarjetas ultra-limpias con los mismos 4 datos) -->
+      <div id="mobile-cards" class="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+        <!-- Tarjetas renderizadas por JS -->
+      </div>
+
+      <!-- Estado vacío -->
+      <div id="empty-state" class="hidden py-12 px-4 text-center">
+        <i data-lucide="search-x" class="w-8 h-8 text-slate-400 mx-auto mb-2"></i>
+        <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">No se encontraron proyectos con esos filtros</p>
+        <button onclick="resetFilters()" class="mt-3 px-4 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">
+          Mostrar todos
+        </button>
+      </div>
+    </section>
+
+    <!-- VISTA ALTERNATIVA: AGRUPADA POR DISEÑADOR -->
+    <section id="grouped-section" class="hidden space-y-4">
+      <!-- Bloques por diseñador renderizados dinámicamente -->
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // LOS 9 DISEÑADORES OPERATIVOS
+    // =========================================================================
+    const ALL_DESIGNERS = [
+      "Ashley",
+      "Chrystyn",
+      "Ildeana",
+      "Ana",
+      "Marissa",
+      "Mateo",
+      "Melissa",
+      "Nancy",
+      "Osvaldo"
+    ];
+
+    const DESIGNER_COLORS = {
+      "Ashley":   "bg-blue-600 text-white",
+      "Chrystyn": "bg-orange-500 text-white",
+      "Ildeana":  "bg-emerald-600 text-white",
+      "Ana":      "bg-purple-600 text-white",
+      "Marissa":  "bg-indigo-600 text-white",
+      "Mateo":    "bg-teal-600 text-white",
+      "Melissa":  "bg-amber-600 text-white",
+      "Nancy":    "bg-rose-600 text-white",
+      "Osvaldo":  "bg-slate-800 text-white dark:bg-slate-600"
+    };
+
+    // =========================================================================
+    // BASE DE DATOS EXACTA CONSOLIDADA DE LAS 9 IMÁGENES (60 PROYECTOS ÚNICOS)
+    // =========================================================================
+    const PROJECTS = [
+      { id: 1,  project: "Farma Ahorro | Doña Rosa parte 2", brand: "Farma Ahorro", status: "In progress", stage: "7. Revisión Cliente", designers: ["Ashley"] },
+      { id: 2,  project: "Multimarcas | Se Vale Todo", brand: "Multimarcas", status: "In progress", stage: "7. Revisión Cliente", designers: ["Ashley", "Chrystyn", "Ildeana"] },
+      { id: 3,  project: "Metro Plus | Bebé nov-enero", brand: "Metro Plus", status: "In progress", stage: "5. Proceso Contenido", designers: ["Ashley", "Melissa"] },
+      { id: 4,  project: "Metro Plus | Verano 2027", brand: "Metro Plus", status: "In progress", stage: "4. Proceso Arte", designers: ["Ashley", "Melissa"] },
+      { id: 5,  project: "Metro Plus | Día de la Madre", brand: "Metro Plus", status: "In progress", stage: "4. Proceso Arte", designers: ["Ashley", "Ana"] },
+      { id: 6,  project: "Romero | Navidad_RRSS", brand: "Romero", status: "In progress", stage: "5. Proceso Contenido", designers: ["Ashley"] },
+      { id: 7,  project: "Metro Farmacias | 360° digital banner web", brand: "Metro Farmacias", status: "In progress", stage: "7. Revisión Cliente", designers: ["Ashley"] },
+      { id: 8,  project: "METRO PLUS | FARMA | Plantillas Ofertas Diciembre", brand: "Metro Plus / Farma Ahorro", status: "In progress", stage: "6. Revisión Interna", designers: ["Ashley", "Mateo", "Osvaldo"] },
+      { id: 9,  project: "DELIVERY | Grilla diciembre", brand: "Delivery", status: "Not started", stage: "7. Revisión Cliente", designers: ["Ashley"] },
+      { id: 10, project: "Metro Plus | 25% de descuento en vinos y licores", brand: "Metro Plus", status: "In progress", stage: "4. Proceso Arte", designers: ["Ashley", "Melissa"] },
+      { id: 11, project: "Metro Plus | Navidad promo Shark", brand: "Metro Plus", status: "In progress", stage: "4. Proceso Arte", designers: ["Ashley"] },
+      { id: 12, project: "SM REY | Navidad Musical_Abono Favorito B2B", brand: "SM Rey", status: "In progress", stage: "8. Ajustes Cliente", designers: ["Chrystyn", "Osvaldo"] },
+      { id: 13, project: "Rey | Romero | producto nuevo", brand: "Rey / Romero", status: "In progress", stage: "11. On Hold", designers: ["Chrystyn"] },
+      { id: 14, project: "Multimarcas | Promo Toallas | AV", brand: "Multimarcas", status: "In progress", stage: "4. Proceso Arte", designers: ["Chrystyn", "Osvaldo"] },
+      { id: 15, project: "Multimarcas | Promo Toallas | Logos marcas participantes", brand: "Multimarcas", status: "In progress", stage: "4. Proceso Arte", designers: ["Chrystyn"] },
+      { id: 16, project: "SM Rey | Romero | Logos corre por tu jamón", brand: "SM Rey / Romero", status: "In progress", stage: "4. Proceso Arte", designers: ["Chrystyn", "Ana", "Osvaldo"] },
+      { id: 17, project: "Rey | ROMERO | Promo Arboles y Flores Navidad", brand: "Rey / Romero", status: "In progress", stage: "4. Proceso Arte", designers: ["Chrystyn"] },
+      { id: 18, project: "ZAZ | Campaña Fiestas Fin de Año", brand: "ZAZ", status: "Not started", stage: "4. Proceso Arte", designers: ["Chrystyn", "Mateo"] },
+      { id: 19, project: "Mr. Precio | PAC Q3- sept, oct, nov y dic", brand: "Mr. Precio", status: "In progress", stage: "3. Proceso Creativo", designers: ["Ildeana", "Osvaldo"] },
+      { id: 20, project: "Farma Ahorro | Navidad", brand: "Farma Ahorro", status: "In progress", stage: "4. Proceso Arte", designers: ["Ildeana", "Ana"] },
+      { id: 21, project: "FARMA AHORRO - DIGITAL / NOVIEMBRE", brand: "Farma Ahorro", status: "In progress", stage: "6. Revisión Interna", designers: ["Ildeana", "Melissa"] },
+      { id: 22, project: "PDO | Promo Heineken", brand: "Punto de Oro", status: "Not started", stage: "6. Revisión Interna", designers: ["Ildeana"] },
+      { id: 23, project: "Mr. Precio_Día de la Madre", brand: "Mr. Precio", status: "Not started", stage: "9. Producción Final", designers: ["Ildeana"] },
+      { id: 24, project: "ZAZ | Volante Metro Plus | Malecón", brand: "ZAZ", status: "Not started", stage: "1. Solicitudes / Intake", designers: ["Ildeana"] },
+      { id: 25, project: "Multimarcas | Promo Toallas | 360 Digital", brand: "Multimarcas", status: "In progress", stage: "6. Revisión Interna", designers: ["Ana"] },
+      { id: 26, project: "Multimarcas | Promo Toallas | RRSS", brand: "Multimarcas", status: "In progress", stage: "4. Proceso Arte", designers: ["Ana", "Melissa"] },
+      { id: 27, project: "Romero | Renovación Combos To Go", brand: "Romero", status: "In progress", stage: "6. Revisión Interna", designers: ["Ana"] },
+      { id: 28, project: "Farma Ahorro | Renovación Farma Antojo nov-enero.", brand: "Farma Ahorro", status: "In progress", stage: "4. Proceso Arte", designers: ["Ana", "Melissa"] },
+      { id: 29, project: "Romero | Día de la madre", brand: "Romero", status: "In progress", stage: "4. Proceso Arte", designers: ["Ana", "Melissa"] },
+      { id: 30, project: "Farma Ahorro | Navidad 360° digital", brand: "Farma Ahorro", status: "In progress", stage: "7. Revisión Cliente", designers: ["Ana"] },
+      { id: 31, project: "Multimarcas | Promo Toallas_DIGITAL", brand: "Multimarcas", status: "In progress", stage: "3. Proceso Creativo", designers: ["Ana"] },
+      { id: 32, project: "SM Rey | Navidad Musical 2026_OOH", brand: "SM Rey", status: "In progress", stage: "4. Proceso Arte", designers: ["Marissa", "Osvaldo"] },
+      { id: 33, project: "Multimarcas | Promo Toallas_DOOH", brand: "Multimarcas", status: "In progress", stage: "6. Revisión Interna", designers: ["Marissa", "Melissa"] },
+      { id: 34, project: "ZAZ | SUPERPROMO MAXELL", brand: "ZAZ", status: "In progress", stage: "6. Revisión Interna", designers: ["Marissa", "Mateo"] },
+      { id: 35, project: "Rey-Romero | Promo Toallas_POP", brand: "Rey / Romero", status: "In progress", stage: "10. Entregado / Salida", designers: ["Marissa"] },
+      { id: 36, project: "Metro Plus | Davivienda Diciembre", brand: "Metro Plus", status: "Not started", stage: "4. Proceso Arte", designers: ["Marissa"] },
+      { id: 37, project: "GRILLA REY DELIVERY (Digital) | DICIEMBRE", brand: "Delivery", status: "Not started", stage: "5. Proceso Contenido", designers: ["Marissa", "Osvaldo"] },
+      { id: 38, project: "SM Rey | Davivienda diciembre", brand: "SM Rey", status: "Not started", stage: "4. Proceso Arte", designers: ["Marissa"] },
+      { id: 39, project: "Metro Plus | Renovación Comidas preparadas", brand: "Metro Plus", status: "In progress", stage: "7. Revisión Cliente", designers: ["Mateo", "Melissa"] },
+      { id: 40, project: "Farma Ahorro | Crucito capitulo 8", brand: "Farma Ahorro", status: "In progress", stage: "4. Proceso Arte", designers: ["Mateo"] },
+      { id: 41, project: "Metro Plus | Renovación Fitness nov-enero", brand: "Metro Plus", status: "In progress", stage: "4. Proceso Arte", designers: ["Mateo", "Melissa"] },
+      { id: 42, project: "Metro Plus | Renovación empanada y jugo", brand: "Metro Plus", status: "In progress", stage: "7. Revisión Cliente", designers: ["Mateo"] },
+      { id: 43, project: "Metro Plus | Combos diciembre", brand: "Metro Plus", status: "Not started", stage: "7. Revisión Cliente", designers: ["Mateo"] },
+      { id: 44, project: "Farma Ahorro | Renovación 30% dic-marzo", brand: "Farma Ahorro", status: "In progress", stage: "6. Revisión Interna", designers: ["Mateo"] },
+      { id: 45, project: "Metro Plus | Navidad - Ruta de Santa", brand: "Metro Plus", status: "Not started", stage: "3. Proceso Creativo", designers: ["Mateo", "Melissa"] },
+      { id: 46, project: "ROMERO - GRILLA MENSUAL | Diciembre 2026", brand: "Romero", status: "Not started", stage: "5. Proceso Contenido", designers: ["Mateo", "Melissa"] },
+      { id: 47, project: "Metro Plus | Contenido Mensual", brand: "Metro Plus", status: "In progress", stage: "5. Proceso Contenido", designers: ["Mateo", "Melissa", "Osvaldo"] },
+      { id: 48, project: "Metro Plus | Día de la Madre - actividades", brand: "Metro Plus", status: "In progress", stage: "7. Revisión Cliente", designers: ["Mateo"] },
+      { id: 49, project: "SM REY | Abono Favorito B2B", brand: "SM Rey", status: "In progress", stage: "11. On Hold", designers: ["Melissa"] },
+      { id: 50, project: "Multimarcas | Promo Toallas_OOH", brand: "Multimarcas", status: "In progress", stage: "8. Ajustes Cliente", designers: ["Melissa"] },
+      { id: 51, project: "Metro Plus | Promo Toallas_POP", brand: "Metro Plus", status: "In progress", stage: "8. Ajustes Cliente", designers: ["Melissa"] },
+      { id: 52, project: "Farma Ahorro | Promo Toallas_POP", brand: "Farma Ahorro", status: "In progress", stage: "8. Ajustes Cliente", designers: ["Melissa"] },
+      { id: 53, project: "SHOPPER | DINAMICA 12 REY-ROMERO", brand: "Rey / Romero", status: "Not started", stage: "4. Proceso Arte", designers: ["Nancy"] },
+      { id: 54, project: "METRO | BLACK WEEK Ofertas", brand: "Metro Plus", status: "In progress", stage: "4. Proceso Arte", designers: ["Nancy", "Osvaldo"] },
+      { id: 55, project: "REY - GRILLA MENSUAL | Diciembre 2026", brand: "SM Rey", status: "Not started", stage: "5. Proceso Contenido", designers: ["Nancy", "Osvaldo"] },
+      { id: 56, project: "REY | ROMERO | INTERNAS NOV 26 AL 9 Dic", brand: "Rey / Romero", status: "In progress", stage: "1. Solicitudes / Intake", designers: ["Nancy", "Osvaldo"] },
+      { id: 57, project: "SM Rey | Día de la madre", brand: "SM Rey", status: "In progress", stage: "10. Entregado / Salida", designers: ["Osvaldo"] },
+      { id: 58, project: "HIPER REY | GIFT CARD empaque icónico genérico", brand: "Hiper Rey", status: "In progress", stage: "4. Proceso Arte", designers: ["Osvaldo"] },
+      { id: 59, project: "Delivery | Tu frescura va en camino", brand: "Delivery", status: "In progress", stage: "11. On Hold", designers: ["Osvaldo"] },
+      { id: 60, project: "SM REY | Navidad Musical_Pauta Digital", brand: "SM Rey", status: "Not started", stage: "4. Proceso Arte", designers: ["Osvaldo"] }
+    ];
+
+    // Estado de la aplicación
+    const state = {
+      search: "",
+      designer: "ALL",
+      brand: "ALL",
+      status: "ALL",
+      onlyShared: false,
+      viewMode: "consolidated" // 'consolidated' | 'grouped'
+    };
+
+    // Colores institucionales sutiles por marca
+    function getBrandStyle(brand) {
+      const b = brand.toLowerCase();
+      if (b.includes("sm rey") || b.includes("hiper rey")) {
+        return "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/60";
+      }
+      if (b.includes("metro plus")) {
+        return "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60";
+      }
+      if (b.includes("farma")) {
+        return "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60";
+      }
+      if (b.includes("multimarcas")) {
+        return "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800/60";
+      }
+      if (b.includes("romero")) {
+        return "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60";
+      }
+      if (b.includes("zaz") || b.includes("metro farmacias")) {
+        return "bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-950/50 dark:text-cyan-300 dark:border-cyan-800/60";
+      }
+      if (b.includes("mr. precio")) {
+        return "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60";
+      }
+      if (b.includes("delivery")) {
+        return "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60";
+      }
+      return "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700";
+    }
+
+    // Inicialización
+    document.addEventListener("DOMContentLoaded", () => {
+      bindFilterEvents();
+      renderAll();
+      lucide.createIcons();
+    });
+
+    function bindFilterEvents() {
+      document.getElementById("filter-search").addEventListener("input", (e) => {
+        state.search = e.target.value.trim().toLowerCase();
+        renderAll();
+      });
+
+      document.getElementById("filter-designer").addEventListener("change", (e) => {
+        state.designer = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("filter-brand").addEventListener("change", (e) => {
+        state.brand = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("filter-status").addEventListener("change", (e) => {
+        state.status = e.target.value;
+        renderAll();
+      });
+    }
+
+    function getFilteredProjects() {
+      return PROJECTS.filter(item => {
+        if (state.search) {
+          const text = `${item.project} ${item.brand} ${item.designers.join(" ")} ${item.stage}`.toLowerCase();
+          if (!text.includes(state.search)) return false;
+        }
+        if (state.designer !== "ALL" && !item.designers.includes(state.designer)) {
+          return false;
+        }
+        if (state.brand !== "ALL") {
+          // Coincidencia flexible para marcas compuestas (ej. "Metro Plus / Farma Ahorro" al filtrar Metro Plus o Farma Ahorro)
+          if (item.brand !== state.brand && !item.brand.includes(state.brand)) {
+            return false;
+          }
+        }
+        if (state.status !== "ALL" && item.status !== state.status) {
+          return false;
+        }
+        if (state.onlyShared && item.designers.length < 2) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAll() {
+      const filtered = getFilteredProjects();
+      renderSummaryStats(filtered);
+      renderDesignerChips();
+      if (state.viewMode === "consolidated") {
+        renderConsolidatedTable(filtered);
+      } else {
+        renderGroupedByDesigner(filtered);
+      }
+      lucide.createIcons();
+    }
+
+    function renderSummaryStats(filtered) {
+      const total = filtered.length;
+      const inProgress = filtered.filter(p => p.status === "In progress").length;
+      const notStarted = filtered.filter(p => p.status === "Not started").length;
+      const shared = filtered.filter(p => p.designers.length >= 2).length;
+
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-total-ref").textContent = `de ${PROJECTS.length} consolidados`;
+      document.getElementById("stat-progress").textContent = inProgress;
+      document.getElementById("stat-notstarted").textContent = notStarted;
+      document.getElementById("stat-shared").textContent = shared;
+
+      const btnShared = document.getElementById("btn-quick-shared");
+      if (state.onlyShared) {
+        btnShared.textContent = "Activo ✓";
+        btnShared.className = "px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white border border-purple-600 transition cursor-pointer no-print";
+      } else {
+        btnShared.textContent = "Filtrar";
+        btnShared.className = "px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 hover:bg-purple-100 transition cursor-pointer no-print";
+      }
+    }
+
+    function renderDesignerChips() {
+      const container = document.getElementById("designer-chips");
+      container.innerHTML = "";
+
+      // Calculamos conteos considerando los demás filtros activos (marca, estatus, búsqueda, compartidos)
+      const contextList = PROJECTS.filter(item => {
+        if (state.search) {
+          const text = `${item.project} ${item.brand} ${item.designers.join(" ")} ${item.stage}`.toLowerCase();
+          if (!text.includes(state.search)) return false;
+        }
+        if (state.brand !== "ALL" && item.brand !== state.brand && !item.brand.includes(state.brand)) return false;
+        if (state.status !== "ALL" && item.status !== state.status) return false;
+        if (state.onlyShared && item.designers.length < 2) return false;
+        return true;
+      });
+
+      ALL_DESIGNERS.forEach(name => {
+        const count = contextList.filter(p => p.designers.includes(name)).length;
+        const isActive = state.designer === name;
+
+        const chip = document.createElement("button");
+        chip.onclick = () => selectDesigner(name);
+        chip.className = `flex flex-col items-center justify-center p-2 rounded-xl border text-center transition cursor-pointer ${
+          isActive
+            ? "bg-rose-600 text-white border-rose-600 shadow-sm"
+            : "bg-slate-50/80 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100"
+        }`;
+
+        chip.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full ${isActive ? "bg-white text-rose-600" : DESIGNER_COLORS[name]} text-[10px] font-bold flex items-center justify-center shrink-0">
+              ${name.slice(0, 1)}
+            </span>
+            <span class="text-xs font-semibold truncate">${name}</span>
+          </div>
+          <span class="text-sm font-extrabold mt-1 ${isActive ? "text-white" : "text-slate-900 dark:text-white"}">
+            ${count} <span class="text-[10px] font-normal ${isActive ? "text-rose-100" : "text-slate-400"}">proy.</span>
+          </span>
+        `;
+        container.appendChild(chip);
+      });
+    }
+
+    function renderDesignersCell(designers) {
+      const isShared = designers.length >= 2;
+      const badges = designers.map(d => `
+        <button onclick="selectDesigner('${d}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200/90 dark:border-slate-700 transition cursor-pointer" title="Filtrar por ${d}">
+          <span class="w-4 h-4 rounded-full ${DESIGNER_COLORS[d]} text-[9px] font-bold flex items-center justify-center">
+            ${d.slice(0, 1)}
+          </span>
+          ${d}
+        </button>
+      `).join("");
+
+      return `
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${badges}
+          ${isShared ? `
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-purple-50 text-purple-700 dark:bg-purple-950/70 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/70">
+              Compartido
+            </span>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderStatusCell(item) {
+      const isProgress = item.status === "In progress";
+      const label = isProgress ? "En progreso" : "Sin iniciar";
+      const dotClass = isProgress ? "bg-sky-500" : "bg-amber-400";
+      const textClass = isProgress ? "text-sky-700 dark:text-sky-300" : "text-amber-700 dark:text-amber-300";
+
+      return `
+        <div class="flex flex-col">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold ${textClass}">
+            <span class="w-2 h-2 rounded-full ${dotClass} shrink-0"></span>
+            ${label}
+          </span>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            ${item.stage}
+          </span>
+        </div>
+      `;
+    }
+
+    function renderConsolidatedTable(filtered) {
+      const tbody = document.getElementById("table-body");
+      const mobileCards = document.getElementById("mobile-cards");
+      const emptyState = document.getElementById("empty-state");
+
+      document.getElementById("showing-label").textContent = `${filtered.length} proyectos únicos`;
+      tbody.innerHTML = "";
+      mobileCards.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      filtered.forEach(item => {
+        // Fila Desktop (4 columnas exactas: DISEÑADOR / PROYECTO / MARCA / ESTATUS)
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors";
+        tr.innerHTML = `
+          <td class="py-3.5 px-5 align-middle">${renderDesignersCell(item.designers)}</td>
+          <td class="py-3.5 px-5 align-middle font-semibold text-slate-900 dark:text-slate-100">${item.project}</td>
+          <td class="py-3.5 px-5 align-middle">
+            <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold border ${getBrandStyle(item.brand)}">
+              ${item.brand}
+            </span>
+          </td>
+          <td class="py-3.5 px-5 align-middle">${renderStatusCell(item)}</td>
+        `;
+        tbody.appendChild(tr);
+
+        // Tarjeta Móvil
+        const card = document.createElement("div");
+        card.className = "p-4 space-y-2.5";
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-semibold border ${getBrandStyle(item.brand)}">
+              ${item.brand}
+            </span>
+            <div class="text-right">
+              ${renderStatusCell(item)}
+            </div>
+          </div>
+          <p class="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+            ${item.project}
+          </p>
+          <div class="pt-1">
+            ${renderDesignersCell(item.designers)}
+          </div>
+        `;
+        mobileCards.appendChild(card);
+      });
+    }
+
+    function renderGroupedByDesigner(filtered) {
+      const container = document.getElementById("grouped-section");
+      container.innerHTML = "";
+
+      const designersToRender = state.designer === "ALL" ? ALL_DESIGNERS : [state.designer];
+      let totalBlocks = 0;
+
+      designersToRender.forEach(designerName => {
+        const designerProjects = filtered.filter(p => p.designers.includes(designerName));
+        if (designerProjects.length === 0) return;
+        totalBlocks++;
+
+        const inProgCount = designerProjects.filter(p => p.status === "In progress").length;
+        const notStartCount = designerProjects.filter(p => p.status === "Not started").length;
+
+        const block = document.createElement("div");
+        block.className = "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden print-clean";
+
+        const rowsHTML = designerProjects.map(item => `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="py-3 px-5 w-[26%]">${renderDesignersCell(item.designers)}</td>
+            <td class="py-3 px-5 w-[34%] font-semibold text-slate-900 dark:text-slate-100">${item.project}</td>
+            <td class="py-3 px-5 w-[18%]">
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold border ${getBrandStyle(item.brand)}">
+                ${item.brand}
+              </span>
+            </td>
+            <td class="py-3 px-5 w-[22%]">${renderStatusCell(item)}</td>
+          </tr>
+        `).join("");
+
+        const mobileRowsHTML = designerProjects.map(item => `
+          <div class="p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block px-2 py-0.5 rounded-lg text-xs font-semibold border ${getBrandStyle(item.brand)}">${item.brand}</span>
+              ${renderStatusCell(item)}
+            </div>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">${item.project}</p>
+            <div>${renderDesignersCell(item.designers)}</div>
+          </div>
+        `).join("");
+
+        block.innerHTML = `
+          <div class="px-5 py-3.5 bg-slate-50/90 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full ${DESIGNER_COLORS[designerName]} text-xs font-bold flex items-center justify-center">
+                ${designerName.slice(0, 1)}
+              </span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${designerName}</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200/80 dark:bg-slate-700 text-slate-800 dark:text-slate-100">
+                ${designerProjects.length} proyectos
+              </span>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-medium">
+              <span class="text-sky-600 dark:text-sky-400">${inProgCount} En progreso</span>
+              <span class="text-slate-300 dark:text-slate-600">•</span>
+              <span class="text-amber-600 dark:text-amber-400">${notStartCount} Sin iniciar</span>
+            </div>
+          </div>
+
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-100 dark:border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <th class="py-2.5 px-5">Diseñador</th>
+                  <th class="py-2.5 px-5">Proyecto</th>
+                  <th class="py-2.5 px-5">Marca</th>
+                  <th class="py-2.5 px-5">Estatus</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+                ${rowsHTML}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+            ${mobileRowsHTML}
+          </div>
+        `;
+        container.appendChild(block);
+      });
+
+      document.getElementById("showing-label").textContent = `${filtered.length} proyectos en ${totalBlocks} diseñador(es)`;
+
+      if (totalBlocks === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 py-12 px-4 text-center">
+            <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">No hay proyectos con los filtros seleccionados</p>
+            <button onclick="resetFilters()" class="mt-3 px-4 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white cursor-pointer">Limpiar filtros</button>
+          </div>
+        `;
+      }
+    }
+
+    // Interacciones
+    function selectDesigner(name) {
+      const select = document.getElementById("filter-designer");
+      if (state.designer === name) {
+        state.designer = "ALL";
+        select.value = "ALL";
+      } else {
+        state.designer = name;
+        select.value = name;
+      }
+      renderAll();
+    }
+
+    function toggleSharedQuick() {
+      state.onlyShared = !state.onlyShared;
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const btnCons = document.getElementById("btn-view-consolidated");
+      const btnGroup = document.getElementById("btn-view-grouped");
+      const secCons = document.getElementById("consolidated-section");
+      const secGroup = document.getElementById("grouped-section");
+
+      if (mode === "consolidated") {
+        btnCons.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm";
+        btnGroup.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+        secCons.classList.remove("hidden");
+        secGroup.classList.add("hidden");
+      } else {
+        btnGroup.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm";
+        btnCons.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+        secCons.classList.add("hidden");
+        secGroup.classList.remove("hidden");
+      }
+      renderAll();
+    }
+
+    function resetFilters() {
+      state.search = "";
+      state.designer = "ALL";
+      state.brand = "ALL";
+      state.status = "ALL";
+      state.onlyShared = false;
+
+      document.getElementById("filter-search").value = "";
+      document.getElementById("filter-designer").value = "ALL";
+      document.getElementById("filter-brand").value = "ALL";
+      document.getElementById("filter-status").value = "ALL";
+
+      renderAll();
+      showToast("Filtros restablecidos");
+    }
+
+    function copyReport() {
+      const filtered = getFilteredProjects();
+      const inProg = filtered.filter(p => p.status === "In progress").length;
+      const notStart = filtered.filter(p => p.status === "Not started").length;
+
+      const lines = [
+        `📋 *ESTATUS OPERATIVO — EQUIPO DE DISEÑO (GRUPO REY)*`,
+        `📅 Corte: 30 Nov 2026 | Total: ${filtered.length} proyectos (${inProg} En progreso / ${notStart} Sin iniciar)`,
+        `--------------------------------------------------`
+      ];
+
+      filtered.forEach(p => {
+        const estado = p.status === "In progress" ? "En progreso" : "Sin iniciar";
+        lines.push(`• *${p.designers.join(" + ")}* | ${p.project} [${p.brand}] — ${estado} (${p.stage})`);
+      });
+
+      const textarea = document.createElement("textarea");
+      textarea.value = lines.join("\n");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(`Reporte copiado (${filtered.length} proyectos)`);
+      } catch (err) {
+        showToast("No se pudo copiar");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function exportCSV() {
+      const filtered = getFilteredProjects();
+      const headers = ["Diseñador", "Proyecto", "Marca", "Estatus", "Etapa Planner"];
+      const rows = filtered.map(p => [
+        `"${p.designers.join(", ")}"`,
+        `"${p.project.replace(/"/g, '""')}"`,
+        `"${p.brand}"`,
+        `"${p.status === "In progress" ? "En progreso" : "Sin iniciar"}"`,
+        `"${p.stage}"`
+      ]);
+
+      const csv = "\uFEFF" + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Estatus_Operativo_Diseno_30Nov2026.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV exportado");
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById("theme-icon");
+      if (html.classList.contains("dark")) {
+        html.classList.remove("dark");
+        icon.setAttribute("data-lucide", "moon");
+      } else {
+        html.classList.add("dark");
+        icon.setAttribute("data-lucide", "sun");
+      }
+      lucide.createIcons();
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
