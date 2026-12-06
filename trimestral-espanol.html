@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>R.A.D.A.R. | Guía Virtual y Test de Español - 3º Euclides</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-light: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --purple: #8b5cf6;
+    --roblox-red: #e11d48;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+    border-bottom: 3px solid var(--primary);
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-title h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #fff;
+  }
+  .brand-title p {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid var(--card-light);
+  }
+  .tab-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+  }
+  .container {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+  .section-view { display: none; }
+  .section-view.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* STUDY GUIDE STYLES */
+  .topic-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .topic-pill {
+    padding: 10px 16px;
+    background: var(--card);
+    border: 2px solid var(--card-light);
+    color: var(--text);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .topic-pill.active {
+    border-color: var(--accent);
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--accent);
+  }
+  .study-panel { display: none; }
+  .study-panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-light);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .card h2 {
+    font-size: 1.25rem;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h3 {
+    font-size: 1.05rem;
+    color: #93c5fd;
+    margin: 14px 0 8px 0;
+  }
+  .alert-box {
+    background: rgba(239, 68, 68, 0.14);
+    border-left: 4px solid var(--danger);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+  }
+  .alert-box strong { color: #fca5a5; display: block; margin-bottom: 4px; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .mini-card {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--card-light);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .mini-card h4 { color: #38bdf8; margin-bottom: 6px; font-size: 0.98rem; }
+  .mini-card ul { padding-left: 18px; font-size: 0.92rem; color: #e2e8f0; }
+  .mini-card li { margin-bottom: 4px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.92rem;
+  }
+  th {
+    background: #0f172a;
+    color: var(--accent);
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--card-light);
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--card-light);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: rgba(15, 23, 42, 0.35); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+  }
+
+  /* FLASHCARDS */
+  .flashcard-container {
+    perspective: 1000px;
+    margin: 14px 0;
+  }
+  .flashcard {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 2px solid var(--primary);
+    border-radius: 16px;
+    padding: 26px 20px;
+    text-align: center;
+    cursor: pointer;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.15s;
+  }
+  .flashcard:active { transform: scale(0.98); }
+  .fc-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; font-weight: 800; }
+  .fc-text { font-size: 1.2rem; font-weight: 700; }
+  .fc-hint { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+  .fc-controls { display: flex; justify-content: center; gap: 12px; margin-top: 10px; }
+
+  /* TEST MODE STYLES */
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .level-card {
+    background: var(--card);
+    border: 2px solid var(--card-light);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .level-card:hover, .level-card:active {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+  .level-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .lvl-1 { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+  .lvl-2 { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+  .lvl-3 { background: rgba(225, 29, 72, 0.2); color: #fb7185; }
+
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--card-light);
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hud-stat { font-weight: 800; font-size: 0.95rem; }
+  .progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid var(--card-light);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .q-category {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+  }
+  .q-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #fff;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 2px solid var(--card-light);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: rgba(59, 130, 246, 0.1); }
+  .opt-btn.correct {
+    border-color: var(--success) !important;
+    background: rgba(16, 185, 129, 0.22) !important;
+    color: #6ee7b7;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger) !important;
+    background: rgba(239, 68, 68, 0.22) !important;
+    color: #fca5a5;
+  }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--card-light);
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .feedback-panel {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    display: none;
+  }
+  .feedback-panel.show { display: block; animation: fadeIn 0.2s ease; }
+  .feedback-ok { background: rgba(16, 185, 129, 0.16); border: 1px solid var(--success); }
+  .feedback-err { background: rgba(239, 68, 68, 0.18); border: 1px solid var(--danger); }
+  .feedback-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 6px; }
+  .feedback-body { font-size: 0.95rem; color: #f1f5f9; }
+
+  .btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-success { background: var(--success); color: #052e16; }
+  .btn-warning { background: var(--accent); color: #451a03; }
+  .btn-outline { background: transparent; border: 2px solid var(--card-light); color: var(--text); }
+
+  .cert-box {
+    text-align: center;
+    margin-top: 16px;
+  }
+  canvas#certCanvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 2px solid var(--accent);
+    margin: 12px 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <!-- Pixel Art Avatar Mati R.A.D.A.R. -->
+      <svg width="46" height="46" viewBox="0 0 16 16" shape-rendering="crispEdges" style="border-radius:10px; background:#38bdf8; border:2px solid #fff;">
+        <rect x="4" y="1" width="8" height="2" fill="#3b2314"/>
+        <rect x="3" y="2" width="10" height="2" fill="#3b2314"/>
+        <rect x="4" y="4" width="8" height="5" fill="#f1c27d"/>
+        <rect x="4" y="5" width="3" height="2" fill="#1e293b"/>
+        <rect x="9" y="5" width="3" height="2" fill="#1e293b"/>
+        <rect x="7" y="5" width="2" height="1" fill="#1e293b"/>
+        <rect x="5" y="6" width="1" height="1" fill="#ffffff"/>
+        <rect x="10" y="6" width="1" height="1" fill="#ffffff"/>
+        <rect x="6" y="8" width="4" height="1" fill="#b45309"/>
+        <rect x="2" y="9" width="12" height="7" fill="#e11d48"/>
+        <rect x="6" y="9" width="4" height="6" fill="#ffffff"/>
+        <rect x="7" y="10" width="2" height="5" fill="#881337"/>
+      </svg>
+      <div class="brand-title">
+        <h1>R.A.D.A.R. ESPAÑOL</h1>
+        <p>Osvaldo Matías Obregón • 3º Euclides</p>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchMainTab('guia')">📚 Guía Virtual</button>
+      <button class="tab-btn" onclick="switchMainTab('test')">🎮 Test Interactivo (55)</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ==================== SECCIÓN 1: GUÍA VIRTUAL DE ESTUDIO ==================== -->
+  <div id="view-guia" class="section-view active">
+    <div class="topic-pills">
+      <button class="topic-pill active" onclick="switchStudyTopic('t1', this)">1. Lectura: Los Alpes</button>
+      <button class="topic-pill" onclick="switchStudyTopic('t2', this)">2. Los Adverbios (7 Clases)</button>
+      <button class="topic-pill" onclick="switchStudyTopic('t3', this)">3. Clases de Palabras</button>
+      <button class="topic-pill" onclick="switchStudyTopic('t4', this)">⚡ Flashcards Rápidas</button>
+    </div>
+
+    <!-- TEMA 1: LECTURA -->
+    <div id="study-t1" class="study-panel active">
+      <div class="card">
+        <h2>🏔️ Lectura: "Mi verano en los Alpes" (Págs. 138–141)</h2>
+        <p style="color:#cbd5e1; margin-bottom:12px;">Repasa cada dato clave del cuento. La maestra suele preguntar nombres, edades, animales, idiomas y diferencias entre vivir en los Alpes y en el valle.</p>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>👧 Protagonista y Familia</h4>
+            <ul>
+              <li><strong>Liuna (9 años):</strong> Narradora. Celebró su cumpleaños #9 con un pastel de chocolate con cubierta de mantequilla y azúcar que decía <em>"Liuna, 9"</em>.</li>
+              <li><strong>Hermanos:</strong> <strong>Aden (8 años)</strong> y <strong>Gian (6 años)</strong>. Le regalaron juguetes reciclados hechos con botellas, mangueras y cajas.</li>
+              <li><strong>Papás:</strong> Trabajan mucho en la granja. Su mamá les da clases por las tardes y su papá hace queso y mantequilla con Liuna.</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <h4>🇨🇭 Lugar, Casa y Clima</h4>
+            <ul>
+              <li><strong>País y lugar:</strong> Montañas de los <strong>Alpes</strong>, en <strong>Suiza</strong>. Solo van en <strong>verano</strong> (cuando se derrite la nieve y hay pasto verde).</li>
+              <li><strong>Construcción:</strong> La casa, el establo (vacas) y el cobertizo (gallinas) son <strong>totalmente de madera</strong> para conservar el calor.</li>
+              <li><strong>Clima:</strong> Cambia rápido. Mañanas soleadas; tardes con <strong>niebla</strong> (peligro de perderse) y <strong>lluvia</strong> (no pueden salir y los hermanos pelean).</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <h4>🐄 Animales de la Granja (¡Ojo!)</h4>
+            <ul>
+              <li><strong>Vacas:</strong> Llevan <strong>cencerros</strong> en el cuello. Cuando nieva comen <strong>paja</strong>.</li>
+              <li><strong>Gallinas:</strong> La gallina <strong>Ludmila</strong> (color miel) se perdió y apareció bajo una planta con <strong>10 huevos</strong> (la salvaron de un <strong>zorro</strong>).</li>
+              <li><strong>Gato:</strong> Se llama <strong>Erco</strong>. Se va por días y vuelve sucio; temen que se lo lleve un <strong>águila</strong>.</li>
+              <li><strong>Cerdos:</strong> Muy divertidos; los niños se montan en ellos como caballos.</li>
+              <li><strong>NO tienen:</strong> Conejos, caballos ni perros.</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <h4>📖 Escuela, Idiomas y Regreso</h4>
+            <ul>
+              <li><strong>Idiomas:</strong> En casa hablan <strong>romanche</strong> (viene del latín, como el español, italiano y francés) y estudian <strong>alemán</strong> (otra familia, como el inglés).</li>
+              <li><strong>Matemáticas:</strong> Liuna anota cuánta leche da cada vaca y suma el total al final de la semana.</li>
+              <li><strong>Fin del verano:</strong> Llegan las primeras nevadas y bajan al <strong>valle</strong>. Liuna extraña a las personas: amigos, amigas, su abuela y su abuelo.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>📊 Tabla Comparativa del Libro (Pág. 142)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Aspecto</th>
+              <th>En los Alpes (Verano)</th>
+              <th>En el Valle (Resto del año)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>¿Qué hacen con sus papás?</strong></td>
+              <td>Trabajan juntos: ordeñan vacas, hacen queso y mantequilla, cuidan animales.</td>
+              <td>Tienen más tiempo para jugar juntos (menos trabajo de granja).</td>
+            </tr>
+            <tr>
+              <td><strong>¿Cómo aprenden?</strong></td>
+              <td>Estudian en casa por las tardes con su mamá (con permiso especial de la escuela).</td>
+              <td>Asisten normalmente a su escuela con sus amigos y maestros.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TEMA 2: ADVERBIOS -->
+    <div id="study-t2" class="study-panel">
+      <div class="card">
+        <h2>🧭 Los Adverbios y sus 7 Clases</h2>
+        <p><strong>Definición exacta:</strong> Son <strong>palabras invariables</strong> (no tienen género ni número: no cambian a femenino ni plural) que modifican a un <strong>verbo</strong>, un <strong>adjetivo</strong> o a <strong>otro adverbio</strong> indicando circunstancias.</p>
+
+        <div class="alert-box">
+          <strong>⚠️ ALERTA DE EXAMEN (Errores que ya corregimos):</strong>
+          • <strong>"Tal vez"</strong> es adverbio de <strong>DUDA</strong> (significa <em>a lo mejor</em>), ¡NO de modo!<br>
+          • <strong>"Ciertamente"</strong> es adverbio de <strong>AFIRMACIÓN</strong> (significa <em>es verdad</em>), ¡NO de modo!<br>
+          • <strong>"Ahí"</strong> (de lugar) lleva <strong>h</strong> intermedia y tilde: <em>"Ahí está mi maleta"</em>.
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Clase</th>
+              <th>Pregunta</th>
+              <th>Palabras clave del resumen</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge">1. Lugar</span></td>
+              <td>¿Dónde?</td>
+              <td><em>aquí, allí, ahí, cerca, lejos, arriba, abajo, dentro, fuera, debajo</em></td>
+              <td>El gato está <strong>abajo</strong> de la cama.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">2. Tiempo</span></td>
+              <td>¿Cuándo?</td>
+              <td><em>hoy, ayer, mañana, pronto, tarde, noche, día, temprano, ahora, luego</em></td>
+              <td>Llegaré <strong>pronto</strong> a la escuela.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">3. Modo</span></td>
+              <td>¿Cómo?</td>
+              <td><em>bien, mal, despacio, lento, rápido, así, mejor</em> + terminados en <strong>-mente</strong> (<em>fácilmente, rápidamente, lentamente, suavemente, felizmente</em>)</td>
+              <td>Hago el examen <strong>fácilmente</strong>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">4. Cantidad</span></td>
+              <td>¿Cuánto?</td>
+              <td><em>mucho, poco, bastante, más, menos, demasiado, algo, nada, tanto, muy</em></td>
+              <td>Yo estudié <strong>mucho</strong>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">5. Afirmación</span></td>
+              <td>¿Es verdad?</td>
+              <td><em>sí, también, <strong>ciertamente</strong>, claro, verdaderamente, seguramente, desde luego</em></td>
+              <td><strong>Ciertamente</strong>, mi mamá es bella.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">6. Negación</span></td>
+              <td>¿Niega?</td>
+              <td><em>no, nunca, jamás, tampoco, nadie, ninguno, en absoluto</em></td>
+              <td>Pedro <strong>jamás</strong> irá a la playa.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">7. Duda</span></td>
+              <td>¿Hay duda?</td>
+              <td><em>quizás, acaso, <strong>tal vez</strong>, posiblemente, probablemente, seguramente</em></td>
+              <td><strong>Tal vez</strong> llueva esta tarde.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TEMA 3: CLASES DE PALABRAS -->
+    <div id="study-t3" class="study-panel">
+      <div class="card">
+        <h2>📖 Clases de Palabras según su Significado</h2>
+
+        <div class="alert-box">
+          <strong>⚠️ OJO CON ESTA TRAMPA:</strong>
+          <strong>Mamá</strong> y <strong>papá</strong> NO son antónimos ni sinónimos entre sí. Un antónimo es lo opuesto en significado (<em>abrir / cerrar, grande / pequeño, reír / llorar, encender / apagar</em>).
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Clase</th>
+              <th>Definición</th>
+              <th>Ejemplos del cuaderno</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Sinónimas</strong></td>
+              <td>Tienen <strong>igual o parecido</strong> significado.</td>
+              <td>feliz–alegre • bonito–hermoso • grande–enorme • pequeño–diminuto • rápido–veloz • casa–vivienda • amigo–compañero • comenzar–iniciar • terminar–finalizar • comprar–adquirir • sanar–curar • encender–prender</td>
+            </tr>
+            <tr>
+              <td><strong>2. Antónimas</strong></td>
+              <td>Tienen significado <strong>opuesto</strong> (contrario).</td>
+              <td>alto–bajo • grande–pequeño • feliz–triste • rápido–lento • día–noche • frío–caliente • entrar–salir • abrir–cerrar • comprar–vender • bueno–malo • encender–apagar • reír–llorar</td>
+            </tr>
+            <tr>
+              <td><strong>3. Monosémicas</strong></td>
+              <td>Poseen un <strong>único</strong> significado.</td>
+              <td>termómetro • triángulo • pentágono • oxígeno • microscopio • kilómetro • planeta • dentista • escalera • jirafa</td>
+            </tr>
+            <tr>
+              <td><strong>4. Polisémicas</strong></td>
+              <td>Poseen <strong>varios significados</strong> (una palabra con distintos usos).</td>
+              <td><strong>Banco:</strong> asiento / entidad financiera<br><strong>Gato:</strong> animal / herramienta<br><strong>Hoja:</strong> de planta / de papel<br><strong>Planta:</strong> vegetal / piso de edificio<br><strong>Estrella:</strong> astro / artista famoso<br><strong>Copa:</strong> vaso / trofeo • <strong>Cola:</strong> animal / fila • <strong>Ratón:</strong> animal / computadora</td>
+            </tr>
+            <tr>
+              <td><strong>5. Homónimas</strong></td>
+              <td>Se escriben o pronuncian igual, pero tienen <strong>significados diferentes</strong>.</td>
+              <td><strong>Vela:</strong> iluminar / tela de barco<br><strong>Cura:</strong> sacerdote / sanación<br><strong>Capital:</strong> ciudad / dinero<br><strong>Muñeca:</strong> mano / juguete<br><strong>Cólera:</strong> ira / enfermedad<br><strong>Orden:</strong> mandato / organización • <strong>Llama:</strong> animal / fuego</td>
+            </tr>
+            <tr>
+              <td><strong>6. Parónimas</strong></td>
+              <td>Tienen <strong>escritura o pronunciación semejante</strong>, pero diferente significado.</td>
+              <td><strong>Afecto</strong> (cariño) / <strong>Efecto</strong> (resultado)<br><strong>Especia</strong> (condimento) / <strong>Especie</strong> (seres vivos)<br><strong>Absorber</strong> (retener líquido) / <strong>Absolver</strong> (declarar inocente)<br><strong>Infligir</strong> (causar daño) / <strong>Infrin</strong>gir (quebrantar ley)<br><strong>Aprender</strong> (estudiar) / <strong>Aprehender</strong> (capturar)<br><strong>Tasa</strong> (impuesto) / <strong>Taza</strong> (recipiente)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TEMA 4: FLASHCARDS -->
+    <div id="study-t4" class="study-panel">
+      <div class="card">
+        <h2>⚡ Tarjetas de Repaso Rápido (Toca la tarjeta para voltear)</h2>
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="flipFlashcard()">
+            <div class="fc-tag" id="fc-tag">TARJETA 1 / 18</div>
+            <div class="fc-text" id="fc-text">¿Qué clase de adverbio es "TAL VEZ"?</div>
+            <div class="fc-hint" id="fc-hint">👆 Toca aquí para ver la respuesta</div>
+          </div>
+        </div>
+        <div class="fc-controls">
+          <button class="btn btn-outline" onclick="prevFlashcard()">⬅️ Anterior</button>
+          <button class="btn btn-primary" onclick="nextFlashcard()">Siguiente ➡️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN 2: TEST INTERACTIVO ==================== -->
+  <div id="view-test" class="section-view">
+
+    <!-- PANTALLA SELECTOR DE NIVEL -->
+    <div id="level-select-screen">
+      <div class="card">
+        <h2>🎮 Entrenamiento Trimestral (55 Preguntas en Total)</h2>
+        <p style="color:#cbd5e1;">Cada nivel vale <strong>100 puntos</strong>. Si fallas una pregunta, recibirás la explicación inmediata para dominarla antes de avanzar.</p>
+
+        <div class="level-grid">
+          <div class="level-card" onclick="startLevel(1)">
+            <span class="level-badge lvl-1">NIVEL 1 • ROOKIE</span>
+            <h3>Checkpoint Básico</h3>
+            <p style="color:var(--muted); font-size:0.9rem; margin:8px 0;">10 preguntas × 10 pts = 100 pts.<br>Datos clave de la lectura, adverbios básicos y sinónimos/antónimos directos.</p>
+            <button class="btn btn-success" style="width:100%; margin-top:8px;">Jugar Nivel 1 ▶</button>
+          </div>
+
+          <div class="level-card" onclick="startLevel(2)">
+            <span class="level-badge lvl-2">NIVEL 2 • PRO</span>
+            <h3>Grinding Exhaustivo</h3>
+            <p style="color:var(--muted); font-size:0.9rem; margin:8px 0;">25 preguntas × 4 pts = 100 pts.<br>Repaso intensivo y repetitivo de las 7 clases de adverbios, polisémicas, homónimas y parónimas.</p>
+            <button class="btn btn-warning" style="width:100%; margin-top:8px;">Jugar Nivel 2 ▶</button>
+          </div>
+
+          <div class="level-card" onclick="startLevel(3)">
+            <span class="level-badge lvl-3">NIVEL 3 • MASTER</span>
+            <h3>Boss Battle Trimestral</h3>
+            <p style="color:var(--muted); font-size:0.9rem; margin:8px 0;">20 preguntas × 5 pts = 100 pts.<br>Trampas de examen, comparación Alpes vs. Valle y análisis en contexto.</p>
+            <button class="btn btn-primary" style="width:100%; margin-top:8px;">Jugar Nivel 3 ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANTALLA DE JUEGO -->
+    <div id="quiz-screen" style="display:none;">
+      <div class="hud">
+        <div class="hud-stat" id="hud-level" style="color:var(--accent);">NIVEL 1</div>
+        <div class="hud-stat" id="hud-qnum">Pregunta 1 / 10</div>
+        <div class="hud-stat" id="hud-score" style="color:var(--success);">Puntos: 0 / 100</div>
+        <div class="hud-stat" id="hud-streak" style="color:#fb7185;">🔥 Racha: 0</div>
+      </div>
+
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <div class="card">
+        <div class="q-category" id="q-category">TEMA</div>
+        <div class="q-text" id="q-text">Pregunta aquí</div>
+        <div class="options-list" id="options-list"></div>
+
+        <div class="feedback-panel" id="feedback-panel">
+          <div class="feedback-title" id="feedback-title"></div>
+          <div class="feedback-body" id="feedback-body"></div>
+          <div style="margin-top:14px; text-align:right;">
+            <button class="btn btn-primary" onclick="nextQuestion()">Continuar ➡️</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:left;">
+        <button class="btn btn-outline" onclick="exitQuiz()">⬅️ Cambiar Nivel</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA DE RESULTADOS Y CERTIFICADO -->
+    <div id="result-screen" style="display:none;">
+      <div class="card cert-box">
+        <h2 style="justify-content:center; font-size:1.5rem;">🏆 ¡Nivel Completado, Mati!</h2>
+        <p id="result-summary" style="font-size:1.1rem; margin:8px 0;"></p>
+        <canvas id="certCanvas" width="800" height="500"></canvas>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+          <button class="btn btn-success" onclick="downloadCert()">⬇️ Descargar Certificado PNG</button>
+          <button class="btn btn-warning" onclick="shareResult()">📲 Compartir Resultado</button>
+          <button class="btn btn-primary" onclick="exitQuiz()">🔄 Volver a Niveles</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ================= AUDIO ARCADE (Web Audio API) =================
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq, type, duration) {
+  try {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch(e) {}
+}
+function soundCorrect() {
+  playTone(523.25, 'triangle', 0.12);
+  setTimeout(() => playTone(659.25, 'triangle', 0.18), 90);
+}
+function soundWrong() {
+  playTone(180, 'sawtooth', 0.25);
+  setTimeout(() => playTone(140, 'sawtooth', 0.3), 140);
+}
+function soundWin() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.2), i * 110));
+}
+
+// ================= NAVEGACIÓN DE PESTAÑAS =================
+function switchMainTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', (tab === 'guia' && i === 0) || (tab === 'test' && i === 1));
+  });
+  document.getElementById('view-guia').classList.toggle('active', tab === 'guia');
+  document.getElementById('view-test').classList.toggle('active', tab === 'test');
+}
+
+function switchStudyTopic(id, btn) {
+  document.querySelectorAll('.topic-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.study-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('study-' + id).classList.add('active');
+}
+
+// ================= FLASHCARDS =================
+const flashcards = [
+  { q: '¿Qué clase de adverbio es "TAL VEZ"?', a: 'Adverbio de DUDA (significa "a lo mejor").' },
+  { q: '¿Qué clase de adverbio es "CIERTAMENTE"?', a: 'Adverbio de AFIRMACIÓN (significa "es verdad").' },
+  { q: '¿Qué clase de adverbio es "JAMÁS"?', a: 'Adverbio de NEGACIÓN.' },
+  { q: '¿Qué clase de adverbio es "FÁCILMENTE"?', a: 'Adverbio de MODO (casi todos los terminados en -mente son de modo).' },
+  { q: '¿Qué clase de adverbio es "DEBAJO"?', a: 'Adverbio de LUGAR.' },
+  { q: '¿Qué clase de adverbio es "BASTANTE"?', a: 'Adverbio de CANTIDAD.' },
+  { q: '¿Por qué los adverbios son "invariables"?', a: 'Porque NO tienen género (femenino/masculino) ni número (singular/plural).' },
+  { q: '¿Cómo se llaman la niña y sus hermanos en "Mi verano en los Alpes"?', a: 'Liuna (9 años), Aden (8 años) y Gian (6 años).' },
+  { q: '¿En qué país ocurre "Mi verano en los Alpes"?', a: 'En Suiza (en las montañas de los Alpes).' },
+  { q: '¿De qué material están hechas la casa, el establo y el cobertizo?', a: 'Totalmente de MADERA, para mantener el calor.' },
+  { q: '¿Qué animales SÍ tienen en los Alpes?', a: 'Vacas, gallinas, cerdos y un gato (Erco). NO tienen conejos, caballos ni perros.' },
+  { q: '¿Qué pasó con la gallina Ludmila?', a: 'Se perdió y la hallaron bajo una planta con 10 huevos antes de que la atrapara un zorro.' },
+  { q: '¿Qué idiomas habla o estudia Liuna?', a: 'Habla romanche (viene del latín) y toma clase de alemán.' },
+  { q: '¿Qué son palabras MONOSÉMICAS? Da 2 ejemplos.', a: 'Tienen un ÚNICO significado. Ej: termómetro, jirafa, oxígeno, triángulo.' },
+  { q: '¿Qué son palabras POLISÉMICAS? Da 2 ejemplos.', a: 'Tienen VARIOS significados. Ej: banco (asiento/dinero), gato (animal/herramienta), hoja.' },
+  { q: '¿Qué son palabras HOMÓNIMAS? Da 2 ejemplos.', a: 'Se escriben o pronuncian igual pero tienen significados distintos. Ej: vela, cura, muñeca, llama.' },
+  { q: '¿Qué son palabras PARÓNIMAS? Da 2 ejemplos.', a: 'Escritura o pronunciación parecida, significado distinto. Ej: tasa/taza, afecto/efecto, especia/especie.' },
+  { q: '¿Cuál es la diferencia entre ABSORBER y ABSOLVER?', a: 'Absorber = retener un líquido. Absolver = declarar inocente.' }
+];
+let fcIdx = 0;
+let fcFlipped = false;
+function renderFlashcard() {
+  fcFlipped = false;
+  document.getElementById('fc-tag').textContent = `TARJETA ${fcIdx + 1} / ${flashcards.length}`;
+  document.getElementById('fc-text').textContent = flashcards[fcIdx].q;
+  document.getElementById('fc-hint').textContent = '👆 Toca aquí para ver la respuesta';
+}
+function flipFlashcard() {
+  fcFlipped = !fcFlipped;
+  if (fcFlipped) {
+    document.getElementById('fc-tag').textContent = '✅ RESPUESTA';
+    document.getElementById('fc-text').textContent = flashcards[fcIdx].a;
+    document.getElementById('fc-hint').textContent = '👆 Toca para volver a la pregunta';
+  } else {
+    renderFlashcard();
+  }
+}
+function nextFlashcard() { fcIdx = (fcIdx + 1) % flashcards.length; renderFlashcard(); }
+function prevFlashcard() { fcIdx = (fcIdx - 1 + flashcards.length) % flashcards.length; renderFlashcard(); }
+
+// ================= BANCO DE 55 PREGUNTAS (3 NIVELES) =================
+const questionsByLevel = {
+  // NIVEL 1: 10 preguntas × 10 pts = 100 pts
+  1: [
+    {
+      cat: 'Lectura: Mi verano en los Alpes',
+      q: '¿Cómo se llama la niña que narra la historia "Mi verano en los Alpes" y cuántos años cumplió?',
+      opts: ['Liuna y cumplió 9 años', 'Ludmila y cumplió 8 años', 'Gianna y cumplió 10 años', 'Aden y cumplió 9 años'],
+      ans: 0,
+      exp: 'La narradora es Liuna y celebró su cumpleaños número 9 con un pastel de chocolate que decía "Liuna, 9".'
+    },
+    {
+      cat: 'Lectura: Mi verano en los Alpes',
+      q: '¿En qué país se encuentran las montañas de los Alpes donde pasa el verano Liuna?',
+      opts: ['Francia', 'Suiza', 'Alemania', 'Italia'],
+      ans: 1,
+      exp: 'El título de la unidad y la lectura indican que Liuna es una niña suiza que vive en Suiza.'
+    },
+    {
+      cat: 'Lectura: Mi verano en los Alpes',
+      q: '¿De qué material están hechas la casa, el establo y el cobertizo en los Alpes?',
+      opts: ['De piedra y cemento', 'De ladrillo rojo', 'Totalmente de madera', 'De paja y barro'],
+      ans: 2,
+      exp: 'Están hechos totalmente de madera para que sean muy calientes, pues en las montañas hace frío.'
+    },
+    {
+      cat: 'Los Adverbios',
+      q: 'En la oración "Mañana voy a la escuela", ¿qué clase de adverbio es la palabra "Mañana"?',
+      opts: ['Lugar', 'Modo', 'Tiempo', 'Cantidad'],
+      ans: 2,
+      exp: '"Mañana" responde a la pregunta ¿cuándo?, por lo tanto es un adverbio de Tiempo.'
+    },
+    {
+      cat: 'Los Adverbios',
+      q: 'En la oración "El gato está debajo de la cama", ¿qué clase de adverbio es "debajo"?',
+      opts: ['Lugar', 'Tiempo', 'Negación', 'Cantidad'],
+      ans: 0,
+      exp: '"Debajo" indica dónde está el gato, así que es un adverbio de Lugar.'
+    },
+    {
+      cat: 'Los Adverbios',
+      q: '¿Qué clase de adverbio es la palabra "mucho"?',
+      opts: ['Modo', 'Cantidad', 'Afirmación', 'Lugar'],
+      ans: 1,
+      exp: '"Mucho" expresa proporción o cantidad (adverbio de Cantidad).'
+    },
+    {
+      cat: 'Clases de Palabras',
+      q: '¿Cuál es el SINÓNIMO de la palabra "feliz"?',
+      opts: ['Triste', 'Alegre', 'Enojado', 'Lento'],
+      ans: 1,
+      exp: 'Los sinónimos tienen igual o parecido significado: feliz = alegre.'
+    },
+    {
+      cat: 'Clases de Palabras',
+      q: '¿Cuál es el ANTÓNIMO de la palabra "abrir"?',
+      opts: ['Iniciar', 'Entrar', 'Cerrar', 'Comenzar'],
+      ans: 2,
+      exp: 'Los antónimos tienen significado opuesto: lo contrario de abrir es cerrar.'
+    },
+    {
+      cat: 'Clases de Palabras',
+      q: '¿Cómo se llaman las palabras que tienen un ÚNICO significado, como "termómetro" o "jirafa"?',
+      opts: ['Polisémicas', 'Monosémicas', 'Homónimas', 'Parónimas'],
+      ans: 1,
+      exp: '"Mono" significa uno: las palabras monosémicas poseen un único significado.'
+    },
+    {
+      cat: 'Clases de Palabras',
+      q: '¿Cuál palabra completa correctamente: "Sirven el café caliente en una ______"?',
+      opts: ['tasa', 'taza', 'casa', 'masa'],
+      ans: 1,
+      exp: '"Taza" (con z) es el recipiente para beber; "tasa" (con s) es un impuesto o tarifa.'
+    }
+  ],
+
+  // NIVEL 2: 25 preguntas × 4 pts = 100 pts (Exhaustivo, repetitivo y redundante)
+  2: [
+    {
+      cat: 'Adverbios (Refuerzo Crítico)',
+      q: '¡Cuidado con esta! ¿Qué clase de adverbio es "tal vez"?',
+      opts: ['Modo', 'Afirmación', 'Duda', 'Tiempo'],
+      ans: 2,
+      exp: '"Tal vez" expresa inseguridad o posibilidad (a lo mejor), por eso es un adverbio de Duda.'
+    },
+    {
+      cat: 'Adverbios (Refuerzo Crítico)',
+      q: '¡Refuerzo! ¿Qué clase de adverbio es "ciertamente"?',
+      opts: ['Modo', 'Afirmación', 'Duda', 'Cantidad'],
+      ans: 1,
+      exp: '"Ciertamente" afirma algo verdadero (es verdad / sí), por eso es un adverbio de Afirmación.'
+    },
+    {
+      cat: 'Adverbios',
+      q: 'En "Osvaldo hace el examen fácilmente", ¿qué clase de adverbio es "fácilmente"?',
+      opts: ['Modo', 'Cantidad', 'Tiempo', 'Afirmación'],
+      ans: 0,
+      exp: '"Fácilmente" indica cómo hace el examen (adverbio de Modo).'
+    },
+    {
+      cat: 'Adverbios',
+      q: '¿Cuál de las siguientes palabras es un adverbio de NEGACIÓN?',
+      opts: ['Quizás', 'Jamás', 'Pronto', 'Bastante'],
+      ans: 1,
+      exp: '"Jamás", junto con "no", "nunca" y "tampoco", son adverbios de Negación.'
+    },
+    {
+      cat: 'Adverbios',
+      q: 'En "Mi abuela camina despacio", el adverbio "despacio" es de:',
+      opts: ['Lugar', 'Tiempo', 'Modo', 'Cantidad'],
+      ans: 2,
+      exp: 'Responde a ¿cómo camina mi abuela? Despacio -> Adverbio de Modo.'
+    },
+    {
+      cat: 'Adverbios',
+      q: '¿Cuál opción tiene SOLO adverbios de LUGAR?',
+      opts: ['aquí, cerca, arriba, lejos', 'hoy, ayer, pronto, tarde', 'bien, mal, despacio, así', 'mucho, poco, más, menos'],
+      ans: 0,
+      exp: 'Aquí, cerca, arriba y lejos indican ubicación espacial (Lugar).'
+    },
+    {
+      cat: 'Adverbios',
+      q: '¿Cuál opción tiene SOLO adverbios de CANTIDAD?',
+      opts: ['sí, claro, también', 'no, nunca, tampoco', 'bastante, demasiado, menos, poco', 'quizás, acaso, tal vez'],
+      ans: 2,
+      exp: 'Bastante, demasiado, menos y poco indican cantidad o proporción.'
+    },
+    {
+      cat: 'Adverbios (Redundancia Duda)',
+      q: 'En "Quizás llueva esta tarde", ¿qué clase de adverbio es "Quizás"?',
+      opts: ['Duda', 'Tiempo', 'Modo', 'Afirmación'],
+      ans: 0,
+      exp: 'Quizás, tal vez, acaso y posiblemente son adverbios de Duda.'
+    },
+    {
+      cat: 'Adverbios (Redundancia Afirmación)',
+      q: 'En "Ella también irá a la fiesta", la palabra "también" es un adverbio de:',
+      opts: ['Cantidad', 'Afirmación', 'Duda', 'Modo'],
+      ans: 1,
+      exp: '"También" reafirma una acción (adverbio de Afirmación).'
+    },
+    {
+      cat: 'Adverbios (Ortografía)',
+      q: 'Elige la oración escrita con la ortografía correcta para indicar LUGAR:',
+      opts: ['Hay está mi maleta.', 'Ahí está mi maleta.', 'Ay está mi maleta.', 'Aí está mi maleta.'],
+      ans: 1,
+      exp: '"Ahí" (con h intercalada y tilde en la í) es el adverbio de lugar.'
+    },
+    {
+      cat: 'Clases de Palabras: Polisémicas',
+      q: 'La palabra "BANCO" (asiento del parque / entidad financiera) es:',
+      opts: ['Monosémica', 'Polisémica', 'Antónima', 'Parónima'],
+      ans: 1,
+      exp: 'Es polisémica porque una misma palabra posee varios significados.'
+    },
+    {
+      cat: 'Clases de Palabras: Polisémicas',
+      q: 'La palabra "GATO" (animal / herramienta para levantar autos) es:',
+      opts: ['Polisémica', 'Monosémica', 'Parónima', 'Antónima'],
+      ans: 0,
+      exp: 'Tiene varios significados (animal y herramienta), por lo que es Polisémica.'
+    },
+    {
+      cat: 'Clases de Palabras: Homónimas',
+      q: 'La palabra "VELA" (objeto para iluminar / tela de un barco) es:',
+      opts: ['Monosémica', 'Homónima', 'Parónima', 'Sinónima'],
+      ans: 1,
+      exp: 'Se escribe y pronuncia igual, pero tiene significados de origen distinto: es Homónima.'
+    },
+    {
+      cat: 'Clases de Palabras: Homónimas',
+      q: 'La palabra "CURA" (sacerdote / sanación de una enfermedad) es:',
+      opts: ['Homónima', 'Monosémica', 'Parónima', 'Antónima'],
+      ans: 0,
+      exp: '"Cura" es una palabra homónima (sacerdote / sanación).'
+    },
+    {
+      cat: 'Clases de Palabras: Parónimas',
+      q: 'Las palabras "AFECTO" (cariño) y "EFECTO" (resultado) son:',
+      opts: ['Sinónimas', 'Antónimas', 'Parónimas', 'Monosémicas'],
+      ans: 2,
+      exp: 'Se escriben y pronuncian parecido, pero tienen significados distintos: son Parónimas.'
+    },
+    {
+      cat: 'Clases de Palabras: Parónimas',
+      q: '¿Cuál palabra parónima significa "condimento para la comida"?',
+      opts: ['Especie', 'Especia', 'Espacio', 'Especial'],
+      ans: 1,
+      exp: '"Especia" es condimento (como pimienta o canela); "especie" es una clase de seres vivos.'
+    },
+    {
+      cat: 'Clases de Palabras: Parónimas',
+      q: '¿Qué significa el verbo parónimo "INFRINGIR"?',
+      opts: ['Causar un daño físico', 'Quebrantar o no cumplir una ley', 'Retener un líquido', 'Capturar a alguien'],
+      ans: 1,
+      exp: 'Infringir = quebrantar una ley o norma. Infligir = causar un daño.'
+    },
+    {
+      cat: 'Clases de Palabras: Parónimas',
+      q: 'La esponja sirve para ________ el agua derramada.',
+      opts: ['absolver', 'absorber', 'infringir', 'aprehender'],
+      ans: 1,
+      exp: 'Absorber (con b) = retener un líquido. Absolver (con v) = declarar inocente.'
+    },
+    {
+      cat: 'Clases de Palabras: Sinónimos',
+      q: '¿Cuál es el sinónimo de "COMENZAR"?',
+      opts: ['Terminar', 'Finalizar', 'Iniciar', 'Cerrar'],
+      ans: 2,
+      exp: 'Comenzar e iniciar significan lo mismo (son sinónimos).'
+    },
+    {
+      cat: 'Clases de Palabras: Antónimos',
+      q: '¿Cuál es el antónimo de "ENCENDER"?',
+      opts: ['Prender', 'Iluminar', 'Apagar', 'Calentar'],
+      ans: 2,
+      exp: 'Lo opuesto de encender es apagar.'
+    },
+    {
+      cat: 'Lectura: Mi verano en los Alpes',
+      q: '¿Cómo se llaman los dos hermanos menores de Liuna y qué edades tienen?',
+      opts: ['Aden (8 años) y Gian (6 años)', 'Erco (8 años) y Ludmila (6 años)', 'Gian (9 años) y Aden (7 años)', 'Carlos (8 años) y Pedro (6 años)'],
+      ans: 0,
+      exp: 'En la lectura dice: "Aden tiene ocho años y Gian apenas seis".'
+    },
+    {
+      cat: 'Lectura: Mi verano en los Alpes',
+      q: '¿Cómo se llama el gato de la familia en los Alpes y qué animal temen que se lo lleve?',
+      opts: ['Ludmila y temen a un zorro', 'Erco y temen a un águila', 'Gian y temen a un lobo', 'Erco y temen a un perro'],
+      ans: 1,
+      exp: 'El gato se llama Erco y les da miedo que se lo lleve un águila.'
+    },
+    {
+      cat: 'Lectura: Mi verano en los Alpes',
+      q: '¿Qué encontraron debajo de la gallina Ludmila cuando estuvo desaparecida?',
+      opts: ['Cinco pollitos', 'Diez huevos', 'Un cencerro', 'Un zorro dormido'],
+      ans: 1,
+      exp: 'Hallaron a Ludmila escondida bajo una planta con diez huevos debajo.'
+    },
+    {
+      cat: 'Lectura: Mi verano en los Alpes',
+      q: '¿Qué idiomas hablan o estudian Liuna y sus hermanos en Suiza?',
+      opts: ['Español e inglés', 'Romanche y alemán', 'Francés e italiano', 'Portugués y latín'],
+      ans: 1,
+      exp: 'Hablan romanche en familia y Liuna toma además una clase de alemán.'
+    },
+    {
+      cat: 'Lectura: Mi verano en los Alpes',
+      q: '¿Qué llevan las vacas en el cuello que suena todo el día como música?',
+      opts: ['Collares de flores', 'Cencerros', 'Cintas rojas', 'Campanas de madera'],
+      ans: 1,
+      exp: 'Las vacas llevan cencerros en el cuello.'
+    }
+  ],
+
+  // NIVEL 3: 20 preguntas × 5 pts = 100 pts (Boss Battle / Análisis y Trampas)
+  3: [
+    {
+      cat: 'Boss Battle: Concepto de Adverbio',
+      q: '¿Por qué se dice que los adverbios son palabras INVARIABLES?',
+      opts: [
+        'Porque siempre van al final de la oración',
+        'Porque no tienen género (femenino/masculino) ni número (singular/plural)',
+        'Porque solo pueden acompañar a los sustantivos',
+        'Porque siempre llevan tilde'
+      ],
+      ans: 1,
+      exp: 'Según el resumen de la clase, los adverbios no tienen género ni número: no cambian.'
+    },
+    {
+      cat: 'Boss Battle: Concepto de Adverbio',
+      q: '¿A qué tres tipos de palabras puede modificar un adverbio?',
+      opts: [
+        'Al sustantivo, al artículo y al pronombre',
+        'Al verbo, al adjetivo y a otro adverbio',
+        'Solo al sujeto y al predicado',
+        'A los sinónimos, antónimos y parónimos'
+      ],
+      ans: 1,
+      exp: 'Definición exacta: "Son palabras invariables que acompañan al verbo, al adjetivo o a otro adverbio".'
+    },
+    {
+      cat: 'Boss Battle: Trampa de Examen',
+      q: 'En la oración "La casa de mi tía está muy lejos", ¿cuáles son los DOS adverbios presentes?',
+      opts: [
+        'casa (lugar) y tía (tiempo)',
+        'muy (cantidad) y lejos (lugar)',
+        'está (modo) y muy (afirmación)',
+        'mi (cantidad) y lejos (tiempo)'
+      ],
+      ans: 1,
+      exp: '"Muy" es adverbio de cantidad (modifica al otro adverbio) y "lejos" es adverbio de lugar.'
+    },
+    {
+      cat: 'Boss Battle: Trampa de Examen',
+      q: 'En "Hoy llego temprano al colegio", ¿qué clase de adverbios son "Hoy" y "temprano"?',
+      opts: [
+        'Hoy (Tiempo) y temprano (Lugar)',
+        'Ambos son adverbios de Tiempo',
+        'Hoy (Afirmación) y temprano (Modo)',
+        'Hoy (Tiempo) y temprano (Cantidad)'
+      ],
+      ans: 1,
+      exp: 'Tanto "hoy" como "temprano" indican cuándo ocurre la acción: ambos son de Tiempo.'
+    },
+    {
+      cat: 'Boss Battle: Trampa de Examen',
+      q: 'Identifica el adverbio y su clase en: "Carlos jamás irá a la playa".',
+      opts: [
+        'irá -> Tiempo',
+        'jamás -> Negación',
+        'playa -> Lugar',
+        'jamás -> Duda'
+      ],
+      ans: 1,
+      exp: '"Jamás" es un adverbio de Negación.'
+    },
+    {
+      cat: 'Boss Battle: Trampa de Examen',
+      q: 'Identifica el adverbio y su clase en: "Posiblemente llueva hoy por la tarde".',
+      opts: [
+        'Posiblemente -> Duda',
+        'Posiblemente -> Modo',
+        'Posiblemente -> Afirmación',
+        'llueva -> Tiempo'
+      ],
+      ans: 0,
+      exp: '"Posiblemente", al igual que "quizás" y "tal vez", expresa posibilidad o duda (Duda).'
+    },
+    {
+      cat: 'Boss Battle: Trampa Antónimos',
+      q: '¿Por qué "mamá" y "papá" NO son antónimos?',
+      opts: [
+        'Porque son palabras monosémicas',
+        'Porque son sustantivos distintos de familia, no significados opuestos como frío/caliente',
+        'Porque son adverbios de afirmación',
+        'Porque se escriben igual'
+      ],
+      ans: 1,
+      exp: 'Los antónimos expresan cualidades o acciones opuestas (alto/bajo, abrir/cerrar, reír/llorar).'
+    },
+    {
+      cat: 'Boss Battle: Polisémicas vs Monosémicas',
+      q: '¿Cuál grupo contiene ÚNICAMENTE palabras MONOSÉMICAS (1 solo significado)?',
+      opts: [
+        'banco, hoja, gato',
+        'termómetro, microscopio, oxígeno',
+        'vela, cura, capital',
+        'estrella, copa, planta'
+      ],
+      ans: 1,
+      exp: 'Termómetro, microscopio y oxígeno solo tienen un significado único en el diccionario.'
+    },
+    {
+      cat: 'Boss Battle: Polisémicas',
+      q: 'En "Subimos hasta la quinta PLANTA del edificio" y "Regamos la PLANTA del jardín", la palabra "planta" es:',
+      opts: ['Monosémica', 'Polisémica', 'Parónima', 'Antónima'],
+      ans: 1,
+      exp: '"Planta" tiene varios significados (vegetal / piso de un edificio): es Polisémica.'
+    },
+    {
+      cat: 'Boss Battle: Homónimas',
+      q: 'En "La LLAMA corre por la montaña" y "Apagaron la LLAMA del fuego", la palabra "llama" es:',
+      opts: ['Homónima', 'Parónima', 'Monosémica', 'Sinónima'],
+      ans: 0,
+      exp: '"Llama" (animal) y "llama" (fuego) se escriben igual pero tienen distinto origen y significado: Homónima.'
+    },
+    {
+      cat: 'Boss Battle: Homónimas',
+      q: '¿Qué significados tiene la palabra homónima "CÓLERA"?',
+      opts: ['Asiento y banco', 'Ira/enojo y enfermedad', 'Vaso y trofeo', 'Animal y herramienta'],
+      ans: 1,
+      exp: 'Según la tabla de homónimas del cuaderno: Cólera = ira / enfermedad.'
+    },
+    {
+      cat: 'Boss Battle: Parónimas',
+      q: 'La policía logró _________ al ladrón antes de que escapara.',
+      opts: ['aprender', 'aprehender', 'absolver', 'absorber'],
+      ans: 1,
+      exp: '"Aprehender" (con h intermedia) significa capturar; "aprender" significa adquirir conocimientos.'
+    },
+    {
+      cat: 'Boss Battle: Parónimas',
+      q: 'El juez decidió _________ al acusado porque era inocente.',
+      opts: ['absorber', 'absolver', 'infringir', 'infligir'],
+      ans: 1,
+      exp: '"Absolver" significa declarar inocente.'
+    },
+    {
+      cat: 'Boss Battle: Lectura Comparativa',
+      q: '¿Cuál es la diferencia principal entre la vida de Liuna en los Alpes y en el valle?',
+      opts: [
+        'En los Alpes va a la escuela y en el valle ordeña vacas',
+        'En los Alpes trabaja con sus papás y estudia con su mamá; en el valle va a la escuela y juega más con sus papás',
+        'En los Alpes vive todo el año y en el valle solo en verano',
+        'En los Alpes habla inglés y en el valle habla español'
+      ],
+      ans: 1,
+      exp: 'En los Alpes trabajan en la granja y estudian con mamá; en el valle van a su escuela y sus papás tienen más tiempo para jugar.'
+    },
+    {
+      cat: 'Boss Battle: Lectura Detalles',
+      q: '¿Qué le regalaron Gian y Aden a Liuna por su cumpleaños número 9?',
+      opts: [
+        'Un gato llamado Erco',
+        'Juguetes construidos con botellas, mangueras y cajas recicladas de la granja',
+        'Un cuaderno de Matemáticas',
+        'Un cencerro de madera'
+      ],
+      ans: 1,
+      exp: 'Gian y Aden le regalaron juguetes hechos con botellas, mangueras y cajas que ya no se usaban.'
+    },
+    {
+      cat: 'Boss Battle: Lectura Detalles',
+      q: '¿A quiénes extraña Liuna mientras vive en los Alpes?',
+      opts: [
+        'Extraña su casa vacía del valle',
+        'Extraña a las personas: sus amigos de la escuela, sus amigas vecinas, su abuela y su abuelo',
+        'Extraña la nieve del invierno',
+        'Extraña a los conejos del valle'
+      ],
+      ans: 1,
+      exp: 'Ella dice: "No extraño mucho nuestra casa en el valle, pero sí a las personas: amigos, amigas, abuela y abuelo".'
+    },
+    {
+      cat: 'Boss Battle: Lectura Detalles',
+      q: '¿Cómo sabe Liuna que ya va a terminar el verano en los Alpes?',
+      opts: [
+        'Porque las vacas dejan de dar leche',
+        'Porque llueve más, hace más frío y caen las primeras nevadas',
+        'Porque se acaba el permiso de la escuela en julio',
+        'Porque Erco se va al valle solo'
+      ],
+      ans: 1,
+      exp: 'Comienza a llover más, hace frío, llegan las primeras nevadas y deben alimentar a las vacas con paja.'
+    },
+    {
+      cat: 'Boss Battle: Lectura Idiomas',
+      q: '¿De qué idioma antiguo provienen el español, el romanche, el italiano y el francés?',
+      opts: ['Del alemán', 'Del latín (idioma de la antigua Roma)', 'Del inglés', 'Del griego'],
+      ans: 1,
+      exp: 'Según el recuadro cultural de la pág. 140, provienen del latín.'
+    },
+    {
+      cat: 'Boss Battle: Animales Trampa',
+      q: '¿Cuál de estos animales NO tienen Liuna y su familia en los Alpes?',
+      opts: ['Cerdos', 'Gallinas', 'Caballos', 'Vacas'],
+      ans: 2,
+      exp: 'En los Alpes tienen vacas, gallinas, cerdos y un gato. Se montan en los cerdos "como si fueran caballos", pero no tienen caballos.'
+    },
+    {
+      cat: 'Boss Battle: Lectura Matematica',
+      q: '¿Qué hace Liuna en su cuaderno para no olvidar lo que aprendió en Matemáticas?',
+      opts: [
+        'Cuenta los huevos de todas las gallinas',
+        'Anota cuánta leche dio cada vaca y al final de la semana suma el total',
+        'Mide la altura de las montañas',
+        'Suma las edades de sus hermanos'
+      ],
+      ans: 1,
+      exp: 'Registra en un cuaderno cuánta leche dio cada vaca y suma el total al final de la semana.'
+    }
+  ]
+};
+
+// ================= MOTOR DEL QUIZ =================
+let currentLevel = 1;
+let currentQList = [];
+let qIndex = 0;
+let score = 0;
+let streak = 0;
+let pointsPerQ = 10;
+let answered = false;
+
+function startLevel(lvl) {
+  currentLevel = lvl;
+  currentQList = [...questionsByLevel[lvl]];
+  qIndex = 0;
+  score = 0;
+  streak = 0;
+  pointsPerQ = Math.round(100 / currentQList.length);
+
+  document.getElementById('level-select-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+
+  const names = { 1: 'NIVEL 1 • ROOKIE', 2: 'NIVEL 2 • PRO', 3: 'NIVEL 3 • MASTER' };
+  document.getElementById('hud-level').textContent = names[lvl];
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = currentQList[qIndex];
+  const total = currentQList.length;
+
+  document.getElementById('hud-qnum').textContent = `Pregunta ${qIndex + 1} / ${total}`;
+  document.getElementById('hud-score').textContent = `Puntos: ${score} / 100`;
+  document.getElementById('hud-streak').textContent = `🔥 Racha: ${streak}`;
+  document.getElementById('progress-fill').style.width = `${(qIndex / total) * 100}%`;
+
+  document.getElementById('q-category').textContent = q.cat;
+  document.getElementById('q-text').textContent = q.q;
+
+  const fb = document.getElementById('feedback-panel');
+  fb.className = 'feedback-panel';
+
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt}</span>`;
+    btn.onclick = () => checkAnswer(idx, btn);
+    list.appendChild(btn);
+  });
+}
+
+function checkAnswer(selectedIdx, btn) {
+  if (answered) return;
+  answered = true;
+  const q = currentQList[qIndex];
+  const buttons = document.querySelectorAll('.opt-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedback-panel');
+  const fbTitle = document.getElementById('feedback-title');
+  const fbBody = document.getElementById('feedback-body');
+
+  if (selectedIdx === q.ans) {
+    btn.classList.add('correct');
+    score += pointsPerQ;
+    streak++;
+    soundCorrect();
+    fb.className = 'feedback-panel feedback-ok show';
+    fbTitle.textContent = `✅ ¡Excelente, Mati! (+${pointsPerQ} pts)`;
+    fbTitle.style.color = '#6ee7b7';
+    fbBody.textContent = q.exp;
+  } else {
+    btn.classList.add('wrong');
+    buttons[q.ans].classList.add('correct');
+    streak = 0;
+    soundWrong();
+    fb.className = 'feedback-panel feedback-err show';
+    fbTitle.textContent = '❌ ¡Casi! Revisa este refuerzo antes de seguir:';
+    fbTitle.style.color = '#fca5a5';
+    fbBody.textContent = q.exp;
+  }
+
+  document.getElementById('hud-score').textContent = `Puntos: ${score} / 100`;
+  document.getElementById('hud-streak').textContent = `🔥 Racha: ${streak}`;
+}
+
+function nextQuestion() {
+  qIndex++;
+  if (qIndex < currentQList.length) {
+    renderQuestion();
+  } else {
+    finishLevel();
+  }
+}
+
+function finishLevel() {
+  soundWin();
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'block';
+  document.getElementById('result-summary').innerHTML = `Obtuviste <strong>${score} / 100 puntos</strong> en el Nivel ${currentLevel}.`;
+  drawCertificate();
+}
+
+function exitQuiz() {
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('level-select-screen').style.display = 'block';
+}
+
+// ================= CERTIFICADO CANVAS 800x500 =================
+function drawCertificate() {
+  const canvas = document.getElementById('certCanvas');
+  const ctx = canvas.getContext('2d');
+
+  // Fondo
+  const grad = ctx.createLinearGradient(0, 0, 800, 500);
+  grad.addColorStop(0, '#0f172a');
+  grad.addColorStop(1, '#1e1b4b');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 800, 500);
+
+  // Marco dorado
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(20, 20, 760, 460);
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(32, 32, 736, 436);
+
+  // Encabezado
+  ctx.fillStyle = '#f59e0b';
+  ctx.font = 'bold 22px Segoe UI, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('R.A.D.A.R. | LOGRO ACADÉMICO DE ESPAÑOL', 400, 85);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '16px Segoe UI, sans-serif';
+  ctx.fillText('Colegio Internacional Saint George de Panamá • 3º Euclides', 400, 115);
+
+  // Nombre
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 34px Segoe UI, sans-serif';
+  ctx.fillText('OSVALDO MATÍAS OBREGÓN', 400, 185);
+
+  // Detalle
+  const lvlNames = { 1: 'Nivel 1: Rookie Checkpoint', 2: 'Nivel 2: Pro Grinding (25 Preguntas)', 3: 'Nivel 3: Master Boss Battle' };
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 22px Segoe UI, sans-serif';
+  ctx.fillText(`Completó: ${lvlNames[currentLevel]}`, 400, 235);
+
+  // Puntaje
+  ctx.fillStyle = score >= 80 ? '#10b981' : '#fbbf24';
+  ctx.font = 'bold 54px Segoe UI, sans-serif';
+  ctx.fillText(`${score} / 100 PTS`, 400, 315);
+
+  // Pie
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '16px Segoe UI, sans-serif';
+  ctx.fillText('Temario Trimestral: "Mi verano en los Alpes" • Los Adverbios • Clases de Palabras', 400, 385);
+  ctx.fillStyle = '#64748b';
+  ctx.font = '14px Segoe UI, sans-serif';
+  ctx.fillText('Repaso, Apoyo y Diagnóstico Académico Rápido • Diciembre 2026', 400, 425);
+}
+
+function downloadCert() {
+  const link = document.createElement('a');
+  link.download = `Certificado-Espanol-Nivel${currentLevel}-Mati.png`;
+  link.href = document.getElementById('certCanvas').toDataURL('image/png');
+  link.click();
+}
+
+function shareResult() {
+  const text = `🏆 ¡Mati completó el Nivel ${currentLevel} de Español (R.A.D.A.R.) con ${score}/100 puntos!`;
+  if (navigator.share) {
+    navigator.share({ title: 'Resultado R.A.D.A.R. Español', text }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(text);
+    alert('Resultado copiado al portapapeles:\n' + text);
+  }
+}
+</script>
+</body>
+</html>
