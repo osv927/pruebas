@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R.A.D.A.R. Master Hub — Reading Composition Trimestral</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-console: #0C1D2D;
+    --bg-panel: #132A40;
+    --bg-card: #1A3652;
+    --roblox-blue: #00A2FF;
+    --roblox-red: #E2231A;
+    --hoodie-red: #B71C1C;
+    --wine-tie: #6D1B2B;
+    --stud-green: #2ECC71;
+    --arcade-yellow: #F1C40F;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-console);
+    color: #F8FAFC;
+    font-family: 'Inter', sans-serif;
+  }
+  body {
+    background-image:
+      radial-gradient(rgba(0, 162, 255, 0.14) 2px, transparent 2px),
+      radial-gradient(rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
+    min-height: 100vh;
+  }
+  .arcade-font {
+    font-family: 'Fredoka', sans-serif;
+    letter-spacing: 0.4px;
+  }
+  .panel-3d {
+    background: var(--bg-panel);
+    border: 3px solid #244666;
+    box-shadow: 0 8px 0 #07121C;
+    border-radius: 16px;
+  }
+  .btn-3d {
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn-3d:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6) !important;
+  }
+  .btn-blue {
+    background: var(--roblox-blue);
+    color: #FFFFFF;
+    border: 2px solid #5CC4FF;
+    box-shadow: 0 5px 0 #0066A1;
+  }
+  .btn-blue:hover:not(:disabled) { filter: brightness(1.08); }
+
+  .btn-red {
+    background: var(--roblox-red);
+    color: #FFFFFF;
+    border: 2px solid #FF6B63;
+    box-shadow: 0 5px 0 #91120C;
+  }
+  .btn-red:hover:not(:disabled) { filter: brightness(1.08); }
+
+  .btn-green {
+    background: var(--stud-green);
+    color: #062814;
+    border: 2px solid #75E8A4;
+    box-shadow: 0 5px 0 #1B8748;
+  }
+  .btn-green:hover:not(:disabled) { filter: brightness(1.06); }
+
+  .btn-yellow {
+    background: var(--arcade-yellow);
+    color: #2B1D00;
+    border: 2px solid #FFE26A;
+    box-shadow: 0 5px 0 #9E7E04;
+  }
+
+  .btn-dark {
+    background: #1A3652;
+    color: #E2E8F0;
+    border: 2px solid #2E567D;
+    box-shadow: 0 5px 0 #0A1724;
+  }
+  .btn-dark:hover:not(:disabled) {
+    border-color: var(--roblox-blue);
+    background: #214366;
+  }
+
+  /* 3D Flip Flashcards */
+  .flip-card {
+    perspective: 1000px;
+    height: 230px;
+    cursor: pointer;
+  }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.2, 0.85, 0.35, 1.1);
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .flip-front {
+    background: linear-gradient(145deg, #1A3652 0%, #112538 100%);
+    border: 3px solid #2C547A;
+    box-shadow: 0 6px 0 #07121C;
+  }
+  .flip-back {
+    background: linear-gradient(145deg, #0E3A2F 0%, #09251E 100%);
+    border: 3px solid var(--stud-green);
+    box-shadow: 0 6px 0 #061A14;
+    transform: rotateY(180deg);
+  }
+
+  /* Quiz Option States */
+  .opt-card {
+    background: #132A40;
+    border: 3px solid #294E70;
+    box-shadow: 0 5px 0 #08131E;
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    transition: all 0.12s ease;
+    cursor: pointer;
+    width: 100%;
+  }
+  .opt-card:hover:not(:disabled) {
+    border-color: var(--roblox-blue);
+    background: #1B3B59;
+    transform: translateY(-2px);
+  }
+  .opt-card.correct {
+    background: #0D422B !important;
+    border-color: var(--stud-green) !important;
+    box-shadow: 0 5px 0 #062417 !important;
+    color: #D1FAE5 !important;
+  }
+  .opt-card.wrong {
+    background: #5C1616 !important;
+    border-color: var(--roblox-red) !important;
+    box-shadow: 0 5px 0 #330A0A !important;
+    color: #FEE2E2 !important;
+  }
+  .opt-es {
+    display: none;
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: #7DD3FC;
+    font-weight: 600;
+  }
+  .show-translations .opt-es {
+    display: block;
+  }
+  .strike-letter {
+    color: #FCA5A5;
+    background: #7F1D1D;
+    text-decoration: line-through;
+    padding: 0 6px;
+    border-radius: 6px;
+    margin: 0 2px;
+  }
+</style>
+</head>
+<body class="py-4 px-3 sm:px-6">
+
+<div class="w-full max-w-[960px] mx-auto">
+
+  <!-- TOP ARCADE CONSOLE HEADER -->
+  <header class="panel-3d p-4 sm:p-5 mb-5 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+      <!-- Official R.A.D.A.R. Pixel-Art Avatar -->
+      <div class="shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="84" height="84" style="image-rendering: pixelated; shape-rendering: crispEdges;"><rect width="100" height="100" rx="8" fill="#0C1D2D" stroke="#00A2FF" stroke-width="3"/><path d="M30 18 h40 v4 h2 v4 h2 v6 h-4 v-2 h-2 v-2 h-4 v-2 h-24 v2 h-6 v-4 h4 v-2 z" fill="#111111"/><path d="M32 20 h36 v2 h-4 v2 h-24 v-2 h-8 z" fill="#222222"/><rect x="28" y="28" width="44" height="26" fill="#E29A6A"/><rect x="25" y="34" width="4" height="8" fill="#D08453"/><rect x="71" y="34" width="4" height="8" fill="#D08453"/><path d="M35 33 h9 v2 h-9 z M56 33 h9 v2 h-9 z" fill="#111111"/><rect x="36" y="39" width="4" height="4" fill="#111111"/><rect x="37" y="39" width="1.5" height="1.5" fill="#FFFFFF"/><rect x="58" y="39" width="4" height="4" fill="#111111"/><rect x="59" y="39" width="1.5" height="1.5" fill="#FFFFFF"/><path d="M48 45 h4 v2 h-4 z" fill="#C37243"/><path d="M42 49 h2 v1 h12 v-1 h2 v2 h-2 v1 h-12 v-1 h-2 z" fill="#6E2C1E"/><rect x="30" y="36" width="16" height="11" rx="2" fill="none" stroke="#0E141A" stroke-width="2.5"/><path d="M46 41 h8" stroke="#0E141A" stroke-width="2.5"/><rect x="54" y="36" width="16" height="11" rx="2" fill="none" stroke="#0E141A" stroke-width="2.5"/><path d="M20 54 h60 v14 h-4 v24 h-52 v-24 h-4 z" fill="#B71C1C"/><path d="M16 64 h4 v26 h-4 z M80 64 h4 v26 h-4 z" fill="#8E1414"/><path d="M28 54 h5 v10 h-5 z M67 54 h5 v10 h-5 z" fill="#D32F2F"/><path d="M41 54 h18 v20 l-9 7 l-9 -7 z" fill="#FFFFFF"/><path d="M38 54 l6 12 l-2 2 l-6 -10 z M62 54 l-6 12 l2 2 l6 -10 z" fill="#E5E5E5"/><path d="M47 57 h6 v6 l-3 3 l-3 -3 z" fill="#6D1B2B"/><path d="M46 63 h8 v21 l-4 6 l-4 -6 z" fill="#581220"/></svg>
+      </div>
+      <div>
+        <div class="inline-block bg-[#6D1B2B] border border-[#E2231A] text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md uppercase tracking-wider mb-1">
+          Colegio Internacional Saint George • Trimestral Prep
+        </div>
+        <h1 class="arcade-font text-xl sm:text-2xl font-bold text-white leading-tight">
+          R.A.D.A.R. MASTER HUB <span class="text-[#00A2FF]">// AFFIXES</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+          Player: <strong class="text-[#F1C40F]">Osvaldo Matías Obregón</strong> • Topics: <span class="text-sky-300 font-semibold">inter-, intra-, -able, -ible, -ty, -ity, -en, -ic</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 self-end md:self-center">
+      <button id="mute-btn" onclick="toggleMute()" class="btn-3d btn-dark px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5" title="Toggle Arcade Sound">
+        <span id="mute-icon">🔊</span> <span id="mute-label">SFX ON</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- UNIFIED MODE SWITCHER (2 MAIN MODES) -->
+  <nav class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+    <button id="nav-mode-study" onclick="switchMainMode('study')" class="btn-3d btn-blue p-3.5 text-base sm:text-lg flex items-center justify-center gap-2.5">
+      <span>🧠</span>
+      <span>1. ACADEMIA DE REPASO (Study Lab)</span>
+    </button>
+    <button id="nav-mode-arena" onclick="switchMainMode('arena')" class="btn-3d btn-dark p-3.5 text-base sm:text-lg flex items-center justify-center gap-2.5">
+      <span>🎮</span>
+      <span>2. ARENA DE EXAMEN ROBLOX (3 Levels)</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODE A: ACADEMIA DE REPASO (INTERACTIVE VIRTUAL STUDY GUIDE)          -->
+  <!-- ===================================================================== -->
+  <section id="mode-study" class="block">
+    <div class="panel-3d p-4 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#244666] pb-4 mb-5">
+        <div>
+          <h2 class="arcade-font text-xl font-bold text-[#F1C40F]">📚 ACADEMIA DE REPASO INTERACTIVO</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Domina las reglas aquí antes de entrar a la Arena de Examen.</p>
+        </div>
+        <!-- Sub-tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button id="subtab-cards" onclick="switchStudyTab('cards')" class="btn-3d btn-yellow px-3 py-2 text-xs sm:text-sm">
+            🃏 Tarjetas de Poder (8)
+          </button>
+          <button id="subtab-surgery" onclick="switchStudyTab('surgery')" class="btn-3d btn-dark px-3 py-2 text-xs sm:text-sm">
+            🔬 Cirugía Ortográfica
+          </button>
+          <button id="subtab-dict" onclick="switchStudyTab('dict')" class="btn-3d btn-dark px-3 py-2 text-xs sm:text-sm">
+            📖 Diccionario Examen
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 1: FLIP FLASHCARDS -->
+      <div id="study-cards" class="block">
+        <p class="text-xs sm:text-sm text-sky-300 font-semibold mb-4">
+          👆 Toca cualquier tarjeta para voltearla y ver su significado en inglés + español y trucos de memoria:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="flashcards-grid"></div>
+      </div>
+
+      <!-- SUB-TAB 2: CIRUGÍA DE ORTOGRAFÍA (INTERACTIVE WORD BUILDER) -->
+      <div id="study-surgery" class="hidden">
+        <div class="bg-[#0C1D2D] border-2 border-[#244666] rounded-xl p-4 sm:p-5 mb-4">
+          <h3 class="arcade-font text-lg text-[#2ECC71] mb-1">🔬 Quirófano de Palabras: ¡Cero letras inventadas!</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mb-4">
+            Selecciona una palabra del examen para operar paso a paso y ver cuándo se borra la <strong>"-e" muda</strong> y cuándo NO se agrega ninguna <strong>"i"</strong> extra:
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5" id="surgery-selector"></div>
+
+          <!-- Interactive Step-by-Step Operating Table -->
+          <div class="bg-[#132A40] border-2 border-dashed border-[#00A2FF] rounded-xl p-5 text-center">
+            <div class="text-xs uppercase tracking-wider text-sky-300 font-bold mb-2" id="surgery-rule-tag">RULE</div>
+            <div class="text-2xl sm:text-3xl font-black text-white my-3 flex flex-wrap items-center justify-center gap-2" id="surgery-equation"></div>
+            <div class="flex justify-center gap-3 my-4">
+              <button id="surgery-step-btn" onclick="advanceSurgeryStep()" class="btn-3d btn-green px-5 py-2.5 text-sm sm:text-base">
+                ⚡ APLICAR CIRUGÍA (STEP 1)
+              </button>
+              <button onclick="resetCurrentSurgery()" class="btn-3d btn-dark px-4 py-2.5 text-xs sm:text-sm">
+                🔄 Reiniciar
+              </button>
+            </div>
+            <p class="text-sm text-slate-200 max-w-2xl mx-auto bg-[#0C1D2D] p-3 rounded-lg border border-[#244666]" id="surgery-explanation"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 3: BILINGUAL GLOSSARY -->
+      <div id="study-dict" class="hidden">
+        <div class="flex flex-col sm:flex-row gap-3 mb-4">
+          <input type="text" id="dict-search" oninput="renderGlossary()" placeholder="🔍 Buscar palabra en inglés o español (ej. loyalty, madera, entre)..." class="w-full bg-[#0C1D2D] border-2 border-[#2E567D] focus:border-[#00A2FF] rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+        </div>
+        <div class="flex flex-wrap gap-1.5 mb-4" id="dict-filters"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[460px] overflow-y-auto pr-1" id="dict-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODE B: ARENA DE EXAMEN ROBLOX (3-LEVEL INTERACTIVE TEST)             -->
+  <!-- ===================================================================== -->
+  <section id="mode-arena" class="hidden">
+
+    <!-- LOBBY / STAGE SELECTOR -->
+    <div id="arena-lobby" class="panel-3d p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#244666] pb-4 mb-5">
+        <div>
+          <h2 class="arcade-font text-xl sm:text-2xl font-bold text-white">🕹️ SELECT YOUR OBBY STAGE</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Cada nivel vale <strong>100 puntos</strong>. Usa el botón azul de ayuda en español si no entiendes una palabra.</p>
+        </div>
+        <div class="bg-[#0C1D2D] border-2 border-[#F1C40F] px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#F1C40F]">
+          TOTAL MASTERY: <span id="total-stars">0</span> / 300 PTS
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Level 1 -->
+        <div class="bg-[#0C1D2D] border-3 border-[#2ECC71] rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-[#14532D] text-[#86EFAC] text-xs font-extrabold px-2.5 py-1 rounded">STAGE 1 • ROOKIE</span>
+              <span class="text-xs font-bold text-slate-400">10 Qs × 10 pts</span>
+            </div>
+            <h3 class="arcade-font text-lg font-bold text-white mb-1">🟢 Checkpoint: Meanings</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              Significados básicos de los 8 afijos (<code class="text-sky-300">inter-, intra-, -able, -ible, -ty, -ity, -en, -ic</code>) y vocabulario esencial.
+            </p>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-[#F1C40F] mb-2" id="best-badge-1">Best Score: Not played yet</div>
+            <button onclick="startQuizLevel(1)" class="btn-3d btn-green w-full py-2.5 text-sm">▶ PLAY LEVEL 1</button>
+          </div>
+        </div>
+
+        <!-- Level 2 -->
+        <div class="bg-[#0C1D2D] border-3 border-[#00A2FF] rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-[#1E3A8A] text-[#93C5FD] text-xs font-extrabold px-2.5 py-1 rounded">STAGE 2 • PRO GRIND</span>
+              <span class="text-xs font-bold text-slate-400">20 Qs × 5 pts</span>
+            </div>
+            <h3 class="arcade-font text-lg font-bold text-white mb-1">🔵 Pro Grind: Book Drills</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              Oraciones reales del libro (págs. 18, 21, 32, 54, 58, 67, 87, 90) y cuaderno: <code class="text-sky-300">-able vs -ible</code>, <code class="text-sky-300">inter- vs intra-</code>.
+            </p>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-[#F1C40F] mb-2" id="best-badge-2">Best Score: Not played yet</div>
+            <button onclick="startQuizLevel(2)" class="btn-3d btn-blue w-full py-2.5 text-sm">▶ PLAY LEVEL 2</button>
+          </div>
+        </div>
+
+        <!-- Level 3 -->
+        <div class="bg-[#0C1D2D] border-3 border-[#E2231A] rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-[#7F1D1D] text-[#FCA5A5] text-xs font-extrabold px-2.5 py-1 rounded">STAGE 3 • BOSS BATTLE</span>
+              <span class="text-xs font-bold text-slate-400">20 Qs × 5 pts</span>
+            </div>
+            <h3 class="arcade-font text-lg font-bold text-white mb-1">🔥 Final Boss: Spelling &amp; Context</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              20 desafíos finales: caza errores de escritura (<code class="text-amber-300">loyalty, diversity, security, athletic</code>) y domina el examen.
+            </p>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-[#F1C40F] mb-2" id="best-badge-3">Best Score: Not played yet</div>
+            <button onclick="startQuizLevel(3)" class="btn-3d btn-red w-full py-2.5 text-sm">▶ FIGHT BOSS (20 Qs)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVE QUIZ ARENA -->
+    <div id="arena-quiz" class="panel-3d p-5 sm:p-6 hidden">
+      <!-- Top HUD -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <button onclick="exitToLobby()" class="btn-3d btn-dark px-3 py-1.5 text-xs">⬅ Lobby</button>
+          <span class="bg-[#0C1D2D] border border-[#244666] px-3 py-1 rounded-lg text-xs font-extrabold text-sky-300" id="quiz-stage-label">STAGE 1</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs sm:text-sm font-bold text-slate-300" id="quiz-counter">Question 1 / 10</span>
+          <span class="bg-[#422006] border-2 border-[#F1C40F] text-[#F1C40F] px-3 py-1 rounded-lg text-xs sm:text-sm font-black" id="quiz-score-hud">0 / 100 PTS</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-3.5 bg-[#0C1D2D] rounded-full overflow-hidden border-2 border-[#244666] mb-4">
+        <div id="quiz-progress-bar" class="h-full bg-[#2ECC71] transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- Bilingual Scaffolding Button -->
+      <div class="flex justify-end mb-3">
+        <button id="translate-toggle-btn" onclick="toggleQuizTranslations()" class="btn-3d btn-blue px-3.5 py-2 text-xs sm:text-sm flex items-center gap-2">
+          <span>🌐</span>
+          <span id="translate-btn-text">Entender la pregunta y opciones / Understand Question &amp; Options</span>
+        </button>
+      </div>
+
+      <!-- Question Box -->
+      <div class="bg-[#0C1D2D] border-2 border-[#294E70] rounded-xl p-4 sm:p-5 mb-4">
+        <p class="text-base sm:text-lg font-bold text-white leading-snug" id="quiz-q-en">Question text...</p>
+        <p class="hidden mt-3 pt-2.5 border-t border-dashed border-slate-600 text-sm text-[#7DD3FC] font-semibold" id="quiz-q-es">🇪🇸 Traducción...</p>
+      </div>
+
+      <!-- Options Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quiz-options-grid"></div>
+
+      <!-- Didactic Step-by-Step Feedback Box -->
+      <div id="quiz-feedback" class="hidden mt-4 rounded-xl p-4 border-2">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-black text-base" id="fb-headline">✅ +10 PTS!</div>
+            <div class="text-xs sm:text-sm font-bold text-amber-200" id="fb-formula">Base + Affix = Word</div>
+            <div class="text-xs sm:text-sm text-slate-100" id="fb-explanation">Explanation...</div>
+          </div>
+          <button onclick="nextQuizQuestion()" class="btn-3d btn-green px-5 py-2.5 text-sm shrink-0 self-end sm:self-center">
+            NEXT STAGE ➔
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- END OF LEVEL RESULT & CERTIFICATE SCREEN -->
+    <div id="arena-result" class="panel-3d p-5 sm:p-7 hidden text-center">
+      <div class="inline-block bg-[#0C1D2D] border-2 border-[#F1C40F] text-[#F1C40F] px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2" id="res-rank-badge">
+        OBBY RANK: MASTER
+      </div>
+      <h2 class="arcade-font text-2xl sm:text-3xl font-bold text-white mb-1" id="res-headline">STAGE CLEARED!</h2>
+      <div class="arcade-font text-4xl sm:text-5xl font-black text-[#2ECC71] my-2" id="res-final-score">100 / 100 PTS</div>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mb-5" id="res-subtext">
+        ¡Excelente trabajo, Mati! Descarga o comparte tu certificado oficial R.A.D.A.R. abajo.
+      </p>
+
+      <!-- Canvas Certificate Preview -->
+      <div class="max-w-[640px] mx-auto mb-5 bg-[#0C1D2D] p-2 rounded-xl border-2 border-[#244666]">
+        <canvas id="cert-canvas" class="w-full h-auto rounded-lg block"></canvas>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="downloadCertificate()" class="btn-3d btn-green px-5 py-3 text-sm flex items-center gap-2">
+          <span>⬇️</span> Descargar Certificado (PNG)
+        </button>
+        <button onclick="shareCertificate()" class="btn-3d btn-blue px-5 py-3 text-sm flex items-center gap-2">
+          <span>📤</span> Compartir Resultado
+        </button>
+        <button onclick="exitToLobby()" class="btn-3d btn-dark px-5 py-3 text-sm">
+          ⬅ Volver a Niveles
+        </button>
+      </div>
+      <p id="share-status" class="text-xs text-sky-300 mt-3 hidden"></p>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+// ============================================================================
+// 1. WEB AUDIO API ARCADE SOUND ENGINE
+// ============================================================================
+let audioCtx = null;
+let isMuted = false;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) audioCtx = new AudioContextClass();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playTone(freq, type, duration, delay = 0, vol = 0.12) {
+  if (isMuted) return;
+  try {
+    initAudio();
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  } catch (e) {}
+}
+
+function sfxClick() { playTone(520, 'square', 0.06, 0, 0.08); }
+function sfxCorrect() {
+  playTone(587.33, 'triangle', 0.12, 0, 0.14);
+  playTone(880, 'triangle', 0.22, 0.1, 0.14);
+}
+function sfxWrong() {
+  playTone(220, 'sawtooth', 0.16, 0, 0.12);
+  playTone(165, 'sawtooth', 0.24, 0.12, 0.12);
+}
+function sfxVictory() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+    playTone(f, 'triangle', 0.22, idx * 0.1, 0.15);
+  });
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  document.getElementById('mute-icon').textContent = isMuted ? '🔇' : '🔊';
+  document.getElementById('mute-label').textContent = isMuted ? 'SFX OFF' : 'SFX ON';
+  if (!isMuted) sfxClick();
+}
+
+// ============================================================================
+// 2. DATA: FLASHCARDS, WORD SURGERY & BILINGUAL EXAM DICTIONARY
+// ============================================================================
+const flashcardsData = [
+  {
+    type: 'PREFIX (Al inicio)',
+    affix: 'inter-',
+    color: '#00A2FF',
+    enMean: 'Between or among (two or more)',
+    esMean: 'ENTRE dos o más cosas/personas',
+    examples: 'international (entre países), interstate (entre estados), intermission (entre actos)',
+    trick: 'Piensa en el INTER de Miami jugando contra equipos de otros países.'
+  },
+  {
+    type: 'PREFIX (Al inicio)',
+    affix: 'intra-',
+    color: '#E2231A',
+    enMean: 'Within or inside (one single group/place)',
+    esMean: 'DENTRO o al interior de uno solo',
+    examples: 'intramural (dentro de una escuela), intrastate (dentro de un estado), intravenous (dentro de una vena)',
+    trick: 'INTRA suena a "adentro": no sale de sus propias paredes.'
+  },
+  {
+    type: 'SUFFIX (Al final)',
+    affix: '-able',
+    color: '#2ECC71',
+    enMean: 'Capable of, worthy of, or suitable for',
+    esMean: 'Que se puede... / digno de...',
+    examples: 'washable (lavable), affordable (económico), comfortable (cómodo), believable (creíble)',
+    trick: 'Se pega a palabras completas (wash + able). Si acaba en -e muda, bórrala (believe -> believable).'
+  },
+  {
+    type: 'SUFFIX (Al final)',
+    affix: '-ible',
+    color: '#2ECC71',
+    enMean: 'Capable of or suitable for (Latin roots)',
+    esMean: 'Que se puede... / capaz de...',
+    examples: 'invisible (no se puede ver), flexible (que se dobla), convertible, reversible, edible (comestible)',
+    trick: 'Memoriza los 6 del libro: invisible, flexible, convertible, reversible, responsible, edible.'
+  },
+  {
+    type: 'SUFFIX (Al final)',
+    affix: '-ty',
+    color: '#F1C40F',
+    enMean: 'State, condition, or quality of (turns adj -> noun)',
+    esMean: 'Estado o cualidad (convierte adjetivo en sustantivo)',
+    examples: 'safety (seguridad), loyalty (lealtad), honesty (honestidad), sixty (sesenta)',
+    trick: '¡OJO! loyal + ty = LOYALTY. Nunca pongas una "i" en medio.'
+  },
+  {
+    type: 'SUFFIX (Al final)',
+    affix: '-ity',
+    color: '#F1C40F',
+    enMean: 'State, condition, or quality of',
+    esMean: 'Estado, condición o cualidad de...',
+    examples: 'diversity (diversidad), security (protección), activity (actividad), humidity, reality',
+    trick: '¡REGLA DE ORO! Si la palabra acaba en -e muda, bórrala antes de poner -ity (diverse -> diversity).'
+  },
+  {
+    type: 'SUFFIX (Al final)',
+    affix: '-en',
+    color: '#38BDF8',
+    enMean: 'Made of, or to make / become',
+    esMean: 'Hecho de, o hacer / volver algo...',
+    examples: 'wooden (de madera), golden (dorado), brighten (iluminar), sharpen (afilar), lengthen (alargar)',
+    trick: 'Convierte materiales en adjetivos (wood -> wooden) o adjetivos en acciones (sharp -> sharpen).'
+  },
+  {
+    type: 'SUFFIX (Al final)',
+    affix: '-ic',
+    color: '#C084FC',
+    enMean: 'Having the nature of, or like',
+    esMean: 'Con naturaleza de, o parecido a...',
+    examples: 'heroic (heroico), artistic (artístico), historic (histórico), athletic (atlético), acidic (ácido)',
+    trick: 'Si acaba en -e muda, bórrala (athlete -> athletic). Si acaba en -y, cámbiala (allergy -> allergic).'
+  }
+];
+
+const surgeryCases = [
+  {
+    id: 'diversity',
+    label: 'diverse + -ity',
+    ruleTag: 'REGLA 1: BORRAR LA "-e" MUDA ANTES DE "-ity"',
+    baseStart: 'divers',
+    silentE: 'e',
+    suffix: 'ity',
+    result: 'diversity',
+    badExample: 'deringeissa / diverseity',
+    explanation: 'La palabra "diverse" termina en una "e" muda. Antes de pegar "-ity", el cirujano elimina esa "e" para que quede: d-i-v-e-r-s-i-t-y (diversidad).'
+  },
+  {
+    id: 'security',
+    label: 'secure + -ity',
+    ruleTag: 'REGLA 1: BORRAR LA "-e" MUDA ANTES DE "-ity"',
+    baseStart: 'secur',
+    silentE: 'e',
+    suffix: 'ity',
+    result: 'security',
+    badExample: 'secinally / secureity',
+    explanation: '"Secure" pierde su "e" final antes de recibir "-ity". Resultado limpio: s-e-c-u-r-i-t-y (seguridad / protección).'
+  },
+  {
+    id: 'loyalty',
+    label: 'loyal + -ty',
+    ruleTag: 'REGLA 2: ¡TRAMPA SIN "i" EXTRA!',
+    baseStart: 'loyal',
+    silentE: '',
+    suffix: 'ty',
+    result: 'loyalty',
+    badExample: 'loyality',
+    explanation: '"Loyal" termina en "l" (NO en "e"), así que simplemente pegamos "-ty". ¡Cuidado! Nunca agregues una "i" en el medio.'
+  },
+  {
+    id: 'activity',
+    label: 'active + -ity',
+    ruleTag: 'REGLA 1: BORRAR LA "-e" MUDA ANTES DE "-ity"',
+    baseStart: 'activ',
+    silentE: 'e',
+    suffix: 'ity',
+    result: 'activity',
+    badExample: 'activeity / activty',
+    explanation: 'Se elimina la "e" muda de "active" y se une directamente con "-ity": a-c-t-i-v-i-t-y (actividad).'
+  },
+  {
+    id: 'safety',
+    label: 'safe + -ty',
+    ruleTag: 'EXCEPCIÓN "-ty": SE CONSERVA LA "-e"',
+    baseStart: 'safe',
+    silentE: '',
+    suffix: 'ty',
+    result: 'safety',
+    badExample: 'safty',
+    explanation: 'Con el sufijo "-ty" (que empieza con consonante "t"), la palabra "safe" SÍ conserva su "e": s-a-f-e-t-y (seguridad).'
+  },
+  {
+    id: 'athletic',
+    label: 'athlete + -ic',
+    ruleTag: 'REGLA 1: BORRAR LA "-e" MUDA ANTES DE "-ic"',
+    baseStart: 'athlet',
+    silentE: 'e',
+    suffix: 'ic',
+    result: 'athletic',
+    badExample: 'athleteic',
+    explanation: '"Athlete" pierde su "e" final antes de pegar "-ic": a-t-h-l-e-t-i-c (atlético).'
+  },
+  {
+    id: 'ripen',
+    label: 'ripe + -en',
+    ruleTag: 'REGLA 1: BORRAR LA "-e" MUDA ANTES DE "-en"',
+    baseStart: 'rip',
+    silentE: 'e',
+    suffix: 'en',
+    result: 'ripen',
+    badExample: 'ripeen',
+    explanation: '"Ripe" (maduro) pierde su "e" muda para no repetir doble "e" antes de "-en": r-i-p-e-n (madurar).'
+  }
+];
+
+const glossaryData = [
+  // -able / -ible
+  { w: 'convertible', cat: '-able/-ible', es: 'Descapotable / convertible', def: 'A car with a folding or detachable roof (p. 21).' },
+  { w: 'predictable', cat: '-able/-ible', es: 'Predecible', def: 'Able to be known beforehand (p. 21).' },
+  { w: 'affordable', cat: '-able/-ible', es: 'Económico / accesible', def: 'Inexpensive; reasonably priced (p. 21).' },
+  { w: 'invisible', cat: '-able/-ible', es: 'Invisible', def: 'Something that cannot be seen (p. 21).' },
+  { w: 'believable', cat: '-able/-ible', es: 'Creíble', def: 'Real; able to be true (p. 21).' },
+  { w: 'comfortable', cat: '-able/-ible', es: 'Cómodo', def: 'Providing ease and relaxation; free from pain (p. 21).' },
+  { w: 'agreeable', cat: '-able/-ible', es: 'Agradable / simpático', def: 'A person who is pleasant and charming (p. 21).' },
+  { w: 'terrible', cat: '-able/-ible', es: 'Terrible / muy malo', def: 'Very bad; awful (p. 21).' },
+  { w: 'responsible', cat: '-able/-ible', es: 'Responsable', def: 'In charge of duties; dependable (p. 18, 32).' },
+  { w: 'flexible', cat: '-able/-ible', es: 'Flexible', def: 'Able to bend easily without breaking (p. 18, 32).' },
+  { w: 'reversible', cat: '-able/-ible', es: 'Reversible', def: 'Can be worn inside out both ways (p. 32).' },
+  { w: 'edible', cat: '-able/-ible', es: 'Comestible', def: 'Safe and fit to be eaten (p. 32, notebook).' },
+  { w: 'breakable', cat: '-able/-ible', es: 'Frágil / rompible', def: 'Easy to break (notebook).' },
+  { w: 'washable', cat: '-able/-ible', es: 'Lavable', def: 'Able to be washed without damage (p. 18).' },
+  { w: 'irresistible', cat: '-able/-ible', es: 'Irresistible', def: 'Too tempting to pass up (p. 32).' },
+  // -ty / -ity
+  { w: 'safety', cat: '-ty/-ity', es: 'Seguridad / estar a salvo', def: 'The state of being safe from danger (p. 54, 58).' },
+  { w: 'loyalty', cat: '-ty/-ity', es: 'Lealtad / fidelidad', def: 'Being loyal and faithful to a friend (p. 58, 67).' },
+  { w: 'honesty', cat: '-ty/-ity', es: 'Honestidad', def: 'Always telling the truth (p. 67).' },
+  { w: 'diversity', cat: '-ty/-ity', es: 'Diversidad', def: 'State of being different; variety (p. 58).' },
+  { w: 'security', cat: '-ty/-ity', es: 'Seguridad / protección', def: 'State of being secure and protected (p. 58).' },
+  { w: 'activity', cat: '-ty/-ity', es: 'Actividad', def: 'Something energetic you do (p. 54, notebook).' },
+  { w: 'humidity', cat: '-ty/-ity', es: 'Humedad', def: 'Amount of water vapor in the air (p. 54).' },
+  { w: 'reality', cat: '-ty/-ity', es: 'Realidad', def: 'Things that are real (p. 67).' },
+  { w: 'royalty', cat: '-ty/-ity', es: 'Realeza', def: 'Kings, queens, and royal family (notebook).' },
+  { w: 'casualty', cat: '-ty/-ity', es: 'Víctima / baja', def: 'Person injured or lost in an accident (notebook).' },
+  { w: 'certainty', cat: '-ty/-ity', es: 'Certeza / seguridad total', def: 'State of being completely sure (notebook).' },
+  { w: 'minority', cat: '-ty/-ity', es: 'Minoría', def: 'The smaller part of a group (notebook).' },
+  { w: 'sensitivity', cat: '-ty/-ity', es: 'Sensibilidad', def: 'Quality of being sensitive (notebook).' },
+  { w: 'tranquility', cat: '-ty/-ity', es: 'Tranquilidad', def: 'State of being peaceful and calm (notebook).' },
+  // inter- / intra-
+  { w: 'interaction', cat: 'inter-/intra-', es: 'Interacción', def: 'Communication or action between people (p. 67).' },
+  { w: 'international', cat: 'inter-/intra-', es: 'Internacional', def: 'Between two or more nations/countries (p. 67).' },
+  { w: 'interstate', cat: 'inter-/intra-', es: 'Interestatal', def: 'Between two or more states (notebook).' },
+  { w: 'intermission', cat: 'inter-/intra-', es: 'Intermedio', def: 'A break between acts of a play or show (notebook).' },
+  { w: 'interrupt', cat: 'inter-/intra-', es: 'Interrumpir', def: 'To come between people while talking (notebook).' },
+  { w: 'interfere', cat: 'inter-/intra-', es: 'Interferir / entrometerse', def: 'To come between something uninvited (notebook).' },
+  { w: 'intramural', cat: 'inter-/intra-', es: 'Intramuros', def: 'Sports contests inside one single school (p. 67).' },
+  { w: 'intrastate', cat: 'inter-/intra-', es: 'Intraestatal', def: 'Existing completely within one single state (p. 67).' },
+  { w: 'intravenous', cat: 'inter-/intra-', es: 'Intravenoso', def: 'Going directly inside a vein (notebook).' },
+  { w: 'intraspecific', cat: 'inter-/intra-', es: 'Intraespecífico', def: 'Happening within a single species (notebook).' },
+  // -en / -ic
+  { w: 'wooden', cat: '-en/-ic', es: 'De madera', def: 'Made of wood (p. 90).' },
+  { w: 'golden', cat: '-en/-ic', es: 'Dorado / de oro', def: 'Made of gold or bright yellow like gold (p. 90).' },
+  { w: 'brighten', cat: '-en/-ic', es: 'Iluminar / aclarar', def: 'To make brighter or more cheerful (p. 90).' },
+  { w: 'sharpen', cat: '-en/-ic', es: 'Afilar / sacar punta', def: 'To make sharp (p. 90).' },
+  { w: 'lengthen', cat: '-en/-ic', es: 'Alargar', def: 'To make longer (p. 90).' },
+  { w: 'soften', cat: '-en/-ic', es: 'Suavizar', def: 'To make soft (p. 99).' },
+  { w: 'ripen', cat: '-en/-ic', es: 'Madurar', def: 'To become ripe (notebook).' },
+  { w: 'heroic', cat: '-en/-ic', es: 'Heroico', def: 'Having the nature of a hero; very brave (notebook).' },
+  { w: 'artistic', cat: '-en/-ic', es: 'Artístico', def: 'Having the nature of an artist; creative (p. 90).' },
+  { w: 'historic', cat: '-en/-ic', es: 'Histórico', def: 'Famous or important in history (p. 90).' },
+  { w: 'athletic', cat: '-en/-ic', es: 'Atlético', def: 'Physically strong and active in sports (p. 99).' },
+  { w: 'gymnastic', cat: '-en/-ic', es: 'Gimnástico', def: 'Relating to gymnastics (p. 90).' },
+  { w: 'acidic', cat: '-en/-ic', es: 'Ácido / agrio', def: 'Having a sour taste like lemons (p. 90).' },
+  { w: 'rhythmic', cat: '-en/-ic', es: 'Rítmico', def: 'Having a regular beat or rhythm (notebook).' },
+  { w: 'patriotic', cat: '-en/-ic', es: 'Patriótico', def: 'Showing love for one’s country (notebook).' },
+  { w: 'angelic', cat: '-en/-ic', es: 'Angelical', def: 'Like an angel; kind and pure (notebook).' },
+  { w: 'majestic', cat: '-en/-ic', es: 'Majestuoso', def: 'Like a king or queen; grand and impressive (notebook).' }
+];
+
+// ============================================================================
+// 3. MODE A CONTROLLER (STUDY LAB)
+// ============================================================================
+function switchMainMode(mode) {
+  sfxClick();
+  const studySec = document.getElementById('mode-study');
+  const arenaSec = document.getElementById('mode-arena');
+  const btnStudy = document.getElementById('nav-mode-study');
+  const btnArena = document.getElementById('nav-mode-arena');
+
+  if (mode === 'study') {
+    studySec.classList.remove('hidden');
+    arenaSec.classList.add('hidden');
+    btnStudy.className = 'btn-3d btn-blue p-3.5 text-base sm:text-lg flex items-center justify-center gap-2.5';
+    btnArena.className = 'btn-3d btn-dark p-3.5 text-base sm:text-lg flex items-center justify-center gap-2.5';
+  } else {
+    studySec.classList.add('hidden');
+    arenaSec.classList.remove('hidden');
+    btnArena.className = 'btn-3d btn-red p-3.5 text-base sm:text-lg flex items-center justify-center gap-2.5';
+    btnStudy.className = 'btn-3d btn-dark p-3.5 text-base sm:text-lg flex items-center justify-center gap-2.5';
+  }
+}
+
+function switchStudyTab(tab) {
+  sfxClick();
+  ['cards', 'surgery', 'dict'].forEach(t => {
+    document.getElementById(`study-${t}`).classList.toggle('hidden', t !== tab);
+    const btn = document.getElementById(`subtab-${t}`);
+    btn.className = t === tab
+      ? 'btn-3d btn-yellow px-3 py-2 text-xs sm:text-sm'
+      : 'btn-3d btn-dark px-3 py-2 text-xs sm:text-sm';
+  });
+}
+
+// Render Flashcards
+function initFlashcards() {
+  const grid = document.getElementById('flashcards-grid');
+  grid.innerHTML = '';
+  flashcardsData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'flip-card';
+    card.onclick = () => {
+      sfxClick();
+      card.classList.toggle('flipped');
+    };
+    card.innerHTML = `
+      <div class="flip-card-inner">
+        <div class="flip-front">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#0C1D2D] w-fit" style="color:${item.color}">${item.type}</span>
+          <div class="arcade-font text-3xl sm:text-4xl font-black text-white text-center my-auto">${item.affix}</div>
+          <div class="text-xs text-slate-300 text-center font-semibold">🔄 Toca para voltear</div>
+        </div>
+        <div class="flip-back">
+          <div>
+            <div class="text-xs font-black text-[#2ECC71] uppercase">${item.affix} • Significado</div>
+            <div class="text-sm font-extrabold text-white mt-0.5">${item.esMean}</div>
+            <div class="text-[11px] text-emerald-200 italic">${item.enMean}</div>
+          </div>
+          <div class="text-[11px] text-slate-100 bg-[#061A14] p-2 rounded-lg border border-emerald-700/60">
+            <strong>Ejemplos:</strong> ${item.examples}<br>
+            <span class="text-[#F1C40F] font-semibold">💡 ${item.trick}</span>
+          </div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// Interactive Word Surgery
+let currentSurgeryIdx = 0;
+let surgeryStep = 0;
+
+function initSurgery() {
+  const sel = document.getElementById('surgery-selector');
+  sel.innerHTML = '';
+  surgeryCases.forEach((c, idx) => {
+    const btn = document.createElement('button');
+    btn.className = idx === 0 ? 'btn-3d btn-blue px-3 py-1.5 text-xs sm:text-sm' : 'btn-3d btn-dark px-3 py-1.5 text-xs sm:text-sm';
+    btn.textContent = c.label;
+    btn.onclick = () => {
+      sfxClick();
+      currentSurgeryIdx = idx;
+      surgeryStep = 0;
+      Array.from(sel.children).forEach((b, i) => {
+        b.className = i === idx ? 'btn-3d btn-blue px-3 py-1.5 text-xs sm:text-sm' : 'btn-3d btn-dark px-3 py-1.5 text-xs sm:text-sm';
+      });
+      renderSurgeryStage();
+    };
+    sel.appendChild(btn);
+  });
+  renderSurgeryStage();
+}
+
+function advanceSurgeryStep() {
+  const item = surgeryCases[currentSurgeryIdx];
+  const maxSteps = item.silentE ? 2 : 1;
+  if (surgeryStep < maxSteps) {
+    surgeryStep++;
+    sfxCorrect();
+    renderSurgeryStage();
+  }
+}
+
+function resetCurrentSurgery() {
+  sfxClick();
+  surgeryStep = 0;
+  renderSurgeryStage();
+}
+
+function renderSurgeryStage() {
+  const item = surgeryCases[currentSurgeryIdx];
+  document.getElementById('surgery-rule-tag').textContent = item.ruleTag;
+  const eq = document.getElementById('surgery-equation');
+  const stepBtn = document.getElementById('surgery-step-btn');
+  const exp = document.getElementById('surgery-explanation');
+
+  if (item.silentE) {
+    if (surgeryStep === 0) {
+      eq.innerHTML = `<span>${item.baseStart}<span class="text-amber-300 underline">${item.silentE}</span></span> <span class="text-sky-400">+</span> <span class="text-[#2ECC71]">-${item.suffix}</span>`;
+      stepBtn.textContent = '✂️ PASO 1: ELIMINAR LA "-e" MUDA';
+      stepBtn.disabled = false;
+      exp.innerHTML = `Observa la letra <strong>"${item.silentE}"</strong> al final de <strong>${item.baseStart}${item.silentE}</strong>. Presiona el botón verde para operarla.`;
+    } else if (surgeryStep === 1) {
+      eq.innerHTML = `<span>${item.baseStart}<span class="strike-letter">${item.silentE}</span></span> <span class="text-sky-400">+</span> <span class="text-[#2ECC71]">-${item.suffix}</span>`;
+      stepBtn.textContent = '🔗 PASO 2: UNIR PALABRA FINAL';
+      stepBtn.disabled = false;
+      exp.innerHTML = `¡Muy bien! La <strong>"-e" muda</strong> fue eliminada. Ahora presiona el botón para pegar <strong>-${item.suffix}</strong>.`;
+    } else {
+      eq.innerHTML = `<span>${item.baseStart}<span class="strike-letter">${item.silentE}</span> + ${item.suffix} = </span><span class="text-[#2ECC71] bg-[#064E3B] px-3 py-1 rounded-lg border-2 border-[#2ECC71]">${item.result}</span>`;
+      stepBtn.textContent = '✅ ¡CIRUGÍA COMPLETADA!';
+      stepBtn.disabled = true;
+      exp.innerHTML = `<strong>Resultado correcto: ${item.result}</strong> <span class="text-rose-300">(Nunca escribas: ${item.badExample})</span>.<br>${item.explanation}`;
+    }
+  } else {
+    if (surgeryStep === 0) {
+      eq.innerHTML = `<span>${item.baseStart}</span> <span class="text-sky-400">+</span> <span class="text-[#2ECC71]">-${item.suffix}</span>`;
+      stepBtn.textContent = '🔗 APLICAR CIRUGÍA';
+      stepBtn.disabled = false;
+      exp.innerHTML = `Presiona el botón verde para unir <strong>${item.baseStart}</strong> + <strong>-${item.suffix}</strong> sin agregar letras extra.`;
+    } else {
+      eq.innerHTML = `<span>${item.baseStart} + ${item.suffix} = </span><span class="text-[#2ECC71] bg-[#064E3B] px-3 py-1 rounded-lg border-2 border-[#2ECC71]">${item.result}</span>`;
+      stepBtn.textContent = '✅ ¡CIRUGÍA COMPLETADA!';
+      stepBtn.disabled = true;
+      exp.innerHTML = `<strong>Resultado correcto: ${item.result}</strong> <span class="text-rose-300">(Nunca escribas: ${item.badExample})</span>.<br>${item.explanation}`;
+    }
+  }
+}
+
+// Bilingual Glossary
+let currentDictCat = 'ALL';
+function initGlossary() {
+  const cats = ['ALL', '-able/-ible', '-ty/-ity', 'inter-/intra-', '-en/-ic'];
+  const fBar = document.getElementById('dict-filters');
+  fBar.innerHTML = '';
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.className = c === 'ALL' ? 'btn-3d btn-blue px-3 py-1.5 text-xs' : 'btn-3d btn-dark px-3 py-1.5 text-xs';
+    b.textContent = c === 'ALL' ? `Todas (${glossaryData.length})` : c;
+    b.onclick = () => {
+      sfxClick();
+      currentDictCat = c;
+      Array.from(fBar.children).forEach(btn => {
+        btn.className = btn === b ? 'btn-3d btn-blue px-3 py-1.5 text-xs' : 'btn-3d btn-dark px-3 py-1.5 text-xs';
+      });
+      renderGlossary();
+    };
+    fBar.appendChild(b);
+  });
+  renderGlossary();
+}
+
+function renderGlossary() {
+  const query = document.getElementById('dict-search').value.trim().toLowerCase();
+  const grid = document.getElementById('dict-grid');
+  grid.innerHTML = '';
+  const filtered = glossaryData.filter(item => {
+    const matchCat = currentDictCat === 'ALL' || item.cat === currentDictCat;
+    const matchText = !query || item.w.toLowerCase().includes(query) || item.es.toLowerCase().includes(query) || item.def.toLowerCase().includes(query);
+    return matchCat && matchText;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="col-span-full text-center text-slate-400 py-6 text-sm">No se encontraron palabras con "${query}".</div>`;
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'bg-[#0C1D2D] border border-[#294E70] rounded-xl p-3.5';
+    card.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <strong class="text-base text-[#00A2FF]">${item.w}</strong>
+        <span class="text-[10px] font-extrabold bg-[#1A3652] text-amber-300 px-2 py-0.5 rounded">${item.cat}</span>
+      </div>
+      <div class="text-xs font-bold text-[#2ECC71] mt-1">🇪🇸 ${item.es}</div>
+      <p class="text-xs text-slate-300 mt-1 leading-relaxed">${item.def}</p>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ============================================================================
+// 4. DATA: 3-LEVEL ROBLOX INTERACTIVE EXAM (10 + 20 + 20 = 50 QUESTIONS)
+// ============================================================================
+const quizLevels = {
+  1: [
+    {
+      q: "What does the prefix 'inter-' mean in words like 'international' and 'interstate'?",
+      t: "¿Qué significa el prefijo 'inter-' en palabras como 'international' e 'interstate'?",
+      opts: [
+        { en: "Between or among", es: "Entre dos o más" },
+        { en: "Inside or within", es: "Dentro de uno solo" },
+        { en: "Opposite or not", es: "Lo opuesto o no" },
+        { en: "Before in time", es: "Antes en el tiempo" }
+      ],
+      ans: 0,
+      formula: "inter- + national = international",
+      exp: "'inter-' significa ENTRE dos o más (ej. international = entre países; interstate = entre estados)."
+    },
+    {
+      q: "What does the prefix 'intra-' mean in words like 'intramural' and 'intravenous'?",
+      t: "¿Qué significa el prefijo 'intra-' en palabras como 'intramural' e 'intravenous'?",
+      opts: [
+        { en: "Within or inside", es: "Dentro o al interior de uno solo" },
+        { en: "Between two groups", es: "Entre dos grupos" },
+        { en: "Without any help", es: "Sin ayuda" },
+        { en: "Underneath the ground", es: "Debajo de la tierra" }
+      ],
+      ans: 0,
+      formula: "intra- + mural = intramural",
+      exp: "'intra-' significa DENTRO de un mismo lugar o grupo (intramural = deportes dentro de la misma escuela)."
+    },
+    {
+      q: "What do the suffixes '-able' and '-ible' mean at the end of a word?",
+      t: "¿Qué significan los sufijos '-able' y '-ible' al final de una palabra?",
+      opts: [
+        { en: "Capable of or suitable for", es: "Capaz de o que se puede..." },
+        { en: "Full of anger", es: "Lleno de enojo" },
+        { en: "In the past tense", es: "En tiempo pasado" },
+        { en: "One who teaches", es: "El que enseña" }
+      ],
+      ans: 0,
+      formula: "wash + -able = washable | flex + -ible = flexible",
+      exp: "'-able' y '-ible' significan que algo se puede hacer (washable = que se puede lavar)."
+    },
+    {
+      q: "What do the suffixes '-ty' and '-ity' mean when added to a base word?",
+      t: "¿Qué significan los sufijos '-ty' y '-ity' cuando se agregan a una palabra base?",
+      opts: [
+        { en: "State, condition, or quality of", es: "Estado, condición o cualidad de..." },
+        { en: "Made of wood or metal", es: "Hecho de madera o metal" },
+        { en: "Moving very fast", es: "Moviéndose muy rápido" },
+        { en: "Not possible to do", es: "No posible de hacer" }
+      ],
+      ans: 0,
+      formula: "safe + -ty = safety | humid + -ity = humidity",
+      exp: "'-ty' y '-ity' expresan un estado o cualidad y convierten adjetivos en sustantivos."
+    },
+    {
+      q: "What does the suffix '-en' mean in 'wooden' and 'sharpen'?",
+      t: "¿Qué significa el sufijo '-en' en 'wooden' y 'sharpen'?",
+      opts: [
+        { en: "Made of, or to make/become", es: "Hecho de, o hacer / volver..." },
+        { en: "Like a superhero", es: "Como un superhéroe" },
+        { en: "Between two cities", es: "Entre dos ciudades" },
+        { en: "Without any color", es: "Sin ningún color" }
+      ],
+      ans: 0,
+      formula: "wood + -en = wooden | sharp + -en = sharpen",
+      exp: "'-en' significa 'hecho de' (wooden = de madera) o 'hacer que sea' (sharpen = afilar)."
+    },
+    {
+      q: "What does the suffix '-ic' mean in 'heroic' and 'artistic'?",
+      t: "¿Qué significa el sufijo '-ic' en 'heroic' y 'artistic'?",
+      opts: [
+        { en: "Having the nature of, or like", es: "Con naturaleza de, o parecido a" },
+        { en: "Inside a hospital", es: "Dentro de un hospital" },
+        { en: "Easy to break", es: "Fácil de romper" },
+        { en: "State of being loyal", es: "Estado de ser leal" }
+      ],
+      ans: 0,
+      formula: "hero + -ic = heroic | artist + -ic = artistic",
+      exp: "'-ic' significa 'como' o 'con naturaleza de' (heroic = como un héroe)."
+    },
+    {
+      q: "Which word means 'something that cannot be seen'?",
+      t: "¿Qué palabra significa 'algo que no se puede ver'?",
+      opts: [
+        { en: "Invisible", es: "Invisible (no se ve)" },
+        { en: "Convertible", es: "Descapotable" },
+        { en: "Edible", es: "Comestible" },
+        { en: "Affordable", es: "Económico" }
+      ],
+      ans: 0,
+      formula: "in- + vis + -ible = invisible",
+      exp: "in- (no) + vis (ver) + -ible = invisible."
+    },
+    {
+      q: "Which word means 'sports contests played INSIDE one single school'?",
+      t: "¿Qué palabra significa 'competencias deportivas jugadas DENTRO de una sola escuela'?",
+      opts: [
+        { en: "Intramural", es: "Intramuros (dentro de la escuela)" },
+        { en: "Interscholastic", es: "Interescolar (entre varias escuelas)" },
+        { en: "Interstate", es: "Interestatal (entre estados)" },
+        { en: "International", es: "Internacional (entre países)" }
+      ],
+      ans: 0,
+      formula: "intra- (inside) + mural (walls) = intramural",
+      exp: "'intra-' significa adentro, por eso intramural es dentro de una misma escuela."
+    },
+    {
+      q: "Which word means 'to make a dark room brighter'?",
+      t: "¿Qué palabra significa 'hacer que un cuarto oscuro sea más brillante'?",
+      opts: [
+        { en: "Brighten", es: "Iluminar / aclarar" },
+        { en: "Sharpen", es: "Afilar" },
+        { en: "Lengthen", es: "Alargar" },
+        { en: "Soften", es: "Suavizar" }
+      ],
+      ans: 0,
+      formula: "bright + -en = brighten",
+      exp: "bright (brillante) + -en (hacer) = brighten."
+    },
+    {
+      q: "Which word means 'safe and fit to be eaten'?",
+      t: "¿Qué palabra significa 'seguro y apto para ser comido'?",
+      opts: [
+        { en: "Edible", es: "Comestible" },
+        { en: "Breakable", es: "Rompible" },
+        { en: "Washable", es: "Lavable" },
+        { en: "Terrible", es: "Terrible" }
+      ],
+      ans: 0,
+      formula: "ed + -ible = edible",
+      exp: "Edible significa que algo se puede comer sin peligro."
+    }
+  ],
+  2: [
+    {
+      q: "Choose the correct spelling: A car with a folding or detachable top is a __________.",
+      t: "Elige la ortografía correcta: Un auto con techo plegable es un __________.",
+      opts: [
+        { en: "convertible", es: "convertible (-ible)" },
+        { en: "convertable", es: "error: termina en -ible" },
+        { en: "convirtible", es: "error: es con 'e', no 'i'" },
+        { en: "convertyble", es: "error: no lleva 'y'" }
+      ],
+      ans: 0,
+      formula: "convert + -ible = convertible",
+      exp: "Del crucigrama p. 21: se escribe con -ible -> convertible."
+    },
+    {
+      q: "Choose the correct spelling: Something inexpensive and reasonably priced is __________.",
+      t: "Elige la ortografía correcta: Algo económico y a buen precio es __________.",
+      opts: [
+        { en: "affordable", es: "affordable (-able)" },
+        { en: "affordible", es: "error: termina en -able" },
+        { en: "afordable", es: "error: lleva doble 'f'" },
+        { en: "affordabel", es: "error: termina en -ble" }
+      ],
+      ans: 0,
+      formula: "afford + -able = affordable",
+      exp: "Del crucigrama p. 21: doble 'f' y sufijo -able -> affordable."
+    },
+    {
+      q: "Choose the correct spelling: Good friends always show __________ to each other.",
+      t: "Elige la ortografía correcta: Los buenos amigos siempre se muestran __________.",
+      opts: [
+        { en: "loyalty", es: "lealtad (sin 'i' extra)" },
+        { en: "loyality", es: "error: sobra una 'i'" },
+        { en: "loyalti", es: "error: termina en 'y'" },
+        { en: "loialty", es: "error: es con 'y'" }
+      ],
+      ans: 0,
+      formula: "loyal + -ty = loyalty",
+      exp: "¡Recuerda la Regla 2! loyal + ty = loyalty (sin ninguna 'i' extra)."
+    },
+    {
+      q: "Add '-ity' to the base word 'diverse':",
+      t: "Agrega '-ity' a la palabra base 'diverse':",
+      opts: [
+        { en: "diversity", es: "diversidad (sin 'e' muda)" },
+        { en: "diverseity", es: "error: dejaste la 'e'" },
+        { en: "diversety", es: "error: es -ity, no -ety" },
+        { en: "diverssity", es: "error: una sola 's'" }
+      ],
+      ans: 0,
+      formula: "divers(e) + -ity = diversity",
+      exp: "Regla 1: borra la 'e' muda de 'diverse' antes de agregar '-ity' -> diversity."
+    },
+    {
+      q: "Add '-ity' to the base word 'secure':",
+      t: "Agrega '-ity' a la palabra base 'secure':",
+      opts: [
+        { en: "security", es: "protección / seguridad (sin 'e')" },
+        { en: "secureity", es: "error: dejaste la 'e'" },
+        { en: "secuirty", es: "error: letras invertidas" },
+        { en: "securty", es: "error: falta la 'i' de -ity" }
+      ],
+      ans: 0,
+      formula: "secur(e) + -ity = security",
+      exp: "Regla 1: borra la 'e' muda de 'secure' + -ity = security."
+    },
+    {
+      q: "The __________ road stopped at the state line and stayed inside one state. (p. 67)",
+      t: "La carretera __________ se detuvo en el límite estatal y se quedó dentro de un solo estado.",
+      opts: [
+        { en: "intrastate", es: "dentro de un solo estado" },
+        { en: "interstate", es: "entre dos o más estados" },
+        { en: "international", es: "entre países" },
+        { en: "intermission", es: "descanso entre actos" }
+      ],
+      ans: 0,
+      formula: "intra- (inside) + state = intrastate",
+      exp: "Como NO cruzó y se quedó DENTRO de un solo estado, es intrastate (p. 67)."
+    },
+    {
+      q: "We have an __________ student from Spain in our class this year. (p. 67)",
+      t: "Tenemos un estudiante __________ de España en nuestra clase este año.",
+      opts: [
+        { en: "international", es: "entre naciones" },
+        { en: "intranational", es: "dentro de una nación" },
+        { en: "intramural", es: "dentro de una escuela" },
+        { en: "intravenous", es: "dentro de una vena" }
+      ],
+      ans: 0,
+      formula: "inter- (between) + national = international",
+      exp: "Entre dos países (España y el nuestro) = international (p. 67)."
+    },
+    {
+      q: "The judges were amazed by Carissa's __________ skills on the uneven bars. (p. 90)",
+      t: "Los jueces quedaron asombrados por las habilidades __________ de Carissa en las barras.",
+      opts: [
+        { en: "gymnastic", es: "gimnásticas" },
+        { en: "acidic", es: "ácidas" },
+        { en: "wooden", es: "de madera" },
+        { en: "golden", es: "doradas" }
+      ],
+      ans: 0,
+      formula: "gymnast + -ic = gymnastic",
+      exp: "Página 90 del libro: gymnastic skills."
+    },
+    {
+      q: "Could you please get the __________ spoon out of the kitchen drawer? (p. 90)",
+      t: "¿Podrías sacar la cuchara __________ del cajón de la cocina?",
+      opts: [
+        { en: "wooden", es: "hecha de madera" },
+        { en: "woodic", es: "palabra inventada" },
+        { en: "woodable", es: "palabra inventada" },
+        { en: "woodity", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "wood + -en = wooden",
+      exp: "Hecha de madera = wood + -en = wooden (p. 90)."
+    },
+    {
+      q: "I can wear my favorite sweater many ways because it is __________. (p. 32)",
+      t: "Puedo usar mi suéter favorito de muchas formas porque es __________.",
+      opts: [
+        { en: "reversible", es: "reversible (se usa por ambos lados)" },
+        { en: "reversable", es: "error: va con -ible" },
+        { en: "reversity", es: "palabra inventada" },
+        { en: "reversic", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "revers(e) + -ible = reversible",
+      exp: "Página 32 del libro: reversible (-ible)."
+    },
+    {
+      q: "Forgetting to wear a helmet while riding a bike is __________. (p. 32)",
+      t: "Olvidar usar casco al andar en bicicleta es __________.",
+      opts: [
+        { en: "irresponsible", es: "irresponsable (-ible)" },
+        { en: "irresponsable", es: "error: va con -ible" },
+        { en: "unresponsible", es: "error: el prefijo es ir-" },
+        { en: "irresponsity", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "ir- + respons(e) + -ible = irresponsible",
+      exp: "Página 32 del libro: irresponsible."
+    },
+    {
+      q: "My mom enjoys watching __________ TV shows after work. (p. 67)",
+      t: "A mi mamá le gusta ver programas de televisión __________ después del trabajo.",
+      opts: [
+        { en: "reality", es: "realidad" },
+        { en: "realty", es: "bienes raíces (otro significado)" },
+        { en: "realic", es: "palabra inventada" },
+        { en: "realable", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "real + -ity = reality",
+      exp: "Página 67 del libro: reality TV shows."
+    },
+    {
+      q: "We had a big party for my grandfather when he turned __________. (p. 67)",
+      t: "Hicimos una gran fiesta para mi abuelo cuando cumplió __________ años.",
+      opts: [
+        { en: "sixty", es: "sesenta (60)" },
+        { en: "sixity", es: "error: va con -ty" },
+        { en: "sixten", es: "error: dieciséis es sixteen" },
+        { en: "sixtic", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "six + -ty = sixty",
+      exp: "Página 67 del libro: six + -ty = sixty."
+    },
+    {
+      q: "There was a short __________ between the two acts of the play. (Notebook)",
+      t: "Hubo un corto __________ entre los dos actos de la obra.",
+      opts: [
+        { en: "intermission", es: "intermedio (descanso entre actos)" },
+        { en: "intramission", es: "palabra inventada" },
+        { en: "interaction", es: "interacción" },
+        { en: "intravenous", es: "dentro de la vena" }
+      ],
+      ans: 0,
+      formula: "inter- + mission = intermission",
+      exp: "Apuntes del 11 de nov: intermission = descanso entre actos."
+    },
+    {
+      q: "The doctor gave medicine through an __________ tube inside the patient's vein.",
+      t: "El doctor dio medicina a través de un tubo __________ dentro de la vena del paciente.",
+      opts: [
+        { en: "intravenous", es: "intravenoso (dentro de la vena)" },
+        { en: "intervenous", es: "error: el prefijo es intra-" },
+        { en: "interstate", es: "entre estados" },
+        { en: "interject", es: "interrumpir hablando" }
+      ],
+      ans: 0,
+      formula: "intra- + venous = intravenous",
+      exp: "Apuntes del 13 de nov: intravenous = dentro de una vena."
+    },
+    {
+      q: "I do not enjoy the sour taste of __________ foods like lemons and limes. (p. 90)",
+      t: "No disfruto el sabor agrio de los alimentos __________ como los limones.",
+      opts: [
+        { en: "acidic", es: "ácidos" },
+        { en: "aciden", es: "palabra inventada" },
+        { en: "acidity", es: "acidez (sustantivo)" },
+        { en: "acidable", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "acid + -ic = acidic",
+      exp: "Página 90 del libro: acid + -ic = acidic."
+    },
+    {
+      q: "The man at the hardware store used a machine to __________ our shears. (p. 90)",
+      t: "El hombre de la ferretería usó una máquina para __________ nuestras tijeras.",
+      opts: [
+        { en: "sharpen", es: "afilar / sacar filo" },
+        { en: "sharpic", es: "palabra inventada" },
+        { en: "sharpity", es: "palabra inventada" },
+        { en: "sharpable", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "sharp + -en = sharpen",
+      exp: "Página 90 del libro: sharp + -en = sharpen."
+    },
+    {
+      q: "Choose the correct spelling: A person who is pleasant and charming is __________.",
+      t: "Elige la ortografía correcta: Una persona agradable y encantadora es __________.",
+      opts: [
+        { en: "agreeable", es: "agradable (mantiene las dos 'e')" },
+        { en: "agreeible", es: "error: va con -able" },
+        { en: "agreable", es: "error: lleva doble 'e'" },
+        { en: "agreible", es: "error ortográfico" }
+      ],
+      ans: 0,
+      formula: "agree + -able = agreeable",
+      exp: "Del crucigrama p. 21: agree + -able = agreeable."
+    },
+    {
+      q: "Choose the correct spelling: A story that is real and able to be true is __________.",
+      t: "Elige la ortografía correcta: Una historia que parece real y creíble es __________.",
+      opts: [
+        { en: "believable", es: "creíble (sin la 'e' de believe)" },
+        { en: "believible", es: "error: va con -able" },
+        { en: "believeable", es: "error: sobra la 'e'" },
+        { en: "beleivable", es: "error: es 'ie', no 'ei'" }
+      ],
+      ans: 0,
+      formula: "believ(e) + -able = believable",
+      exp: "Regla 1: borra la 'e' muda de believe + -able = believable."
+    },
+    {
+      q: "Add '-ity' to the base word 'active':",
+      t: "Agrega '-ity' a la palabra base 'active':",
+      opts: [
+        { en: "activity", es: "actividad (sin la 'e' muda)" },
+        { en: "activeity", es: "error: dejaste la 'e'" },
+        { en: "activty", es: "error: falta la 'i' de -ity" },
+        { en: "activety", es: "error: es -ity" }
+      ],
+      ans: 0,
+      formula: "activ(e) + -ity = activity",
+      exp: "Regla 1: activ(e) + -ity = activity."
+    }
+  ],
+  3: [
+    {
+      q: "BOSS 1: Which sentence has ALL words spelled 100% correctly?",
+      t: "JEFE 1: ¿Qué oración tiene TODAS las palabras escritas 100% correctamente?",
+      opts: [
+        { en: "Loyalty and diversity bring security to our community.", es: "Todas bien: loyalty, diversity, security" },
+        { en: "Loyality and diversity bring security to our community.", es: "Error en 'loyality' (sobra una 'i')" },
+        { en: "Loyalty and diverseity bring secuirty to our community.", es: "Error en 'diverseity' y 'secuirty'" },
+        { en: "Loyalty and diversity bring secureity to our community.", es: "Error en 'secureity' (sobra la 'e')" }
+      ],
+      ans: 0,
+      formula: "loyalty + diversity + security",
+      exp: "¡Exacto! Loyalty (sin 'i' extra), diversity (sin 'e') y security (sin 'e') están impecables."
+    },
+    {
+      q: "BOSS 2: Compare 'interstate' vs. 'intrastate'. Which statement is TRUE?",
+      t: "JEFE 2: Compara 'interstate' vs. 'intrastate'. ¿Qué afirmación es VERDADERA?",
+      opts: [
+        { en: "An interstate highway goes BETWEEN two or more states; an intrastate road stays INSIDE one state.", es: "interstate = entre estados; intrastate = dentro de un solo estado" },
+        { en: "An intrastate highway goes BETWEEN two or more states; an interstate road stays INSIDE one state.", es: "Están al revés (falso)" },
+        { en: "Both words mean a road between different countries.", es: "Falso: eso sería international" },
+        { en: "Both words mean a road inside a school.", es: "Falso: eso sería intramural" }
+      ],
+      ans: 0,
+      formula: "inter- (between) vs. intra- (inside)",
+      exp: "inter- = entre dos o más estados; intra- = dentro de un mismo estado."
+    },
+    {
+      q: "BOSS 3: Which word pair correctly uses '-able' and '-ible'?",
+      t: "JEFE 3: ¿Qué par de palabras usa correctamente '-able' y '-ible'?",
+      opts: [
+        { en: "comfortable & flexible", es: "comfortable (-able) y flexible (-ible)" },
+        { en: "comfortible & flexable", es: "Ambos sufijos están invertidos" },
+        { en: "comfortable & flexable", es: "flexible lleva -ible, no -able" },
+        { en: "comfortible & flexible", es: "comfortable lleva -able, no -ible" }
+      ],
+      ans: 0,
+      formula: "comfortable (-able) | flexible (-ible)",
+      exp: "comfortable (-able) y flexible (-ible) son las escrituras exactas del libro (p. 18)."
+    },
+    {
+      q: "BOSS 4: 'We took a __________ tour of New Orleans, and the __________ sun shone brightly.' (p. 90)",
+      t: "JEFE 4: 'Hicimos un tour __________ de Nueva Orleans, y el sol __________ brillaba.'",
+      opts: [
+        { en: "historic / golden", es: "histórico / dorado" },
+        { en: "golden / historic", es: "dorado / histórico (al revés)" },
+        { en: "historable / goldic", es: "palabras inventadas" },
+        { en: "historen / goldity", es: "palabras inventadas" }
+      ],
+      ans: 0,
+      formula: "historic (tour histórico) + golden (sol dorado)",
+      exp: "Oraciones 4 y 5 de la página 90 del libro: historic tour y golden sun."
+    },
+    {
+      q: "BOSS 5: Which word does NOT belong in the '-en' suffix group (meaning 'to make' or 'made of')?",
+      t: "JEFE 5: ¿Qué palabra NO pertenece al grupo del sufijo '-en' ('hacer' o 'hecho de')?",
+      opts: [
+        { en: "enjoy (en- is a prefix at the start, not the suffix -en)", es: "enjoy (lleva prefijo al inicio, no sufijo al final)" },
+        { en: "wooden (made of wood)", es: "wooden (hecho de madera)" },
+        { en: "brighten (to make bright)", es: "brighten (hacer brillante)" },
+        { en: "sharpen (to make sharp)", es: "sharpen (hacer filoso)" }
+      ],
+      ans: 0,
+      formula: "Suffix -en goes at the END (wooden, brighten, sharpen)",
+      exp: "¡Buen ojo! En 'enjoy', 'en-' está al inicio como prefijo, no al final como sufijo."
+    },
+    {
+      q: "BOSS 6: Read: 'It is __________ to wear sunglasses at night.' (p. 32)",
+      t: "JEFE 6: Lee: 'Es __________ usar gafas de sol de noche.' (Página 32 del libro)",
+      opts: [
+        { en: "illogical", es: "ilógico (sin lógica)" },
+        { en: "reversible", es: "reversible" },
+        { en: "affordable", es: "económico" },
+        { en: "edible", es: "comestible" }
+      ],
+      ans: 0,
+      formula: "il- (not) + logic + -al = illogical",
+      exp: "Página 32 del libro: illogical (sin sentido)."
+    },
+    {
+      q: "BOSS 7: Read: 'My sleeping habits are __________ when I go on vacation.' (p. 32)",
+      t: "JEFE 7: Lee: 'Mis hábitos de sueño son __________ cuando salgo de vacaciones.'",
+      opts: [
+        { en: "irregular", es: "irregulares (no regulares)" },
+        { en: "invisible", es: "invisibles" },
+        { en: "convertible", es: "descapotables" },
+        { en: "washable", es: "lavables" }
+      ],
+      ans: 0,
+      formula: "ir- (not) + regular = irregular",
+      exp: "Página 32 del libro: irregular."
+    },
+    {
+      q: "BOSS 8: Read: 'I find fruit __________ to pass up at lunch!' (p. 32)",
+      t: "JEFE 8: Lee: '¡Encuentro la fruta __________ a la hora del almuerzo!'",
+      opts: [
+        { en: "irresistible", es: "irresistible (-ible)" },
+        { en: "irresistable", es: "error: va con -ible" },
+        { en: "irresistity", es: "palabra inventada" },
+        { en: "irresistic", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "ir- + resist + -ible = irresistible",
+      exp: "Página 32 del libro: irresistible (termina en -ible)."
+    },
+    {
+      q: "BOSS 9: What happens to a base word when you add '-ty' or '-ity' (like 'safe' -> 'safety')? (p. 54)",
+      t: "JEFE 9: ¿Qué pasa con una palabra base cuando le agregas '-ty' o '-ity' (como 'safe' -> 'safety')?",
+      opts: [
+        { en: "Its part of speech changes (from adjective to noun).", es: "Cambia su categoría gramatical (de adjetivo a sustantivo)." },
+        { en: "It becomes a past-tense verb.", es: "Se convierte en verbo en pasado." },
+        { en: "It means the opposite of the base word.", es: "Significa lo opuesto." },
+        { en: "It turns into an exclamation.", es: "Se convierte en exclamación." }
+      ],
+      ans: 0,
+      formula: "Adjective (safe) + -ty = Noun (safety)",
+      exp: "Definición exacta de la p. 54: cuando se agregan -ity y -ty, cambia la categoría gramatical."
+    },
+    {
+      q: "BOSS 10: Which word means 'to come between people while they are speaking'? (Notebook)",
+      t: "JEFE 10: ¿Qué palabra significa 'meterse en medio mientras otras personas hablan'?",
+      opts: [
+        { en: "interrupt", es: "interrumpir (inter + rupt)" },
+        { en: "intramural", es: "intramuros" },
+        { en: "intravenous", es: "intravenoso" },
+        { en: "intrastate", es: "intraestatal" }
+      ],
+      ans: 0,
+      formula: "inter- (between) + rupt = interrupt",
+      exp: "Apuntes del cuaderno: interrupt = venir en medio de una conversación."
+    },
+    {
+      q: "BOSS 11: Choose the correct spelling for 'having the nature of an allergy':",
+      t: "JEFE 11: Elige la ortografía correcta para 'que tiene la naturaleza de una alergia':",
+      opts: [
+        { en: "allergic", es: "alérgico (allergy -> allergic)" },
+        { en: "allergyic", es: "error: se cambia la 'y' por 'i'" },
+        { en: "allergen", es: "alérgeno (sustantivo)" },
+        { en: "allergity", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "allergy -> allerg + -ic = allergic",
+      exp: "Apuntes del 6 de nov: allergy + -ic = allergic."
+    },
+    {
+      q: "BOSS 12: Choose the correct spelling for 'physically strong and active in sports': (p. 99)",
+      t: "JEFE 12: Elige la ortografía correcta para 'físicamente fuerte y activo en deportes':",
+      opts: [
+        { en: "athletic", es: "atlético (sin la 'e' de athlete)" },
+        { en: "athleteic", es: "error: sobra la 'e' muda" },
+        { en: "athleten", es: "palabra inventada" },
+        { en: "athletable", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "athlet(e) + -ic = athletic",
+      exp: "Regla 1: borra la 'e' muda de athlete + -ic = athletic."
+    },
+    {
+      q: "BOSS 13: Which word means 'capable of being bent easily without breaking'?",
+      t: "JEFE 13: ¿Qué palabra significa 'capaz de doblarse fácilmente sin romperse'?",
+      opts: [
+        { en: "flexible", es: "flexible (-ible)" },
+        { en: "flexable", es: "error: va con -ible" },
+        { en: "breakable", es: "frágil (que se rompe fácil)" },
+        { en: "allowable", es: "permitido" }
+      ],
+      ans: 0,
+      formula: "flex + -ible = flexible",
+      exp: "Página 18 y apuntes del 4 de dic: flex + -ible = flexible."
+    },
+    {
+      q: "BOSS 14: Which word means 'friendly and welcoming to guests'? (Notebook Dec. 4)",
+      t: "JEFE 14: ¿Qué palabra significa 'amable y acogedor con los invitados'?",
+      opts: [
+        { en: "hospitable", es: "hospitalario (-able)" },
+        { en: "hospitible", es: "error: va con -able" },
+        { en: "terrible", es: "terrible" },
+        { en: "invisible", es: "invisible" }
+      ],
+      ans: 0,
+      formula: "hospit + -able = hospitable",
+      exp: "Apuntes del 4 de dic: hospitable (-able)."
+    },
+    {
+      q: "BOSS 15: Which word means 'capable of being divided equally'? (Notebook Dec. 4)",
+      t: "JEFE 15: ¿Qué palabra significa 'capaz de ser dividido en partes iguales'?",
+      opts: [
+        { en: "divisible", es: "divisible (-ible)" },
+        { en: "divisable", es: "error: va con -ible" },
+        { en: "divisity", es: "palabra inventada" },
+        { en: "divisic", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "divis + -ible = divisible",
+      exp: "Apuntes del 4 de dic: divisible (-ible)."
+    },
+    {
+      q: "BOSS 16: Add '-ity' to 'tranquil' (peaceful and calm): (Notebook Nov. 9)",
+      t: "JEFE 16: Agrega '-ity' a 'tranquil' (tranquilo y en calma):",
+      opts: [
+        { en: "tranquility", es: "tranquilidad (lleva -ity)" },
+        { en: "tranquilty", es: "error: lleva 'i' antes de -ty" },
+        { en: "tranquilen", es: "palabra inventada" },
+        { en: "tranquilic", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "tranquil + -ity = tranquility",
+      exp: "Apuntes del 9 de nov: tranquil + -ity = tranquility."
+    },
+    {
+      q: "BOSS 17: Which word means 'to become ripe and ready to eat'? (Notebook)",
+      t: "JEFE 17: ¿Qué palabra significa 'madurar y estar listo para comer'?",
+      opts: [
+        { en: "ripen", es: "madurar (sin doble 'e')" },
+        { en: "ripeen", es: "error: sobra una 'e'" },
+        { en: "ripic", es: "palabra inventada" },
+        { en: "ripity", es: "palabra inventada" }
+      ],
+      ans: 0,
+      formula: "rip(e) + -en = ripen",
+      exp: "Apuntes del cuaderno: borra la 'e' muda de ripe + -en = ripen."
+    },
+    {
+      q: "BOSS 18: 'The Study Buddy program promotes an __________ between older and younger students.' (p. 67)",
+      t: "JEFE 18: 'El programa Study Buddy promueve una __________ entre estudiantes mayores y menores.'",
+      opts: [
+        { en: "interaction", es: "interacción (entre grupos)" },
+        { en: "intramural", es: "intramuros" },
+        { en: "intravenous", es: "intravenoso" },
+        { en: "intrastate", es: "intraestatal" }
+      ],
+      ans: 0,
+      formula: "inter- + action = interaction",
+      exp: "Página 67 del libro: interaction (inter- = entre personas)."
+    },
+    {
+      q: "BOSS 19: Which word from the Word Bank means 'to make longer'? (p. 90)",
+      t: "JEFE 19: ¿Qué palabra del Word Bank significa 'hacer más largo'?",
+      opts: [
+        { en: "lengthen", es: "alargar (length + -en)" },
+        { en: "sharpen", es: "afilar" },
+        { en: "brighten", es: "iluminar" },
+        { en: "golden", es: "dorado" }
+      ],
+      ans: 0,
+      formula: "length + -en = lengthen",
+      exp: "Word Bank p. 90: length + -en = lengthen."
+    },
+    {
+      q: "BOSS 20: FINAL BOSS! Spot the ONLY list where all 4 affixes match their exact meanings:",
+      t: "JEFE FINAL 20: ¡Elige la ÚNICA lista donde los 4 afijos coinciden con su significado real!",
+      opts: [
+        { en: "inter- (between) | intra- (inside) | -en (made of/to make) | -ic (like)", es: "¡100% CORRECTO!" },
+        { en: "inter- (inside) | intra- (between) | -en (like) | -ic (made of)", es: "Están todos invertidos" },
+        { en: "inter- (not) | intra- (before) | -en (without) | -ic (state of)", es: "Significados falsos" },
+        { en: "inter- (between) | intra- (inside) | -en (state of) | -ic (capable of)", es: "-en y -ic están mal" }
+      ],
+      ans: 0,
+      formula: "inter- | intra- | -en | -ic = MASTERED!",
+      exp: "🏆 ¡VICTORIA TOTAL, MATI! Dominaste todo el temario del Trimestral de Reading Composition."
+    }
+  ]
+};
+
+// ============================================================================
+// 5. MODE B CONTROLLER (ROBLOX ARENA & CERTIFICATE CANVAS)
+// ============================================================================
+let activeLevel = 1;
+let qIndex = 0;
+let currentScore = 0;
+let questionAnswered = false;
+let translationsShown = false;
+const bestScores = { 1: 0, 2: 0, 3: 0 };
+const playedLevels = { 1: false, 2: false, 3: false };
+
+function exitToLobby() {
+  sfxClick();
+  document.getElementById('arena-lobby').classList.remove('hidden');
+  document.getElementById('arena-quiz').classList.add('hidden');
+  document.getElementById('arena-result').classList.add('hidden');
+}
+
+function startQuizLevel(lvl) {
+  sfxClick();
+  activeLevel = lvl;
+  qIndex = 0;
+  currentScore = 0;
+  const labels = {
+    1: 'STAGE 1: ROOKIE (10 Qs)',
+    2: 'STAGE 2: PRO GRIND (20 Qs)',
+    3: 'STAGE 3: BOSS BATTLE (20 Qs)'
+  };
+  document.getElementById('quiz-stage-label').textContent = labels[lvl];
+  document.getElementById('arena-lobby').classList.add('hidden');
+  document.getElementById('arena-result').classList.add('hidden');
+  document.getElementById('arena-quiz').classList.remove('hidden');
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  questionAnswered = false;
+  translationsShown = false;
+  const list = quizLevels[activeLevel];
+  const item = list[qIndex];
+
+  document.getElementById('quiz-counter').textContent = `Question ${qIndex + 1} / ${list.length}`;
+  document.getElementById('quiz-score-hud').textContent = `${currentScore} / 100 PTS`;
+  document.getElementById('quiz-progress-bar').style.width = `${(qIndex / list.length) * 100}%`;
+
+  document.getElementById('quiz-q-en').textContent = item.q;
+  const qEs = document.getElementById('quiz-q-es');
+  qEs.textContent = `🇪🇸 ${item.t}`;
+  qEs.classList.add('hidden');
+
+  const grid = document.getElementById('quiz-options-grid');
+  grid.classList.remove('show-translations');
+  grid.innerHTML = '';
+
+  document.getElementById('quiz-feedback').classList.add('hidden');
+
+  const shuffled = item.opts.map((o, idx) => ({
+    en: o.en,
+    es: o.es,
+    isCorrect: idx === item.ans
+  })).sort(() => Math.random() - 0.5);
+
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-card';
+    btn.innerHTML = `
+      <div class="font-bold text-sm sm:text-base text-white">${opt.en}</div>
+      <div class="opt-es">🇪🇸 ${opt.es}</div>
+    `;
+    btn.onclick = () => submitQuizAnswer(btn, opt.isCorrect, item, shuffled);
+    grid.appendChild(btn);
+  });
+}
+
+function toggleQuizTranslations() {
+  sfxClick();
+  translationsShown = !translationsShown;
+  const qEs = document.getElementById('quiz-q-es');
+  const grid = document.getElementById('quiz-options-grid');
+  if (translationsShown) {
+    qEs.classList.remove('hidden');
+    grid.classList.add('show-translations');
+  } else {
+    qEs.classList.add('hidden');
+    grid.classList.remove('show-translations');
+  }
+}
+
+function submitQuizAnswer(clickedBtn, isCorrect, item, shuffled) {
+  if (questionAnswered) return;
+  questionAnswered = true;
+
+  const pts = 100 / quizLevels[activeLevel].length;
+  const allBtns = document.querySelectorAll('#quiz-options-grid .opt-card');
+
+  allBtns.forEach((b, i) => {
+    b.disabled = true;
+    if (shuffled[i].isCorrect) {
+      b.classList.add('correct');
+    }
+  });
+
+  const fbBox = document.getElementById('quiz-feedback');
+  const fbHead = document.getElementById('fb-headline');
+  const fbForm = document.getElementById('fb-formula');
+  const fbExp = document.getElementById('fb-explanation');
+
+  fbForm.textContent = `🧩 Formula: ${item.formula}`;
+  fbExp.textContent = item.exp;
+  fbBox.classList.remove('hidden');
+
+  if (isCorrect) {
+    sfxCorrect();
+    currentScore += pts;
+    document.getElementById('quiz-score-hud').textContent = `${currentScore} / 100 PTS`;
+    fbBox.className = 'mt-4 rounded-xl p-4 border-2 bg-[#063723] border-[#2ECC71]';
+    fbHead.textContent = `✅ +${pts} PTS! ¡Excelente!`;
+    fbHead.className = 'font-black text-base text-[#2ECC71]';
+  } else {
+    sfxWrong();
+    clickedBtn.classList.add('wrong');
+    fbBox.className = 'mt-4 rounded-xl p-4 border-2 bg-[#450A0A] border-[#E2231A]';
+    fbHead.textContent = `❌ ¡Casi! Revisa la regla abajo:`;
+    fbHead.className = 'font-black text-base text-[#FCA5A5]';
+  }
+}
+
+function nextQuizQuestion() {
+  sfxClick();
+  qIndex++;
+  if (qIndex < quizLevels[activeLevel].length) {
+    renderQuizQuestion();
+  } else {
+    finishQuizLevel();
+  }
+}
+
+function finishQuizLevel() {
+  sfxVictory();
+  document.getElementById('quiz-progress-bar').style.width = '100%';
+  playedLevels[activeLevel] = true;
+  if (currentScore > bestScores[activeLevel]) {
+    bestScores[activeLevel] = currentScore;
+  }
+
+  document.getElementById(`best-badge-${activeLevel}`).textContent = `Best Score: ${bestScores[activeLevel]} / 100 PTS`;
+  const total = bestScores[1] + bestScores[2] + bestScores[3];
+  document.getElementById('total-stars').textContent = total;
+
+  let rank = 'OBBY ROOKIE';
+  if (currentScore === 100) rank = '👑 GRANDMASTER LEGEND (100%)';
+  else if (currentScore >= 85) rank = '⭐ PRO BUILDER';
+  else if (currentScore >= 70) rank = '🛡️ APPRENTICE';
+
+  document.getElementById('res-rank-badge').textContent = `RANK: ${rank}`;
+  document.getElementById('res-headline').textContent = currentScore === 100 ? '🏆 PERFECT STAGE CLEAR!' : '🎯 STAGE COMPLETED!';
+  document.getElementById('res-final-score').textContent = `${currentScore} / 100 PTS`;
+  document.getElementById('res-subtext').textContent = currentScore === 100
+    ? '¡Impecable, Mati! Dominaste este nivel sin un solo error.'
+    : '¡Buen intento! Revisa la Academia de Repaso si quieres subir tu puntaje a 100/100.';
+
+  document.getElementById('arena-quiz').classList.add('hidden');
+  document.getElementById('arena-result').classList.remove('hidden');
+  drawCertificateCanvas(rank);
+}
+
+// ============================================================================
+// 6. DOWNLOADABLE & SHAREABLE CANVAS CERTIFICATE (800x500 PX)
+// ============================================================================
+function drawCertificateCanvas(rank) {
+  const canvas = document.getElementById('cert-canvas');
+  canvas.width = 800;
+  canvas.height = 500;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#0C1D2D';
+  ctx.fillRect(0, 0, 800, 500);
+
+  // Outer Arcade Border
+  ctx.strokeStyle = '#00A2FF';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(16, 16, 768, 468);
+
+  ctx.strokeStyle = '#F1C40F';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(28, 28, 744, 444);
+
+  // Top Ribbon
+  ctx.fillStyle = '#6D1B2B';
+  ctx.fillRect(44, 44, 712, 42);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 16px Inter, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('R.A.D.A.R. ACADEMIC ACHIEVEMENT • COLEGIO INTERNACIONAL SAINT GEORGE', 400, 71);
+
+  // Title
+  ctx.fillStyle = '#F1C40F';
+  ctx.font = '900 32px Inter, sans-serif';
+  ctx.fillText('OFFICIAL OBBY MASTERY CERTIFICATE', 400, 130);
+
+  // Subtitle
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '600 16px Inter, sans-serif';
+  ctx.fillText('Awarded to Student:', 400, 165);
+
+  // Student Name
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '900 34px Inter, sans-serif';
+  ctx.fillText('Osvaldo Matías Obregón', 400, 208);
+
+  // Divider
+  ctx.strokeStyle = '#244666';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(140, 226);
+  ctx.lineTo(660, 226);
+  ctx.stroke();
+
+  // Subject & Level
+  const lvlNames = {
+    1: 'Stage 1: Rookie Checkpoints',
+    2: 'Stage 2: Pro Grind (Book Drills)',
+    3: 'Stage 3: Final Boss Battle (20 Qs)'
+  };
+  ctx.fillStyle = '#38BDF8';
+  ctx.font = '700 19px Inter, sans-serif';
+  ctx.fillText('Reading Composition — Prefixes & Suffixes', 400, 260);
+  ctx.fillStyle = '#E2E8F0';
+  ctx.font = '600 17px Inter, sans-serif';
+  ctx.fillText(lvlNames[activeLevel], 400, 288);
+
+  // Score Box
+  ctx.fillStyle = '#132A40';
+  ctx.fillRect(220, 310, 360, 74);
+  ctx.strokeStyle = '#2ECC71';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(220, 310, 360, 74);
+
+  ctx.fillStyle = '#2ECC71';
+  ctx.font = '900 34px Inter, sans-serif';
+  ctx.fillText(`${currentScore} / 100 PTS`, 400, 352);
+
+  ctx.fillStyle = '#F1C40F';
+  ctx.font = '700 14px Inter, sans-serif';
+  ctx.fillText(rank, 400, 374);
+
+  // Date & Signature Footer
+  const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '600 14px Inter, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(`Date: ${today}`, 60, 442);
+
+  ctx.textAlign = 'right';
+  ctx.fillText('Verified by R.A.D.A.R. Study System', 740, 442);
+
+  // Embed Pixel Avatar on Left Side
+  const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="96" height="96"><rect width="100" height="100" rx="8" fill="#0C1D2D" stroke="#00A2FF" stroke-width="3"/><path d="M30 18 h40 v4 h2 v4 h2 v6 h-4 v-2 h-2 v-2 h-4 v-2 h-24 v2 h-6 v-4 h4 v-2 z" fill="#111111"/><path d="M32 20 h36 v2 h-4 v2 h-24 v-2 h-8 z" fill="#222222"/><rect x="28" y="28" width="44" height="26" fill="#E29A6A"/><rect x="25" y="34" width="4" height="8" fill="#D08453"/><rect x="71" y="34" width="4" height="8" fill="#D08453"/><path d="M35 33 h9 v2 h-9 z M56 33 h9 v2 h-9 z" fill="#111111"/><rect x="36" y="39" width="4" height="4" fill="#111111"/><rect x="37" y="39" width="1.5" height="1.5" fill="#FFFFFF"/><rect x="58" y="39" width="4" height="4" fill="#111111"/><rect x="59" y="39" width="1.5" height="1.5" fill="#FFFFFF"/><path d="M48 45 h4 v2 h-4 z" fill="#C37243"/><path d="M42 49 h2 v1 h12 v-1 h2 v2 h-2 v1 h-12 v-1 h-2 z" fill="#6E2C1E"/><rect x="30" y="36" width="16" height="11" rx="2" fill="none" stroke="#0E141A" stroke-width="2.5"/><path d="M46 41 h8" stroke="#0E141A" stroke-width="2.5"/><rect x="54" y="36" width="16" height="11" rx="2" fill="none" stroke="#0E141A" stroke-width="2.5"/><path d="M20 54 h60 v14 h-4 v24 h-52 v-24 h-4 z" fill="#B71C1C"/><path d="M16 64 h4 v26 h-4 z M80 64 h4 v26 h-4 z" fill="#8E1414"/><path d="M28 54 h5 v10 h-5 z M67 54 h5 v10 h-5 z" fill="#D32F2F"/><path d="M41 54 h18 v20 l-9 7 l-9 -7 z" fill="#FFFFFF"/><path d="M38 54 l6 12 l-2 2 l-6 -10 z M62 54 l-6 12 l2 2 l6 -10 z" fill="#E5E5E5"/><path d="M47 57 h6 v6 l-3 3 l-3 -3 z" fill="#6D1B2B"/><path d="M46 63 h8 v21 l-4 6 l-4 -6 z" fill="#581220"/></svg>`;
+  const img = new Image();
+  const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
+  img.onload = () => {
+    ctx.drawImage(img, 68, 298, 104, 104);
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+}
+
+function downloadCertificate() {
+  sfxClick();
+  const canvas = document.getElementById('cert-canvas');
+  const link = document.createElement('a');
+  link.download = `RADAR_Certificate_Mati_Stage${activeLevel}_${currentScore}pts.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+async function shareCertificate() {
+  sfxClick();
+  const status = document.getElementById('share-status');
+  const canvas = document.getElementById('cert-canvas');
+  try {
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    const file = new File([blob], `RADAR_Stage${activeLevel}_${currentScore}pts.png`, { type: 'image/png' });
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        title: 'R.A.D.A.R. Master Hub Result',
+        text: `¡Mati sacó ${currentScore}/100 PTS en el Stage ${activeLevel} de Reading Composition!`,
+        files: [file]
+      });
+      status.textContent = '✅ ¡Resultado compartido!';
+      status.classList.remove('hidden');
+    } else {
+      downloadCertificate();
+      status.textContent = '📥 Tu navegador descargó el certificado PNG para que lo envíes por WhatsApp.';
+      status.classList.remove('hidden');
+    }
+  } catch (e) {
+    status.textContent = '📥 Usa el botón verde "Descargar Certificado" para guardarlo y enviarlo.';
+    status.classList.remove('hidden');
+  }
+}
+
+// Initialize Everything on Load
+window.onload = () => {
+  initFlashcards();
+  initSurgery();
+  initGlossary();
+};
+</script>
+</body>
+</html>
