@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>R.A.D.A.R. | Artistic Expressions Studio & Roblox Obby</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rblx-blue: #00A2FF;
+      --rblx-blue-dark: #0077CC;
+      --rblx-red: #E2231A;
+      --rblx-red-dark: #A6140D;
+      --stud-green: #2ECC71;
+      --stud-green-dark: #1F9D55;
+      --arcade-yellow: #F1C40F;
+      --arcade-yellow-dark: #C29D0B;
+      --hoodie-red: #B71C1C;
+      --dark-console: #0C1D2D;
+      --panel-bg: #132A40;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--dark-console);
+      background-image:
+        radial-gradient(rgba(0, 162, 255, 0.14) 2px, transparent 2px),
+        radial-gradient(rgba(255, 255, 255, 0.05) 2px, transparent 2px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, .font-arcade {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Chunky 3D Roblox-style tactile buttons */
+    .btn-rblx {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.65rem 1.15rem;
+      border-radius: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-rblx:active {
+      transform: translateY(4px);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #1AB2FF 0%, #00A2FF 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 var(--rblx-blue-dark), 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+    .btn-blue:active {
+      box-shadow: 0 1px 0 var(--rblx-blue-dark);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #3BE081 0%, #2ECC71 100%);
+      color: #062814;
+      box-shadow: 0 5px 0 var(--stud-green-dark), 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+    .btn-green:active {
+      box-shadow: 0 1px 0 var(--stud-green-dark);
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #F53B32 0%, #E2231A 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 var(--rblx-red-dark), 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+    .btn-red:active {
+      box-shadow: 0 1px 0 var(--rblx-red-dark);
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #F7D338 0%, #F1C40F 100%);
+      color: #231B00;
+      box-shadow: 0 5px 0 var(--arcade-yellow-dark), 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+    .btn-yellow:active {
+      box-shadow: 0 1px 0 var(--arcade-yellow-dark);
+    }
+
+    .btn-slate {
+      background: linear-gradient(180deg, #27496D 0%, #1B3652 100%);
+      color: #E2E8F0;
+      box-shadow: 0 5px 0 #0E1E2E, 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+    .btn-slate:active {
+      box-shadow: 0 1px 0 #0E1E2E;
+    }
+
+    .tab-active {
+      outline: 3px solid #F1C40F;
+      transform: translateY(-2px);
+    }
+
+    /* Console Cards */
+    .console-card {
+      background: linear-gradient(180deg, #152E47 0%, #0F2337 100%);
+      border: 2px solid #23496D;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Drawing Canvas touch lock */
+    .draw-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      border-radius: 16px;
+      background-color: #FFFFFF;
+    }
+
+    /* Custom Range Slider for iPad touch */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      background: #0A1826;
+      border: 2px solid #00A2FF;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #F1C40F;
+      border: 3px solid #0C1D2D;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+      cursor: pointer;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popBounce 0.25s ease-out;
+    }
+
+    /* Spanish Helper Subtitle Styling & Global Toggle */
+    .es-help {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #67E8F9;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    body.hide-es .es-help {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-10">
+
+  <!-- TOP R.A.D.A.R. CONSOLE HEADER -->
+  <header class="sticky top-0 z-40 bg-[#0A1724]/95 backdrop-blur-md border-b-2 border-[#00A2FF]/50 px-3 py-2.5 shadow-xl">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand + Avatar -->
+      <div class="flex items-center gap-3">
+        <div class="shrink-0">
+          <svg id="radarAvatarSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="60" height="60" style="image-rendering: pixelated; shape-rendering: crispEdges;">
+            <rect width="100" height="100" rx="8" fill="#0C1D2D" stroke="#00A2FF" stroke-width="3"/>
+            <path d="M30 18 h40 v4 h2 v4 h2 v6 h-4 v-2 h-2 v-2 h-4 v-2 h-24 v2 h-6 v-4 h4 v-2 z" fill="#111111"/>
+            <path d="M32 20 h36 v2 h-4 v2 h-24 v-2 h-8 z" fill="#222222"/>
+            <rect x="28" y="28" width="44" height="26" fill="#E29A6A"/>
+            <rect x="25" y="34" width="4" height="8" fill="#D08453"/>
+            <rect x="71" y="34" width="4" height="8" fill="#D08453"/>
+            <path d="M35 33 h9 v2 h-9 z M56 33 h9 v2 h-9 z" fill="#111111"/>
+            <rect x="36" y="39" width="4" height="4" fill="#111111"/>
+            <rect x="37" y="39" width="1.5" height="1.5" fill="#FFFFFF"/>
+            <rect x="58" y="39" width="4" height="4" fill="#111111"/>
+            <rect x="59" y="39" width="1.5" height="1.5" fill="#FFFFFF"/>
+            <path d="M48 45 h4 v2 h-4 z" fill="#C37243"/>
+            <path d="M42 49 h2 v1 h12 v-1 h2 v2 h-2 v1 h-12 v-1 h-2 z" fill="#6E2C1E"/>
+            <rect x="30" y="36" width="16" height="11" rx="2" fill="none" stroke="#0E141A" stroke-width="2.5"/>
+            <path d="M46 41 h8" stroke="#0E141A" stroke-width="2.5"/>
+            <rect x="54" y="36" width="16" height="11" rx="2" fill="none" stroke="#0E141A" stroke-width="2.5"/>
+            <path d="M20 54 h60 v14 h-4 v24 h-52 v-24 h-4 z" fill="#B71C1C"/>
+            <path d="M16 64 h4 v26 h-4 z M80 64 h4 v26 h-4 z" fill="#8E1414"/>
+            <path d="M28 54 h5 v10 h-5 z M67 54 h5 v10 h-5 z" fill="#D32F2F"/>
+            <path d="M41 54 h18 v20 l-9 7 l-9 -7 z" fill="#FFFFFF"/>
+            <path d="M38 54 l6 12 l-2 2 l-6 -10 z M62 54 l-6 12 l2 2 l6 -10 z" fill="#E5E5E5"/>
+            <path d="M47 57 h6 v6 l-3 3 l-3 -3 z" fill="#6D1B2B"/>
+            <path d="M46 63 h8 v21 l-4 6 l-4 -6 z" fill="#581220"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-[#B71C1C] text-white text-xs font-extrabold tracking-wider">R.A.D.A.R.</span>
+            <span class="text-xs text-[#00A2FF] font-bold">3º EUCLIDES • SAINT GEORGE</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold text-white leading-tight">Artistic Expressions Studio &amp; Obby</h1>
+          <p class="text-xs text-slate-300">Player: <strong class="text-[#F1C40F]">Osvaldo Matias Obregon (Mati)</strong></p>
+        </div>
+      </div>
+
+      <!-- Studio Stars, Bilingual Toggle, Chuleta & Mute Toggle -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="esToggleBtn" onclick="toggleSpanishHelp()" class="btn-rblx btn-green !px-3 text-xs sm:text-sm" aria-label="Toggle Spanish Help">
+          <span>🌐</span> <span id="esToggleLabel">Ayuda en Español: ON</span>
+        </button>
+        <button onclick="toggleCheatSheet(true)" class="btn-rblx btn-yellow !px-3 text-xs sm:text-sm" aria-label="Open Spanish Cheat Sheet">
+          <span>📖</span> <span>Chuleta ES</span>
+        </button>
+        <div class="bg-[#132A40] border-2 border-[#F1C40F]/60 rounded-xl px-3 py-1.5 flex items-center gap-2">
+          <span class="text-lg">⭐</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Studio XP</div>
+            <div id="globalXpDisplay" class="text-sm font-extrabold text-[#F1C40F]">0 XP</div>
+          </div>
+        </div>
+        <button id="muteToggleBtn" onclick="toggleMute()" class="btn-rblx btn-slate !px-3" aria-label="Toggle Sound">
+          <span id="muteIcon" class="text-xl">🔊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 STATION NAVIGATION TABS -->
+    <nav class="max-w-6xl mx-auto mt-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <button id="tab-1" onclick="switchStation(1)" class="btn-rblx btn-blue tab-active text-xs sm:text-sm flex-col !py-1.5 !gap-0">
+        <span>🏔️ 1. SPATIAL PLANES</span>
+        <span class="es-help !text-white/90 !text-[10px]">Planos Espaciales (Pág. 34)</span>
+      </button>
+      <button id="tab-2" onclick="switchStation(2)" class="btn-rblx btn-slate text-xs sm:text-sm flex-col !py-1.5 !gap-0">
+        <span>🪞 2. SYMMETRY PAD</span>
+        <span class="es-help !text-cyan-200 !text-[10px]">Simetría y Anatomía (Pág. 36)</span>
+      </button>
+      <button id="tab-3" onclick="switchStation(3)" class="btn-rblx btn-slate text-xs sm:text-sm flex-col !py-1.5 !gap-0">
+        <span>🐮 3. CARTOON STUDIO</span>
+        <span class="es-help !text-cyan-200 !text-[10px]">Caricaturas y Flipbook (Pág. 38)</span>
+      </button>
+      <button id="tab-4" onclick="switchStation(4)" class="btn-rblx btn-red text-xs sm:text-sm flex-col !py-1.5 !gap-0">
+        <span>🏆 4. ROBLOX OBBY</span>
+        <span class="es-help !text-amber-200 !text-[10px]">Examen de Práctica (100 pts)</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- SLIDE-OVER CHULETA / RESUMEN EN ESPAÑOL MODAL -->
+  <div id="cheatSheetModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="console-card max-w-3xl w-full max-h-[88vh] overflow-y-auto p-4 sm:p-6 border-4 border-[#F1C40F] animate-pop">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-700">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-md bg-[#F1C40F] text-[#231B00] text-xs font-extrabold">GUÍA RÁPIDA BILINGÜE</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">📖 Chuleta en Español + Palabras Clave del Examen</h2>
+        </div>
+        <button onclick="toggleCheatSheet(false)" class="btn-rblx btn-red !px-3.5 text-sm">✖ Cerrar</button>
+      </div>
+
+      <div class="space-y-4 mt-4 text-xs sm:text-sm">
+        <!-- Page 34 -->
+        <div class="bg-[#0A1724] border-2 border-[#00A2FF]/50 rounded-2xl p-3.5">
+          <h3 class="text-base font-bold text-[#00A2FF]">1. Ways of Perceiving Spatial Planes (Pág. 34 — Planos Espaciales)</h3>
+          <p class="text-slate-300 mt-1">Sirve para saber qué está en el <strong class="text-[#2ECC71]">First Plane</strong> (primer plano = más cerca) y qué está en el <strong class="text-[#F1C40F]">Second Plane</strong> (segundo plano = más lejos):</p>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc pl-5">
+            <li><strong>By Color (Por Color):</strong> Colores vivos y brillantes (<em>livelier and brighter</em>) = <strong>cerca</strong>. Colores pálidos o de baja intensidad (<em>low intensity</em>) = <strong>lejos</strong>.</li>
+            <li><strong>By Texture (Por Textura):</strong> Más detalle (<em>greater detail</em>) = <strong>cerca</strong>. Menos detalle (<em>less detail</em>) = <strong>lejos</strong>.</li>
+            <li><strong>By Size (Por Tamaño):</strong> Más grande (<em>biggest</em>) = <strong>First plane (cerca)</strong>. Más pequeño (<em>smaller</em>) = <strong>Second plane (lejos)</strong>.</li>
+            <li><strong>By Overlapping (Por Superposición):</strong> Cuando un objeto tapa parte de otro (<em>covers up part of another</em>), el de adelante está en el <strong>First plane</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Page 36 -->
+        <div class="bg-[#0A1724] border-2 border-[#2ECC71]/50 rounded-2xl p-3.5">
+          <h3 class="text-base font-bold text-[#2ECC71]">2. The Human Figure (Pág. 36 — La Figura Humana)</h3>
+          <ul class="mt-1.5 space-y-1.5 text-slate-200 list-disc pl-5">
+            <li><strong>Human Anatomy (Anatomía Humana):</strong> Conocimiento básico del cuerpo humano y mucha atención para dibujarlo y pintarlo.</li>
+            <li><strong>Symmetry (Simetría):</strong> Equilibrio (<em>balance</em>) entre dos partes de un todo (ejemplo: lado derecho igual al lado izquierdo).</li>
+            <li><strong>Asymmetry (Asimetría):</strong> Lo opuesto; las partes de la composición <strong>no coinciden</strong> (<em>do not match each other</em>).</li>
+          </ul>
+        </div>
+
+        <!-- Page 38 -->
+        <div class="bg-[#0A1724] border-2 border-[#F1C40F]/50 rounded-2xl p-3.5">
+          <h3 class="text-base font-bold text-[#F1C40F]">3. Animal Cartoons (Pág. 38 — Caricaturas de Animales)</h3>
+          <p class="text-slate-300 mt-1">Se usan lápiz B (<em>B pencil</em>) y lápices de colores (<em>colored pencils</em>) en <strong>4 pasos</strong>:</p>
+          <ol class="mt-1.5 space-y-1 text-slate-200 list-decimal pl-5">
+            <li><strong>Realistic drawing:</strong> Mirar el dibujo realista del animal.</li>
+            <li><strong>Simple forms:</strong> Dibujar las formas geométricas simples del cuerpo.</li>
+            <li><strong>Exaggerate:</strong> Modificar y <strong>exagerar</strong> el tamaño de algunas partes (cabeza, hocico, ojos) para darle proporciones de caricatura.</li>
+            <li><strong>Shade and color up:</strong> Sombrear (<em>shade</em>) algunas áreas, dar tonos y colorear.</li>
+          </ol>
+          <p class="text-cyan-300 mt-2 font-semibold">🎬 Flipbook / Animación: Dibujar una secuencia paso a paso en hojas distintas y pasarlas rápido crea efecto de movimiento (<em>effect of motion</em>).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-6xl mx-auto px-3 pt-4">
+
+    <!-- ========================================================= -->
+    <!-- STATION 1: SPATIAL PLANES LAB (PAGE 34)                   -->
+    <!-- ========================================================= -->
+    <section id="station-1" class="space-y-4">
+      <div class="console-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-[#00A2FF]/20 text-[#00A2FF] text-xs font-extrabold">PAGE 34 • INTERACTIVE LAB</span>
+            <h2 class="text-2xl font-bold text-white mt-1">Ways of Perceiving Spatial Planes</h2>
+            <span class="es-help">Formas de percibir los planos espaciales (cómo saber qué está cerca y qué está lejos en un dibujo).</span>
+          </div>
+          <div class="text-xs bg-[#0A1724] border border-slate-700 rounded-xl px-3 py-2 text-slate-300">
+            <strong class="text-[#2ECC71]">First Plane</strong> = Closer to us &nbsp;|&nbsp; <strong class="text-[#F1C40F]">Second Plane</strong> = Farther away
+            <span class="es-help">First Plane = Primer plano (cerca) | Second Plane = Segundo plano (lejos)</span>
+          </div>
+        </div>
+        <button id="muteToggleBtn" onclick="toggleMute()" class="btn-rblx btn-slate !px-3" aria-label="Toggle Sound">
+          <span id="muteIcon" class="text-xl">🔊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 STATION NAVIGATION TABS -->
+    <nav class="max-w-6xl mx-auto mt-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <button id="tab-1" onclick="switchStation(1)" class="btn-rblx btn-blue tab-active text-xs sm:text-sm">
+        <span>🏔️</span> <span>1. SPATIAL PLANES</span>
+      </button>
+      <button id="tab-2" onclick="switchStation(2)" class="btn-rblx btn-slate text-xs sm:text-sm">
+        <span>🪞</span> <span>2. SYMMETRY PAD</span>
+      </button>
+      <button id="tab-3" onclick="switchStation(3)" class="btn-rblx btn-slate text-xs sm:text-sm">
+        <span>🐮</span> <span>3. CARTOON STUDIO</span>
+      </button>
+      <button id="tab-4" onclick="switchStation(4)" class="btn-rblx btn-red text-xs sm:text-sm">
+        <span>🏆</span> <span>4. ROBLOX OBBY</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-6xl mx-auto px-3 pt-4">
+
+    <!-- ========================================================= -->
+    <!-- STATION 1: SPATIAL PLANES LAB (PAGE 34)                   -->
+    <!-- ========================================================= -->
+    <section id="station-1" class="space-y-4">
+      <div class="console-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-[#00A2FF]/20 text-[#00A2FF] text-xs font-extrabold">PAGE 34 • INTERACTIVE LAB</span>
+            <h2 class="text-2xl font-bold text-white mt-1">Ways of Perceiving Spatial Planes</h2>
+          </div>
+          <div class="text-xs bg-[#0A1724] border border-slate-700 rounded-xl px-3 py-2 text-slate-300">
+            <strong class="text-[#2ECC71]">First Plane</strong> = Closer to us &nbsp;|&nbsp; <strong class="text-[#F1C40F]">Second Plane</strong> = Farther away
+          </div>
+        </div>
+
+        <!-- LIVE INTERACTIVE SVG STAGE -->
+        <div class="relative w-full rounded-2xl overflow-hidden border-4 border-[#00A2FF]/60 bg-sky-200 shadow-inner">
+          <svg id="spatialStageSvg" viewBox="0 0 800 340" class="w-full h-auto block">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#E0F2FE"/>
+              </linearGradient>
+              <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#84CC16"/>
+                <stop offset="100%" stop-color="#3F6212"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Sky -->
+            <rect width="800" height="220" fill="url(#skyGrad)"/>
+
+            <!-- 1. BY COLOR: MOUNTAINS -->
+            <g id="mountainGroup" style="transition: all 0.4s ease;">
+              <polygon points="30,220 170,65 310,220" fill="#1E3A8A"/>
+              <polygon points="170,65 215,115 185,122 170,108 150,120 130,110" fill="#FFFFFF"/>
+              <polygon points="190,220 340,85 490,220" fill="#2563EB"/>
+              <polygon points="340,85 380,122 355,130 340,118 322,128 302,120" fill="#F8FAFC"/>
+              <!-- Dynamic Label -->
+              <rect x="115" y="25" width="240" height="28" rx="14" fill="#0C1D2D" opacity="0.88"/>
+              <text id="mountainBadgeText" x="235" y="44" text-anchor="middle" fill="#2ECC71" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">COLOR: LIVELY &amp; BRIGHT (CLOSER)</text>
+            </g>
+
+            <!-- Ground Field -->
+            <rect x="0" y="210" width="800" height="130" fill="url(#groundGrad)"/>
+
+            <!-- Background tiny deer (always far) -->
+            <g transform="translate(430, 198) scale(0.35)" opacity="0.85">
+              <ellipse cx="40" cy="30" rx="26" ry="13" fill="#92400E"/>
+              <rect x="22" y="38" width="5" height="24" fill="#78350F"/>
+              <rect x="52" y="38" width="5" height="24" fill="#78350F"/>
+              <circle cx="64" cy="14" r="9" fill="#92400E"/>
+              <path d="M62,6 L58,-6 M66,6 L72,-6" stroke="#451A03" stroke-width="3"/>
+            </g>
+
+            <!-- 2. BY SIZE: MAIN DEER -->
+            <g id="deerGroup" transform="translate(340, 235) scale(1.15)" style="transition: transform 0.35s ease;">
+              <!-- Shadow -->
+              <ellipse cx="0" cy="52" rx="45" ry="10" fill="rgba(0,0,0,0.25)"/>
+              <!-- Legs -->
+              <rect x="-26" y="15" width="7" height="36" rx="3" fill="#92400E"/>
+              <rect x="-12" y="15" width="7" height="36" rx="3" fill="#B45309"/>
+              <rect x="14" y="15" width="7" height="36" rx="3" fill="#92400E"/>
+              <rect x="26" y="15" width="7" height="36" rx="3" fill="#B45309"/>
+              <!-- Body -->
+              <ellipse cx="0" cy="8" rx="38" ry="19" fill="#D97706"/>
+              <ellipse cx="0" cy="14" rx="28" ry="9" fill="#FEF3C7"/>
+              <!-- Neck & Head -->
+              <path d="M24,2 L36,-22 L46,-18 L34,8 Z" fill="#D97706"/>
+              <ellipse cx="44" cy="-22" rx="14" ry="10" fill="#D97706"/>
+              <circle cx="48" cy="-24" r="2.5" fill="#111827"/>
+              <circle cx="56" cy="-21" r="3" fill="#111827"/>
+              <!-- Antlers -->
+              <path d="M38,-31 L32,-48 M35,-40 L27,-43 M43,-31 L47,-49 M45,-41 L53,-44" stroke="#451A03" stroke-width="3" stroke-linecap="round"/>
+              <!-- Badge -->
+              <rect x="-85" y="-76" width="180" height="24" rx="12" fill="#0C1D2D" opacity="0.9"/>
+              <text id="deerBadgeText" x="5" y="-60" text-anchor="middle" fill="#2ECC71" font-family="Fredoka, sans-serif" font-size="12" font-weight="700">BIGGEST = FIRST PLANE</text>
+            </g>
+
+            <!-- 3. BY TEXTURE: SUNFLOWER & BEE -->
+            <g id="textureGroup" transform="translate(120, 265)">
+              <!-- Stem -->
+              <rect x="-5" y="0" width="10" height="75" fill="#15803D"/>
+              <!-- Petals -->
+              <g id="flowerPetals">
+                <ellipse cx="0" cy="-36" rx="10" ry="22" fill="#FACC15"/>
+                <ellipse cx="0" cy="36" rx="10" ry="22" fill="#FACC15"/>
+                <ellipse cx="-36" cy="0" rx="22" ry="10" fill="#FACC15"/>
+                <ellipse cx="36" cy="0" rx="22" ry="10" fill="#FACC15"/>
+                <ellipse cx="-25" cy="-25" rx="12" ry="20" transform="rotate(-45 -25 -25)" fill="#EAB308"/>
+                <ellipse cx="25" cy="-25" rx="12" ry="20" transform="rotate(45 25 -25)" fill="#EAB308"/>
+                <ellipse cx="-25" cy="25" rx="12" ry="20" transform="rotate(45 -25 25)" fill="#EAB308"/>
+                <ellipse cx="25" cy="25" rx="12" ry="20" transform="rotate(-45 25 25)" fill="#EAB308"/>
+              </g>
+              <!-- Center -->
+              <circle cx="0" cy="0" r="24" fill="#451A03"/>
+              <!-- Detailed Texture Layer (Toggleable) -->
+              <g id="highTextureDetails">
+                <circle cx="-8" cy="-8" r="2.2" fill="#F59E0B"/>
+                <circle cx="0" cy="-10" r="2.2" fill="#F59E0B"/>
+                <circle cx="8" cy="-8" r="2.2" fill="#F59E0B"/>
+                <circle cx="-11" cy="0" r="2.2" fill="#F59E0B"/>
+                <circle cx="0" cy="0" r="2.2" fill="#F59E0B"/>
+                <circle cx="11" cy="0" r="2.2" fill="#F59E0B"/>
+                <circle cx="-8" cy="9" r="2.2" fill="#F59E0B"/>
+                <circle cx="0" cy="11" r="2.2" fill="#F59E0B"/>
+                <circle cx="8" cy="9" r="2.2" fill="#F59E0B"/>
+                <!-- Detailed Bee -->
+                <g transform="translate(22, -26)">
+                  <ellipse cx="0" cy="0" rx="12" ry="8" fill="#FACC15" stroke="#111827" stroke-width="2"/>
+                  <path d="M-4,-7 L-4,7 M2,-7 L2,7" stroke="#111827" stroke-width="3"/>
+                  <ellipse cx="-2" cy="-10" rx="6" ry="4" fill="#FFFFFF" opacity="0.85"/>
+                </g>
+              </g>
+              <rect x="-82" y="-68" width="175" height="24" rx="12" fill="#0C1D2D" opacity="0.9"/>
+              <text id="textureBadgeText" x="5" y="-52" text-anchor="middle" fill="#2ECC71" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700">MORE DETAIL = CLOSER</text>
+            </g>
+
+            <!-- 4. BY OVERLAPPING: BALLOONS -->
+            <g id="overlappingStage" transform="translate(650, 130)">
+              <!-- Back Balloon (Second Plane) -->
+              <g id="balloonBack">
+                <path d="M-25,45 Q-30,85 -15,115" stroke="#334155" stroke-width="2.5" fill="none"/>
+                <ellipse cx="-25" cy="0" rx="36" ry="45" fill="#F97316" stroke="#9A3412" stroke-width="2.5"/>
+                <ellipse cx="-36" cy="-14" rx="7" ry="14" fill="#FED7AA" opacity="0.7"/>
+              </g>
+              <!-- Front Balloon (First Plane when overlapping) -->
+              <g id="balloonFront" transform="translate(0, 0)" style="transition: transform 0.35s ease;">
+                <path d="M12,52 Q8,90 22,122" stroke="#334155" stroke-width="2.5" fill="none"/>
+                <ellipse cx="12" cy="6" rx="40" ry="50" fill="#EC4899" stroke="#831843" stroke-width="2.5"/>
+                <ellipse cx="0" cy="-10" rx="8" ry="16" fill="#FBCFE8" opacity="0.75"/>
+              </g>
+              <rect x="-95" y="-68" width="195" height="24" rx="12" fill="#0C1D2D" opacity="0.9"/>
+              <text id="overlapBadgeText" x="2" y="-52" text-anchor="middle" fill="#2ECC71" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700">OVERLAPPING = 1ST PLANE</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 4 TACTILE CONTROL CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+          <!-- Control 1: By Color -->
+          <div class="bg-[#0A1724] border-2 border-[#23496D] rounded-2xl p-3 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-extrabold text-[#00A2FF] uppercase">1. By Color</span>
+              <p class="text-xs text-slate-300 mt-1">Bright/lively = closer. Low intensity/pale = farther.</p>
+              <span class="es-help">Por Color: Brillante = cerca. Pálido/baja intensidad = lejos.</span>
+            </div>
+            <button id="btnColorToggle" onclick="togglePlaneColor()" class="btn-rblx btn-blue w-full mt-3 text-xs">
+              🎨 Bright &amp; Lively (Close)
+            </button>
+          </div>
+
+          <!-- Control 2: By Texture -->
+          <div class="bg-[#0A1724] border-2 border-[#23496D] rounded-2xl p-3 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-extrabold text-[#2ECC71] uppercase">2. By Texture</span>
+              <p class="text-xs text-slate-300 mt-1">Greater detail = closer. Less detail = farther.</p>
+              <span class="es-help">Por Textura: Más detalle = cerca. Menos detalle = lejos.</span>
+            </div>
+            <button id="btnTextureToggle" onclick="togglePlaneTexture()" class="btn-rblx btn-green w-full mt-3 text-xs">
+              🐝 High Detail (Close)
+            </button>
+          </div>
+
+          <!-- Control 3: By Size -->
+          <div class="bg-[#0A1724] border-2 border-[#23496D] rounded-2xl p-3 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-extrabold text-[#F1C40F] uppercase">3. By Size</span>
+              <p class="text-xs text-slate-300 mt-1">Biggest = 1st plane. Smaller = 2nd plane.</p>
+              <span class="es-help">Por Tamaño: Más grande = 1er plano. Más pequeño = 2do plano.</span>
+            </div>
+            <div class="mt-3">
+              <input id="deerSizeSlider" type="range" min="55" max="135" value="115" oninput="updateDeerSize(this.value)" />
+            </div>
+          </div>
+
+          <!-- Control 4: By Overlapping -->
+          <div class="bg-[#0A1724] border-2 border-[#23496D] rounded-2xl p-3 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-extrabold text-[#E2231A] uppercase">4. By Overlapping</span>
+              <p class="text-xs text-slate-300 mt-1">Front object covers part of the back object.</p>
+              <span class="es-help">Por Superposición: El objeto de adelante tapa parte del de atrás.</span>
+            </div>
+            <button id="btnOverlapToggle" onclick="togglePlaneOverlap()" class="btn-rblx btn-red w-full mt-3 text-xs">
+              🎈 Overlapping ON (1st Plane)
+            </button>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE LAB MISSIONS -->
+        <div class="mt-4 bg-[#0A1724] border-2 border-[#F1C40F]/50 rounded-2xl p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-[#F1C40F] uppercase">🎯 Active Lab Mission / Misión Activa</span>
+              <p id="labMissionPrompt" class="text-sm sm:text-base font-bold text-white mt-0.5">
+                Mission 1: Make the mountains look FARTHER AWAY using By Color (Low Intensity)!
+              </p>
+              <span id="labMissionPromptEs" class="es-help">Misión 1: ¡Haz que las montañas se vean MÁS LEJOS usando "By Color" (baja intensidad)!</span>
+            </div>
+            <button onclick="checkLabMission()" class="btn-rblx btn-yellow text-sm">
+              ✅ Check / Revisar (+25 XP)
+            </button>
+          </div>
+          <div id="labMissionFeedback" class="hidden mt-2 text-xs font-bold px-3 py-2 rounded-xl"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STATION 2: SYMMETRY & ANATOMY MIRROR PAD (PAGE 36)        -->
+    <!-- ========================================================= -->
+    <section id="station-2" class="hidden space-y-4">
+      <div class="console-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-[#2ECC71]/20 text-[#2ECC71] text-xs font-extrabold">PAGE 36 • TOUCH &amp; PENCIL PAD</span>
+            <h2 class="text-2xl font-bold text-white mt-1">The Human Figure: Symmetry vs. Asymmetry</h2>
+            <span class="es-help">La figura humana: Simetría (lados iguales) vs. Asimetría (lados diferentes).</span>
+          </div>
+        </div>
+
+        <!-- 3 Core Concept Pills -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+          <div class="bg-[#0A1724] border border-[#00A2FF]/40 rounded-xl p-3">
+            <div class="text-xs font-extrabold text-[#00A2FF]">🦴 HUMAN ANATOMY</div>
+            <p class="text-xs text-slate-300 mt-1">Basic knowledge of the human body needed to draw and paint figures.</p>
+            <span class="es-help">Anatomía humana: Conocimiento básico del cuerpo para dibujarlo.</span>
+          </div>
+          <div class="bg-[#0A1724] border border-[#2ECC71]/40 rounded-xl p-3">
+            <div class="text-xs font-extrabold text-[#2ECC71]">⚖️ SYMMETRY</div>
+            <p class="text-xs text-slate-300 mt-1">Balance between two parts of a whole (left side matches right side).</p>
+            <span class="es-help">Simetría: Equilibrio entre dos partes (izquierda y derecha coinciden).</span>
+          </div>
+          <div class="bg-[#0A1724] border border-[#E2231A]/40 rounded-xl p-3">
+            <div class="text-xs font-extrabold text-[#E2231A]">⚡ ASYMMETRY</div>
+            <p class="text-xs text-slate-300 mt-1">The complete opposite: parts in a composition <strong>do NOT match</strong> each other.</p>
+            <span class="es-help">Asimetría: Lo opuesto; las partes de la composición NO coinciden entre sí.</span>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE LAB MISSIONS -->
+        <div class="mt-4 bg-[#0A1724] border-2 border-[#F1C40F]/50 rounded-2xl p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-[#F1C40F] uppercase">🎯 Active Lab Mission</span>
+              <p id="labMissionPrompt" class="text-sm sm:text-base font-bold text-white mt-0.5">
+                Mission 1: Make the mountains look FARTHER AWAY using <u>By Color</u> (Low Intensity)!
+              </p>
+            </div>
+            <button onclick="checkLabMission()" class="btn-rblx btn-yellow text-sm">
+              ✅ Check Mission (+25 XP)
+            </button>
+          </div>
+          <div id="labMissionFeedback" class="hidden mt-2 text-xs font-bold px-3 py-2 rounded-xl"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STATION 2: SYMMETRY & ANATOMY MIRROR PAD (PAGE 36)        -->
+    <!-- ========================================================= -->
+    <section id="station-2" class="hidden space-y-4">
+      <div class="console-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-[#2ECC71]/20 text-[#2ECC71] text-xs font-extrabold">PAGE 36 • TOUCH &amp; PENCIL PAD</span>
+            <h2 class="text-2xl font-bold text-white mt-1">The Human Figure: Symmetry vs. Asymmetry</h2>
+          </div>
+        </div>
+
+        <!-- 3 Core Concept Pills -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+          <div class="bg-[#0A1724] border border-[#00A2FF]/40 rounded-xl p-3">
+            <div class="text-xs font-extrabold text-[#00A2FF]">🦴 HUMAN ANATOMY</div>
+            <p class="text-xs text-slate-300 mt-1">Basic knowledge of the human body needed to draw and paint figures.</p>
+          </div>
+          <div class="bg-[#0A1724] border border-[#2ECC71]/40 rounded-xl p-3">
+            <div class="text-xs font-extrabold text-[#2ECC71]">⚖️ SYMMETRY</div>
+            <p class="text-xs text-slate-300 mt-1">Balance between two parts of a whole (left side matches right side).</p>
+          </div>
+          <div class="bg-[#0A1724] border border-[#E2231A]/40 rounded-xl p-3">
+            <div class="text-xs font-extrabold text-[#E2231A]">⚡ ASYMMETRY</div>
+            <p class="text-xs text-slate-300 mt-1">The complete opposite: parts in a composition <strong>do NOT match</strong> each other.</p>
+          </div>
+        </div>
+
+        <!-- Controls Bar -->
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <button id="btnModeSymmetry" onclick="setSymmetryMode(true)" class="btn-rblx btn-green text-xs sm:text-sm tab-active">
+            🪞 SYMMETRY MIRROR (Balanced)
+          </button>
+          <button id="btnModeAsymmetry" onclick="setSymmetryMode(false)" class="btn-rblx btn-slate text-xs sm:text-sm">
+            🎨 ASYMMETRY FREE (Unmatched)
+          </button>
+          <button id="btnToggleAnatomyGuide" onclick="toggleAnatomyGuide()" class="btn-rblx btn-blue text-xs sm:text-sm">
+            🧍 Human Figure Guide: ON
+          </button>
+          <button onclick="clearSymmetryCanvas()" class="btn-rblx btn-red text-xs sm:text-sm ml-auto">
+            🗑️ Clear Pad
+          </button>
+        </div>
+
+        <!-- Color Swatches -->
+        <div class="flex flex-wrap items-center gap-2 mb-3 bg-[#0A1724] p-2.5 rounded-xl border border-slate-700">
+          <span class="text-xs font-bold text-slate-300 mr-1">Brush Color:</span>
+          <button onclick="setSymColor('#0C1D2D')" class="w-9 h-9 rounded-full bg-[#0C1D2D] border-2 border-white shadow"></button>
+          <button onclick="setSymColor('#00A2FF')" class="w-9 h-9 rounded-full bg-[#00A2FF] border-2 border-white shadow"></button>
+          <button onclick="setSymColor('#E2231A')" class="w-9 h-9 rounded-full bg-[#E2231A] border-2 border-white shadow"></button>
+          <button onclick="setSymColor('#2ECC71')" class="w-9 h-9 rounded-full bg-[#2ECC71] border-2 border-white shadow"></button>
+          <button onclick="setSymColor('#F1C40F')" class="w-9 h-9 rounded-full bg-[#F1C40F] border-2 border-white shadow"></button>
+          <button onclick="setSymColor('#8B5CF6')" class="w-9 h-9 rounded-full bg-[#8B5CF6] border-2 border-white shadow"></button>
+          <button onclick="checkCompositionBadge()" class="btn-rblx btn-yellow text-xs ml-auto">
+            🔍 Identify My Composition (+15 XP)
+          </button>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="relative w-full h-[340px] sm:h-[380px] rounded-2xl overflow-hidden border-4 border-[#2ECC71]/60 bg-white">
+          <canvas id="symmetryCanvas" class="draw-canvas w-full h-full block"></canvas>
+          <div id="symFeedbackBanner" class="hidden absolute bottom-3 left-3 right-3 bg-[#0C1D2D]/95 border-2 border-[#F1C40F] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-lg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STATION 3: ANIMAL CARTOONS & FLIPBOOK STUDIO (PAGE 38)    -->
+    <!-- ========================================================= -->
+    <section id="station-3" class="hidden space-y-4">
+      <!-- PART A: 4-STEP ANIMAL CARTOON BUILDER & SHADING -->
+      <div class="console-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-[#F1C40F]/20 text-[#F1C40F] text-xs font-extrabold">PAGE 38 • 4 STEPS + SHADING PRACTICE</span>
+            <h2 class="text-2xl font-bold text-white mt-1">Animal Cartoons Builder &amp; B-Pencil Shader</h2>
+            <span class="es-help">Constructor de caricaturas de animales (4 pasos) y práctica de sombreado con lápiz B.</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setCartoonStep(1)" id="cstep-1" class="btn-rblx btn-yellow text-xs !px-3 tab-active">1. Realistic</button>
+            <button onclick="setCartoonStep(2)" id="cstep-2" class="btn-rblx btn-slate text-xs !px-3">2. Simple Forms</button>
+            <button onclick="setCartoonStep(3)" id="cstep-3" class="btn-rblx btn-slate text-xs !px-3">3. Exaggerate</button>
+            <button onclick="setCartoonStep(4)" id="cstep-4" class="btn-rblx btn-slate text-xs !px-3">4. Shade &amp; Color</button>
+          </div>
+        </div>
+
+        <div class="bg-[#0A1724] border border-slate-700 rounded-xl p-3 mb-3">
+          <p id="cartoonStepDesc" class="text-xs sm:text-sm text-slate-200">
+            <strong class="text-[#F1C40F]">Step 1:</strong> Take a look at the realistic drawing of the animal first.
+          </p>
+          <span id="cartoonStepDescEs" class="es-help">Paso 1: Primero observa el dibujo realista del animal.</span>
+        </div>
+          <div class="flex gap-1.5">
+            <button onclick="setCartoonStep(1)" id="cstep-1" class="btn-rblx btn-yellow text-xs !px-3 tab-active">1. Realistic</button>
+            <button onclick="setCartoonStep(2)" id="cstep-2" class="btn-rblx btn-slate text-xs !px-3">2. Simple Forms</button>
+            <button onclick="setCartoonStep(3)" id="cstep-3" class="btn-rblx btn-slate text-xs !px-3">3. Exaggerate</button>
+            <button onclick="setCartoonStep(4)" id="cstep-4" class="btn-rblx btn-slate text-xs !px-3">4. Shade &amp; Color</button>
+          </div>
+        </div>
+
+        <p id="cartoonStepDesc" class="text-xs sm:text-sm text-slate-200 bg-[#0A1724] border border-slate-700 rounded-xl p-3 mb-3">
+          <strong class="text-[#F1C40F]">Step 1:</strong> Take a look at the realistic drawing of the animal first.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Interactive Cartoon Stage + Shading Canvas -->
+          <div class="lg:col-span-7 relative bg-white rounded-2xl border-4 border-[#F1C40F]/70 overflow-hidden h-[320px]">
+            <!-- Vector Cow Guide Layer -->
+            <svg id="cartoonCowSvg" viewBox="0 0 400 300" class="w-full h-full pointer-events-none">
+              <!-- Ground -->
+              <ellipse cx="200" cy="265" rx="120" ry="18" fill="#E2E8F0"/>
+
+              <!-- STEP 1: REALISTIC COW -->
+              <g id="cowStep1">
+                <rect x="135" y="175" width="14" height="75" rx="4" fill="#334155"/>
+                <rect x="165" y="180" width="14" height="75" rx="4" fill="#475569"/>
+                <rect x="220" y="180" width="14" height="75" rx="4" fill="#334155"/>
+                <rect x="245" y="175" width="14" height="75" rx="4" fill="#475569"/>
+                <ellipse cx="195" cy="145" rx="68" ry="42" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
+                <path d="M150,120 Q175,130 165,155 Q145,150 150,120 Z" fill="#1E293B"/>
+                <path d="M205,115 Q235,125 225,160 Q195,155 205,115 Z" fill="#1E293B"/>
+                <!-- Realistic Proportional Head -->
+                <g id="cowHeadGroup" transform="translate(245, 118) scale(1)">
+                  <ellipse cx="0" cy="0" rx="26" ry="30" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
+                  <ellipse cx="-26" cy="-10" rx="12" ry="6" fill="#1E293B"/>
+                  <ellipse cx="26" cy="-10" rx="12" ry="6" fill="#1E293B"/>
+                  <path d="M-14,-26 Q-20,-42 -8,-38" stroke="#94A3B8" stroke-width="4" fill="none"/>
+                  <path d="M14,-26 Q20,-42 8,-38" stroke="#94A3B8" stroke-width="4" fill="none"/>
+                  <circle cx="-10" cy="-6" r="3.5" fill="#0F172A"/>
+                  <circle cx="10" cy="-6" r="3.5" fill="#0F172A"/>
+                  <ellipse cx="0" cy="16" rx="18" ry="12" fill="#FDA4AF" stroke="#1E293B" stroke-width="2"/>
+                  <circle cx="-6" cy="16" r="2.5" fill="#881337"/>
+                  <circle cx="6" cy="16" r="2.5" fill="#881337"/>
+                </g>
+              </g>
+
+              <!-- STEP 2: SIMPLE GEOMETRIC FORMS -->
+              <g id="cowStep2" opacity="0">
+                <ellipse cx="190" cy="150" rx="62" ry="40" fill="none" stroke="#00A2FF" stroke-width="3" stroke-dasharray="8 5"/>
+                <rect x="142" y="180" width="14" height="68" fill="none" stroke="#00A2FF" stroke-width="2.5"/>
+                <rect x="228" y="180" width="14" height="68" fill="none" stroke="#00A2FF" stroke-width="2.5"/>
+                <circle cx="245" cy="118" r="28" fill="none" stroke="#E2231A" stroke-width="3" stroke-dasharray="6 4"/>
+                <polygon points="215,105 195,112 215,120" fill="none" stroke="#2ECC71" stroke-width="2.5"/>
+                <polygon points="275,105 295,112 275,120" fill="none" stroke="#2ECC71" stroke-width="2.5"/>
+              </g>
+            </svg>
+
+            <!-- Touch Shading & Coloring Overlay Canvas -->
+            <canvas id="cartoonShadeCanvas" class="draw-canvas absolute inset-0 w-full h-full bg-transparent"></canvas>
+          </div>
+
+          <!-- Controls Panel -->
+          <div class="lg:col-span-5 space-y-3 bg-[#0A1724] border border-slate-700 rounded-2xl p-3.5">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-[#F1C40F]">Step 3: Exaggerate Head &amp; Snout Size</span>
+                <span id="exaggeratePct" class="text-white">100%</span>
+              </div>
+              <span class="es-help mb-1">Mueve la barra para exagerar la cabeza y el hocico como caricatura:</span>
+              <input id="exaggerateSlider" type="range" min="100" max="175" value="100" oninput="updateExaggeration(this.value)" />
+            </div>
+
+            <div class="border-t border-slate-700 pt-3">
+              <div class="text-xs font-extrabold text-[#2ECC71] mb-1">Step 4: Shade &amp; Color Up (Touch Canvas!)</div>
+              <span class="es-help mb-2">Usa tu dedo o Apple Pencil encima de la vaca para sombrear y colorear:</span>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="setShadeBrush('rgba(30, 41, 59, 0.28)', 18)" class="btn-rblx btn-slate text-xs !px-3">
+                  ✏️ B Pencil Shading
+                </button>
+                <button onclick="setShadeBrush('rgba(245, 158, 11, 0.45)', 16)" class="btn-rblx btn-yellow text-xs !px-3">
+                  🖍️ Warm Color
+                </button>
+                <button onclick="setShadeBrush('rgba(0, 162, 255, 0.4)', 16)" class="btn-rblx btn-blue text-xs !px-3">
+                  🖍️ Blue Color
+                </button>
+                <button onclick="clearCartoonShade()" class="btn-rblx btn-red text-xs !px-3">
+                  🧹 Clear Shading
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-2">
+                Exam tip: In class, the teacher will ask you to <strong>add shading to the drawing</strong> with your pencil and color pencils!
+              </p>
+              <span class="es-help">Tip del examen: En clase te pedirán agregar sombreado al dibujo y llevar lápices de colores.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART B: LIVE FLIPBOOK MOTION MACHINE (PAGE 38 RED BOX) -->
+      <div class="console-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-[#E2231A]/20 text-[#E2231A] text-xs font-extrabold">PAGE 38 • ANIMATION EFFECT</span>
+            <h2 class="text-xl font-bold text-white mt-1">Flipbook Motion Machine</h2>
+            <p class="text-xs text-slate-300">Draw a sequence of actions step-by-step on different pieces of paper, then flip the pages quickly to create an <strong>effect of motion</strong>!</p>
+            <span class="es-help">Dibuja una secuencia de acciones paso a paso en hojas distintas y pásalas rápido para lograr efecto de movimiento.</span>
+          </div>
+          <button id="btnFlipbookToggle" onclick="toggleFlipbook()" class="btn-rblx btn-green text-sm">
+            📖 FLIP PAGES FAST!
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <!-- 4 Paper Frames Strip -->
+          <div class="md:col-span-8 grid grid-cols-4 gap-2">
+            <div id="fcard-0" class="bg-white rounded-xl p-2 border-4 border-[#00A2FF] text-center">
+              <div class="text-[10px] font-extrabold text-slate-500">PAGE 1</div>
+              <svg viewBox="0 0 100 80" class="w-full h-16">
+                <circle cx="50" cy="45" r="14" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+                <path d="M36,42 Q15,20 22,45 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+                <path d="M64,42 Q85,20 78,45 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="46" cy="41" r="2" fill="#000"/><circle cx="54" cy="41" r="2" fill="#000"/>
+                <polygon points="47,46 53,46 50,51" fill="#EA580C"/>
+              </svg>
+              <div class="text-[10px] font-bold text-slate-700">Wings Up</div>
+            </div>
+            <div id="fcard-1" class="bg-white rounded-xl p-2 border-2 border-slate-400 text-center opacity-70">
+              <div class="text-[10px] font-extrabold text-slate-500">PAGE 2</div>
+              <svg viewBox="0 0 100 80" class="w-full h-16">
+                <circle cx="50" cy="42" r="14" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+                <path d="M36,42 L12,42 L36,48 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+                <path d="M64,42 L88,42 L64,48 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="46" cy="38" r="2" fill="#000"/><circle cx="54" cy="38" r="2" fill="#000"/>
+                <polygon points="47,43 53,43 50,48" fill="#EA580C"/>
+              </svg>
+              <div class="text-[10px] font-bold text-slate-700">Wings Mid</div>
+            </div>
+            <div id="fcard-2" class="bg-white rounded-xl p-2 border-2 border-slate-400 text-center opacity-70">
+              <div class="text-[10px] font-extrabold text-slate-500">PAGE 3</div>
+              <svg viewBox="0 0 100 80" class="w-full h-16">
+                <circle cx="50" cy="36" r="14" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+                <path d="M36,40 Q15,65 25,44 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+                <path d="M64,40 Q85,65 75,44 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="46" cy="32" r="2" fill="#000"/><circle cx="54" cy="32" r="2" fill="#000"/>
+                <polygon points="47,37 53,37 50,42" fill="#EA580C"/>
+              </svg>
+              <div class="text-[10px] font-bold text-slate-700">Wings Down</div>
+            </div>
+            <div id="fcard-3" class="bg-white rounded-xl p-2 border-2 border-slate-400 text-center opacity-70">
+              <div class="text-[10px] font-extrabold text-slate-500">PAGE 4</div>
+              <svg viewBox="0 0 100 80" class="w-full h-16">
+                <circle cx="50" cy="40" r="14" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+                <path d="M36,40 L14,35 L36,46 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+                <path d="M64,40 L86,35 L64,46 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="46" cy="36" r="2" fill="#000"/><circle cx="54" cy="36" r="2" fill="#000"/>
+                <polygon points="47,41 53,41 50,46" fill="#EA580C"/>
+              </svg>
+              <div class="text-[10px] font-bold text-slate-700">Glide Up</div>
+            </div>
+          </div>
+
+          <!-- Live Flipbook Viewer Box -->
+          <div class="md:col-span-4 bg-white rounded-2xl border-4 border-[#2ECC71] p-3 flex flex-col items-center justify-center">
+            <div class="text-[11px] font-extrabold text-slate-600 uppercase">Live Flipbook Preview</div>
+            <svg id="flipbookLiveSvg" viewBox="0 0 100 80" class="w-32 h-24"></svg>
+            <div class="w-full mt-1">
+              <div class="flex justify-between text-[10px] font-bold text-slate-600">
+                <span>Slow</span>
+                <span>Flip Speed</span>
+                <span>Super Fast</span>
+              </div>
+              <input id="flipSpeedSlider" type="range" min="60" max="450" value="140" oninput="updateFlipSpeed(this.value)" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STATION 4: ROBLOX BOSS OBBY (3-TIER 100-POINT EXAM)        -->
+    <!-- ========================================================= -->
+    <section id="station-4" class="hidden space-y-4">
+      <!-- Tier Selection Lobby -->
+      <div id="obbyLobby" class="console-card p-4 sm:p-6">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+          <span class="px-3 py-1 rounded-full bg-[#E2231A] text-white text-xs font-extrabold uppercase tracking-wider">Quarterly Exam Simulator • 100 Points Max</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Choose Your Roblox Obby Difficulty</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Every level equals <strong>100 exact points</strong> and unlocks your official R.A.D.A.R. PNG Certificate!</p>
+          <span class="es-help">Elige tu nivel de dificultad. Cada nivel vale 100 puntos exactos y desbloquea tu certificado oficial.</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Tier 1 -->
+          <div class="bg-[#0A1724] border-2 border-[#2ECC71] rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-[#2ECC71] text-[#062814] text-xs font-extrabold">LEVEL 1</span>
+                <span class="text-xs font-bold text-[#2ECC71]">10 Qs × 10 pts</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mt-2">ROOKIE / CHECKPOINT</h3>
+              <p class="text-xs text-slate-300 mt-1">Warm up with core definitions: Spatial Planes, Symmetry, Asymmetry, and Cartoon basics.</p>
+              <span class="es-help">Calentamiento con los conceptos básicos de las páginas 34, 36 y 38 (10 preguntas × 10 pts).</span>
+            </div>
+            <button onclick="startObbyTier(1)" class="btn-rblx btn-green w-full mt-4">
+              🚀 START LEVEL 1 (100 PTS)
+            </button>
+          </div>
+
+          <!-- Tier 2 -->
+          <div class="bg-[#0A1724] border-2 border-[#00A2FF] rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-[#00A2FF] text-white text-xs font-extrabold">LEVEL 2</span>
+                <span class="text-xs font-bold text-[#00A2FF]">20 Qs × 5 pts</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mt-2">PRO / GRINDING</h3>
+              <p class="text-xs text-slate-300 mt-1">Full exam drill covering Color, Texture, Size, Overlapping, Anatomy, 4 Cartoon Steps, B-Pencil, and Flipbooks.</p>
+              <span class="es-help">Simulacro completo con todos los detalles del libro (20 preguntas × 5 pts).</span>
+            </div>
+            <button onclick="startObbyTier(2)" class="btn-rblx btn-blue w-full mt-4">
+              ⚡ START LEVEL 2 (100 PTS)
+            </button>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="bg-[#0A1724] border-2 border-[#E2231A] rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-[#E2231A] text-white text-xs font-extrabold">LEVEL 3</span>
+                <span class="text-xs font-bold text-[#E2231A]">5 Qs × 20 pts</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mt-2">MASTER / BOSS BATTLE</h3>
+              <p class="text-xs text-slate-300 mt-1">Visual scene analysis challenges with custom artwork diagrams! Worth 20 points per Boss question.</p>
+              <span class="es-help">Batalla final analizando dibujos como en la parte práctica del examen (5 preguntas × 20 pts).</span>
+            </div>
+            <button onclick="startObbyTier(3)" class="btn-rblx btn-red w-full mt-4">
+              🔥 START BOSS BATTLE (100 PTS)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Quiz Arena -->
+      <div id="obbyArena" class="hidden console-card p-4 sm:p-6">
+        <!-- Top Progress & Score Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700">
+          <div class="flex items-center gap-2">
+            <button onclick="exitToObbyLobby()" class="btn-rblx btn-slate !min-h-[40px] !py-1.5 !px-3 text-xs">
+              ← Levels
+            </button>
+            <span id="obbyTierTitle" class="text-sm font-extrabold text-[#00A2FF]">ROOKIE / CHECKPOINT</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="obbyProgressText" class="text-xs font-bold text-slate-300">Question 1 / 10</span>
+            <span id="obbyScorePill" class="px-3 py-1 rounded-xl bg-[#F1C40F] text-[#231B00] text-xs font-extrabold">Score: 0 / 100</span>
+          </div>
+        </div>
+
+        <!-- Visual Progress Track -->
+        <div class="w-full h-3 bg-[#0A1724] rounded-full overflow-hidden mt-3 border border-slate-700">
+          <div id="obbyProgressBar" class="h-full bg-gradient-to-r from-[#00A2FF] to-[#2ECC71] transition-all duration-300" style="width: 10%;"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="mt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span id="obbyPointsBadge" class="text-xs font-extrabold text-[#2ECC71] uppercase">+10 POINTS</span>
+            <button onclick="toggleQuestionHelper()" class="btn-rblx btn-yellow !min-h-[40px] !py-1.5 !px-3 text-xs">
+              💡 Understand the Question / Entender la pregunta
+            </button>
+          </div>
+
+          <!-- Optional Visual Diagram for Tier 3 Boss Questions -->
+          <div id="obbyVisualContainer" class="hidden my-3 bg-white rounded-2xl p-3 border-4 border-[#00A2FF] max-w-md mx-auto"></div>
+
+          <h3 id="obbyQuestionText" class="text-lg sm:text-2xl font-bold text-white leading-snug mt-2"></h3>
+
+          <!-- Helper Box (Simple English + Neutral Spanish, no answer spoiler) -->
+          <div id="obbyHelperBox" class="hidden mt-3 bg-[#0A1724] border-2 border-[#F1C40F] rounded-xl p-3 text-xs sm:text-sm space-y-1.5">
+            <div class="text-[#F1C40F] font-extrabold">📘 Simple English:</div>
+            <p id="helperSimpleEn" class="text-slate-200"></p>
+            <div class="text-[#00A2FF] font-extrabold pt-1">🌎 Traducción de la pregunta (Sin pistas):</div>
+            <p id="helperEs" class="text-slate-200"></p>
+            <div class="text-cyan-300 font-extrabold pt-1">🔤 Opciones traducidas:</div>
+            <ul id="helperOptionsEs" class="list-disc pl-5 text-slate-200 space-y-0.5 text-xs"></ul>
+          </div>
+
+          <!-- Answer Options Grid -->
+          <div id="obbyOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4"></div>
+
+          <!-- Immediate Feedback Banner -->
+          <div id="obbyFeedbackBox" class="hidden mt-4 rounded-2xl p-4 border-2 animate-pop">
+            <div id="obbyFeedbackTitle" class="text-base sm:text-lg font-extrabold"></div>
+            <p id="obbyFeedbackExplain" class="text-xs sm:text-sm mt-1"></p>
+            <span id="obbyFeedbackExplainEs" class="es-help !text-amber-200 mt-1"></span>
+            <button id="obbyNextBtn" onclick="nextObbyQuestion()" class="btn-rblx btn-blue mt-3">
+              Next Checkpoint →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory & Certificate Screen -->
+      <div id="obbyVictoryScreen" class="hidden console-card p-4 sm:p-6 text-center space-y-4">
+        <div class="inline-block px-4 py-1 rounded-full bg-[#2ECC71] text-[#062814] text-xs font-extrabold uppercase">
+          OBBY COMPLETED!
+        </div>
+        <h2 id="victoryRankTitle" class="text-2xl sm:text-4xl font-bold text-[#F1C40F]">MASTER CREATOR</h2>
+        <p id="victoryScoreSummary" class="text-base sm:text-lg text-white font-bold"></p>
+
+        <!-- Rendered Certificate Canvas -->
+        <div class="max-w-2xl mx-auto rounded-2xl overflow-hidden border-4 border-[#F1C40F] shadow-2xl bg-[#0C1D2D]">
+          <canvas id="certificateCanvas" width="800" height="500" class="w-full h-auto block"></canvas>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button onclick="downloadCertificatePng()" class="btn-rblx btn-green">
+            ⬇️ Download PNG Certificate
+          </button>
+          <button onclick="shareCertificatePng()" class="btn-rblx btn-blue">
+            📤 Share Certificate
+          </button>
+          <button onclick="exitToObbyLobby()" class="btn-rblx btn-yellow">
+            🔄 Play Another Level
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       1. WEB AUDIO API ARCADE SOUND ENGINE (ZERO EXTERNAL AUDIO URLS)
+    ===================================================================== */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (isMuted) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(400, now);
+          osc.frequency.exponentialRampToValueAtTime(820, now + 0.09);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'win') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.5, now + 0.24);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.42);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === 'tick') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(750, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+          osc.start(now);
+          osc.stop(now + 0.03);
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted contexts
+      }
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('muteIcon').textContent = isMuted ? '🔇' : '🔊';
+      if (!isMuted) playSound('click');
+    }
+
+    let spanishHelpEnabled = true;
+    function toggleSpanishHelp() {
+      playSound('click');
+      spanishHelpEnabled = !spanishHelpEnabled;
+      document.body.classList.toggle('hide-es', !spanishHelpEnabled);
+      const btn = document.getElementById('esToggleBtn');
+      const label = document.getElementById('esToggleLabel');
+      if (spanishHelpEnabled) {
+        btn.className = 'btn-rblx btn-green !px-3 text-xs sm:text-sm';
+        label.textContent = 'Ayuda en Español: ON';
+      } else {
+        btn.className = 'btn-rblx btn-slate !px-3 text-xs sm:text-sm';
+        label.textContent = 'Ayuda en Español: OFF';
+      }
+    }
+
+    function toggleCheatSheet(open) {
+      playSound('pop');
+      const modal = document.getElementById('cheatSheetModal');
+      if (open) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    /* =====================================================================
+       2. GLOBAL XP & STATION NAVIGATION
+    ===================================================================== */
+    let globalXp = 0;
+    function addXp(points) {
+      globalXp += points;
+      document.getElementById('globalXpDisplay').textContent = `${globalXp} XP`;
+    }
+
+    function switchStation(stationNum) {
+      playSound('click');
+      for (let i = 1; i <= 4; i++) {
+        const sec = document.getElementById(`station-${i}`);
+        const tab = document.getElementById(`tab-${i}`);
+        if (i === stationNum) {
+          sec.classList.remove('hidden');
+          tab.classList.add('tab-active');
+        } else {
+          sec.classList.add('hidden');
+          tab.classList.remove('tab-active');
+        }
+      }
+      if (stationNum === 2) resizeSymmetryCanvas();
+      if (stationNum === 3) {
+        resizeCartoonShadeCanvas();
+        renderFlipbookFrame(0);
+      }
+    }
+
+    /* =====================================================================
+       3. STATION 1: SPATIAL PLANES INTERACTIVE LAB
+    ===================================================================== */
+    const labState = {
+      brightColor: true,
+      highTexture: true,
+      deerScale: 115,
+      overlapping: true,
+      missionIndex: 0
+    };
+
+    const labMissions = [
+      {
+        prompt: "Mission 1: Make the mountains look FARTHER AWAY using By Color (Low Intensity)!",
+        promptEs: "Misión 1: ¡Haz que las montañas se vean MÁS LEJOS usando 'By Color' (baja intensidad)!",
+        check: () => !labState.brightColor
+      },
+      {
+        prompt: "Mission 2: Make the deer move to the SECOND PLANE (farther) using By Size (make it small)!",
+        promptEs: "Misión 2: ¡Mueve el venado al SEGUNDO PLANO (lejos) usando 'By Size' (hazlo pequeño)!",
+        check: () => labState.deerScale <= 75
+      },
+      {
+        prompt: "Mission 3: Put the pink balloon in the FIRST PLANE so it covers part of the orange balloon (Overlapping ON)!",
+        promptEs: "Misión 3: ¡Pon el globo rosado en el PRIMER PLANO para que tape parte del globo naranja (Overlapping ON)!",
+        check: () => labState.overlapping
+      }
+    ];
+
+    function togglePlaneColor() {
+      playSound('pop');
+      labState.brightColor = !labState.brightColor;
+      const mg = document.getElementById('mountainGroup');
+      const badge = document.getElementById('mountainBadgeText');
+      const btn = document.getElementById('btnColorToggle');
+
+      if (labState.brightColor) {
+        mg.style.opacity = '1';
+        mg.style.filter = 'saturate(1.2)';
+        badge.textContent = 'COLOR: LIVELY & BRIGHT (CLOSER)';
+        badge.setAttribute('fill', '#2ECC71');
+        btn.innerHTML = '🎨 Bright &amp; Lively (Close)';
+      } else {
+        mg.style.opacity = '0.45';
+        mg.style.filter = 'saturate(0.35) brightness(1.15)';
+        badge.textContent = 'COLOR: LOW INTENSITY (FARTHER)';
+        badge.setAttribute('fill', '#F1C40F');
+        btn.innerHTML = '🌫️ Low Intensity / Pale (Far)';
+      }
+    }
+
+    function togglePlaneTexture() {
+      playSound('pop');
+      labState.highTexture = !labState.highTexture;
+      const details = document.getElementById('highTextureDetails');
+      const badge = document.getElementById('textureBadgeText');
+      const btn = document.getElementById('btnTextureToggle');
+
+      if (labState.highTexture) {
+        details.style.opacity = '1';
+        badge.textContent = 'MORE DETAIL = CLOSER';
+        badge.setAttribute('fill', '#2ECC71');
+        btn.innerHTML = '🐝 High Detail (Close)';
+      } else {
+        details.style.opacity = '0';
+        badge.textContent = 'LESS DETAIL = FARTHER';
+        badge.setAttribute('fill', '#F1C40F');
+        btn.innerHTML = '🌼 Less Detail (Far)';
+      }
+    }
+
+    function updateDeerSize(val) {
+      labState.deerScale = Number(val);
+      const scale = labState.deerScale / 100;
+      const deer = document.getElementById('deerGroup');
+      const badge = document.getElementById('deerBadgeText');
+      const yPos = 235 - (115 - labState.deerScale) * 0.45;
+      deer.setAttribute('transform', `translate(340, ${yPos}) scale(${scale})`);
+
+      if (labState.deerScale >= 95) {
+        badge.textContent = 'BIGGEST = FIRST PLANE';
+        badge.setAttribute('fill', '#2ECC71');
+      } else {
+        badge.textContent = 'SMALLER = SECOND PLANE';
+        badge.setAttribute('fill', '#F1C40F');
+      }
+    }
+
+    function togglePlaneOverlap() {
+      playSound('pop');
+      labState.overlapping = !labState.overlapping;
+      const front = document.getElementById('balloonFront');
+      const badge = document.getElementById('overlapBadgeText');
+      const btn = document.getElementById('btnOverlapToggle');
+
+      if (labState.overlapping) {
+        front.setAttribute('transform', 'translate(0, 0)');
+        badge.textContent = 'OVERLAPPING = 1ST PLANE';
+        badge.setAttribute('fill', '#2ECC71');
+        btn.innerHTML = '🎈 Overlapping ON (1st Plane)';
+      } else {
+        front.setAttribute('transform', 'translate(62, 12)');
+        badge.textContent = 'SEPARATED (NO OVERLAP)';
+        badge.setAttribute('fill', '#F1C40F');
+        btn.innerHTML = '🎈 Separated (No Overlap)';
+      }
+    }
+
+    function checkLabMission() {
+      const current = labMissions[labState.missionIndex];
+      const fb = document.getElementById('labMissionFeedback');
+      fb.classList.remove('hidden');
+
+      if (current.check()) {
+        playSound('win');
+        addXp(25);
+        fb.className = 'mt-2 text-xs font-bold px-3 py-2 rounded-xl bg-[#2ECC71]/20 border border-[#2ECC71] text-[#2ECC71] animate-pop';
+        fb.textContent = '¡Excelente Mati! +25 XP ganados. Cargando siguiente misión...';
+        labState.missionIndex = (labState.missionIndex + 1) % labMissions.length;
+        setTimeout(() => {
+          document.getElementById('labMissionPrompt').textContent = labMissions[labState.missionIndex].prompt;
+          document.getElementById('labMissionPromptEs').textContent = labMissions[labState.missionIndex].promptEs;
+        }, 900);
+      } else {
+        playSound('error');
+        fb.className = 'mt-2 text-xs font-bold px-3 py-2 rounded-xl bg-[#E2231A]/20 border border-[#E2231A] text-red-300 animate-pop';
+        fb.textContent = '¡Todavía no! Ajusta el control indicado en la misión y vuelve a tocar Revisar.';
+      }
+    }
+
+    /* =====================================================================
+       4. STATION 2: SYMMETRY & HUMAN ANATOMY MIRROR PAD
+    ===================================================================== */
+    let symMode = true;
+    let showAnatomyGuide = true;
+    let symColor = '#0C1D2D';
+    let isDrawingSym = false;
+    let lastSymX = 0;
+    let lastSymY = 0;
+
+    const symCanvas = document.getElementById('symmetryCanvas');
+    const symCtx = symCanvas.getContext('2d');
+
+    function resizeSymmetryCanvas() {
+      const rect = symCanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      symCanvas.width = rect.width;
+      symCanvas.height = rect.height;
+      drawSymmetryBackground();
+    }
+
+    function drawSymmetryBackground() {
+      const w = symCanvas.width;
+      const h = symCanvas.height;
+      symCtx.fillStyle = '#FFFFFF';
+      symCtx.fillRect(0, 0, w, h);
+
+      // Center symmetry axis line
+      symCtx.save();
+      symCtx.strokeStyle = symMode ? '#2ECC71' : '#94A3B8';
+      symCtx.lineWidth = 2;
+      symCtx.setLineDash([8, 6]);
+      symCtx.beginPath();
+      symCtx.moveTo(w / 2, 0);
+      symCtx.lineTo(w / 2, h);
+      symCtx.stroke();
+      symCtx.restore();
+
+      // Optional Human Figure Anatomy Proportions Guide
+      if (showAnatomyGuide) {
+        symCtx.save();
+        symCtx.strokeStyle = 'rgba(0, 162, 255, 0.32)';
+        symCtx.lineWidth = 2.5;
+        const cx = w / 2;
+        // Head
+        symCtx.beginPath();
+        symCtx.arc(cx, h * 0.18, h * 0.08, 0, Math.PI * 2);
+        symCtx.stroke();
+        // Neck & Shoulders
+        symCtx.beginPath();
+        symCtx.moveTo(cx, h * 0.26);
+        symCtx.lineTo(cx, h * 0.31);
+        symCtx.moveTo(cx - h * 0.16, h * 0.31);
+        symCtx.lineTo(cx + h * 0.16, h * 0.31);
+        // Torso
+        symCtx.strokeRect(cx - h * 0.11, h * 0.31, h * 0.22, h * 0.27);
+        // Arms
+        symCtx.moveTo(cx - h * 0.16, h * 0.31);
+        symCtx.lineTo(cx - h * 0.22, h * 0.56);
+        symCtx.moveTo(cx + h * 0.16, h * 0.31);
+        symCtx.lineTo(cx + h * 0.22, h * 0.56);
+        // Legs
+        symCtx.moveTo(cx - h * 0.06, h * 0.58);
+        symCtx.lineTo(cx - h * 0.07, h * 0.88);
+        symCtx.moveTo(cx + h * 0.06, h * 0.58);
+        symCtx.lineTo(cx + h * 0.07, h * 0.88);
+        symCtx.stroke();
+        symCtx.restore();
+      }
+    }
+
+    function getCanvasCoords(canvas, evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startSymDraw(e) {
+      e.preventDefault();
+      isDrawingSym = true;
+      const pos = getCanvasCoords(symCanvas, e);
+      lastSymX = pos.x;
+      lastSymY = pos.y;
+    }
+
+    function moveSymDraw(e) {
+      if (!isDrawingSym) return;
+      e.preventDefault();
+      const pos = getCanvasCoords(symCanvas, e);
+      const w = symCanvas.width;
+
+      symCtx.strokeStyle = symColor;
+      symCtx.lineWidth = 5;
+      symCtx.lineCap = 'round';
+
+      // Primary stroke
+      symCtx.beginPath();
+      symCtx.moveTo(lastSymX, lastSymY);
+      symCtx.lineTo(pos.x, pos.y);
+      symCtx.stroke();
+
+      // Mirror stroke if Symmetry Mode is active
+      if (symMode) {
+        const mirrorLastX = w - lastSymX;
+        const mirrorCurrX = w - pos.x;
+        symCtx.beginPath();
+        symCtx.moveTo(mirrorLastX, lastSymY);
+        symCtx.lineTo(mirrorCurrX, pos.y);
+        symCtx.stroke();
+      }
+
+      lastSymX = pos.x;
+      lastSymY = pos.y;
+    }
+
+    function endSymDraw() {
+      isDrawingSym = false;
+    }
+
+    symCanvas.addEventListener('mousedown', startSymDraw);
+    symCanvas.addEventListener('mousemove', moveSymDraw);
+    window.addEventListener('mouseup', endSymDraw);
+    symCanvas.addEventListener('touchstart', startSymDraw, { passive: false });
+    symCanvas.addEventListener('touchmove', moveSymDraw, { passive: false });
+    symCanvas.addEventListener('touchend', endSymDraw);
+
+    function setSymmetryMode(isSym) {
+      playSound('click');
+      symMode = isSym;
+      document.getElementById('btnModeSymmetry').className = isSym ? 'btn-rblx btn-green text-xs sm:text-sm tab-active' : 'btn-rblx btn-slate text-xs sm:text-sm';
+      document.getElementById('btnModeAsymmetry').className = !isSym ? 'btn-rblx btn-red text-xs sm:text-sm tab-active' : 'btn-rblx btn-slate text-xs sm:text-sm';
+    }
+
+    function toggleAnatomyGuide() {
+      playSound('click');
+      showAnatomyGuide = !showAnatomyGuide;
+      document.getElementById('btnToggleAnatomyGuide').textContent = `🧍 Human Figure Guide: ${showAnatomyGuide ? 'ON' : 'OFF'}`;
+      drawSymmetryBackground();
+    }
+
+    function setSymColor(hex) {
+      playSound('pop');
+      symColor = hex;
+    }
+
+    function clearSymmetryCanvas() {
+      playSound('click');
+      drawSymmetryBackground();
+      document.getElementById('symFeedbackBanner').classList.add('hidden');
+    }
+
+    function checkCompositionBadge() {
+      playSound('win');
+      addXp(15);
+      const banner = document.getElementById('symFeedbackBanner');
+      banner.classList.remove('hidden');
+      if (symMode) {
+        banner.innerHTML = '⚖️ <span class="text-[#2ECC71]">SYMMETRY / SIMETRÍA (+15 XP):</span> Both sides match across the center axis! / ¡Ambos lados coinciden en equilibrio!';
+      } else {
+        banner.innerHTML = '⚡ <span class="text-[#F1C40F]">ASYMMETRY / ASIMETRÍA (+15 XP):</span> Left and right parts do NOT match! / ¡Las partes izquierda y derecha NO coinciden!';
+      }
+    }
+
+    /* =====================================================================
+       5. STATION 3: ANIMAL CARTOONS 4 STEPS, SHADER & FLIPBOOK
+    ===================================================================== */
+    const stepDescriptions = {
+      1: '<strong class="text-[#F1C40F]">Step 1:</strong> Take a look at the realistic drawing of the animal first.',
+      2: '<strong class="text-[#00A2FF]">Step 2:</strong> Draw the simple forms (circles, ovals, rectangles) defining the animal\'s physical features.',
+      3: '<strong class="text-[#2ECC71]">Step 3:</strong> Draw modified simple forms and <strong>exaggerate</strong> the size of some body parts (like the head & snout) for cartoon proportions!',
+      4: '<strong class="text-[#E2231A]">Step 4:</strong> Shade some areas with a B pencil, apply tonal features, and color up using your finger or Apple Pencil on the canvas!'
+    };
+    const stepDescriptionsEs = {
+      1: 'Paso 1: Primero observa el dibujo realista del animal.',
+      2: 'Paso 2: Dibuja las formas simples (círculos, óvalos, rectángulos) que definen el cuerpo del animal.',
+      3: 'Paso 3: Modifica las formas simples y exagera el tamaño de algunas partes (cabeza y hocico) para darle proporciones de caricatura.',
+      4: 'Paso 4: Sombrea algunas áreas con lápiz B, aplica tonos y colorea usando tu dedo o Apple Pencil encima de la vaca.'
+    };
+
+    function setCartoonStep(step) {
+      playSound('click');
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`cstep-${i}`);
+        btn.className = i === step ? 'btn-rblx btn-yellow text-xs !px-3 tab-active' : 'btn-rblx btn-slate text-xs !px-3';
+      }
+      document.getElementById('cartoonStepDesc').innerHTML = stepDescriptions[step];
+      document.getElementById('cartoonStepDescEs').textContent = stepDescriptionsEs[step];
+
+      const cow1 = document.getElementById('cowStep1');
+      const cow2 = document.getElementById('cowStep2');
+
+      if (step === 1) {
+        cow1.style.opacity = '1';
+        cow2.style.opacity = '0';
+        updateExaggeration(100);
+        document.getElementById('exaggerateSlider').value = 100;
+      } else if (step === 2) {
+        cow1.style.opacity = '0.25';
+        cow2.style.opacity = '1';
+      } else if (step === 3) {
+        cow1.style.opacity = '1';
+        cow2.style.opacity = '0.5';
+        updateExaggeration(155);
+        document.getElementById('exaggerateSlider').value = 155;
+      } else if (step === 4) {
+        cow1.style.opacity = '1';
+        cow2.style.opacity = '0';
+      }
+    }
+
+    function updateExaggeration(val) {
+      document.getElementById('exaggeratePct').textContent = `${val}%`;
+      const scale = Number(val) / 100;
+      const head = document.getElementById('cowHeadGroup');
+      head.setAttribute('transform', `translate(245, 118) scale(${scale})`);
+    }
+
+    // Shading Canvas for Cartoon Cow
+    const shadeCanvas = document.getElementById('cartoonShadeCanvas');
+    const shadeCtx = shadeCanvas.getContext('2d');
+    let isShading = false;
+    let shadeColor = 'rgba(30, 41, 59, 0.28)';
+    let shadeSize = 18;
+    let lastShadeX = 0;
+    let lastShadeY = 0;
+
+    function resizeCartoonShadeCanvas() {
+      const rect = shadeCanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      shadeCanvas.width = rect.width;
+      shadeCanvas.height = rect.height;
+    }
+
+    function setShadeBrush(color, size) {
+      playSound('pop');
+      shadeColor = color;
+      shadeSize = size;
+    }
+
+    function clearCartoonShade() {
+      playSound('click');
+      shadeCtx.clearRect(0, 0, shadeCanvas.width, shadeCanvas.height);
+    }
+
+    shadeCanvas.addEventListener('mousedown', (e) => {
+      isShading = true;
+      const p = getCanvasCoords(shadeCanvas, e);
+      lastShadeX = p.x;
+      lastShadeY = p.y;
+    });
+    shadeCanvas.addEventListener('mousemove', (e) => {
+      if (!isShading) return;
+      const p = getCanvasCoords(shadeCanvas, e);
+      shadeCtx.strokeStyle = shadeColor;
+      shadeCtx.lineWidth = shadeSize;
+      shadeCtx.lineCap = 'round';
+      shadeCtx.beginPath();
+      shadeCtx.moveTo(lastShadeX, lastShadeY);
+      shadeCtx.lineTo(p.x, p.y);
+      shadeCtx.stroke();
+      lastShadeX = p.x;
+      lastShadeY = p.y;
+    });
+    window.addEventListener('mouseup', () => { isShading = false; });
+
+    shadeCanvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      isShading = true;
+      const p = getCanvasCoords(shadeCanvas, e);
+      lastShadeX = p.x;
+      lastShadeY = p.y;
+    }, { passive: false });
+    shadeCanvas.addEventListener('touchmove', (e) => {
+      if (!isShading) return;
+      e.preventDefault();
+      const p = getCanvasCoords(shadeCanvas, e);
+      shadeCtx.strokeStyle = shadeColor;
+      shadeCtx.lineWidth = shadeSize;
+      shadeCtx.lineCap = 'round';
+      shadeCtx.beginPath();
+      shadeCtx.moveTo(lastShadeX, lastShadeY);
+      shadeCtx.lineTo(p.x, p.y);
+      shadeCtx.stroke();
+      lastShadeX = p.x;
+      lastShadeY = p.y;
+    }, { passive: false });
+    shadeCanvas.addEventListener('touchend', () => { isShading = false; });
+
+    // Live Flipbook Machine
+    const flipFramesSvg = [
+      `<circle cx="50" cy="45" r="14" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/><path d="M36,42 Q15,20 22,45 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/><path d="M64,42 Q85,20 78,45 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/><circle cx="46" cy="41" r="2" fill="#000"/><circle cx="54" cy="41" r="2" fill="#000"/><polygon points="47,46 53,46 50,51" fill="#EA580C"/>`,
+      `<circle cx="50" cy="42" r="14" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/><path d="M36,42 L12,42 L36,48 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/><path d="M64,42 L88,42 L64,48 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/><circle cx="46" cy="38" r="2" fill="#000"/><circle cx="54" cy="38" r="2" fill="#000"/><polygon points="47,43 53,43 50,48" fill="#EA580C"/>`,
+      `<circle cx="50" cy="36" r="14" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/><path d="M36,40 Q15,65 25,44 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/><path d="M64,40 Q85,65 75,44 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/><circle cx="46" cy="32" r="2" fill="#000"/><circle cx="54" cy="32" r="2" fill="#000"/><polygon points="47,37 53,37 50,42" fill="#EA580C"/>`,
+      `<circle cx="50" cy="40" r="14" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/><path d="M36,40 L14,35 L36,46 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/><path d="M64,40 L86,35 L64,46 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/><circle cx="46" cy="36" r="2" fill="#000"/><circle cx="54" cy="36" r="2" fill="#000"/><polygon points="47,41 53,41 50,46" fill="#EA580C"/>`
+    ];
+
+    let flipTimer = null;
+    let flipIndex = 0;
+    let flipDelay = 140;
+
+    function renderFlipbookFrame(idx) {
+      document.getElementById('flipbookLiveSvg').innerHTML = flipFramesSvg[idx];
+      for (let i = 0; i < 4; i++) {
+        const card = document.getElementById(`fcard-${i}`);
+        if (i === idx) {
+          card.classList.remove('opacity-70', 'border-slate-400', 'border-2');
+          card.classList.add('border-4', 'border-[#00A2FF]');
+        } else {
+          card.classList.add('opacity-70', 'border-slate-400', 'border-2');
+          card.classList.remove('border-4', 'border-[#00A2FF]');
+        }
+      }
+    }
+
+    function toggleFlipbook() {
+      const btn = document.getElementById('btnFlipbookToggle');
+      if (flipTimer) {
+        clearInterval(flipTimer);
+        flipTimer = null;
+        btn.innerHTML = '📖 FLIP PAGES FAST!';
+        btn.className = 'btn-rblx btn-green text-sm';
+      } else {
+        playSound('pop');
+        btn.innerHTML = '⏸️ STOP FLIPPING';
+        btn.className = 'btn-rblx btn-red text-sm';
+        flipTimer = setInterval(() => {
+          flipIndex = (flipIndex + 1) % 4;
+          renderFlipbookFrame(flipIndex);
+          playSound('tick');
+        }, flipDelay);
+      }
+    }
+
+    function updateFlipSpeed(val) {
+      // Invert slider so right = faster (lower ms)
+      flipDelay = 510 - Number(val);
+      if (flipTimer) {
+        clearInterval(flipTimer);
+        flipTimer = setInterval(() => {
+          flipIndex = (flipIndex + 1) % 4;
+          renderFlipbookFrame(flipIndex);
+          playSound('tick');
+        }, flipDelay);
+      }
+    }
+
+    /* =====================================================================
+       6. STATION 4: ROBLOX BOSS OBBY (3-TIER 100-POINT EXAM)
+    ===================================================================== */
+    const obbyBank = {
+      // TIER 1: 10 QUESTIONS x 10 PTS = 100 PTS
+      1: [
+        {
+          q: "When colors are closer to us, how do we visually perceive them?",
+          simpleEn: "How do colors look when an object is close to you?",
+          es: "Cuando los colores están más cerca de nosotros, ¿cómo los percibimos visualmente?",
+          options: ["Livelier and brighter", "With very low intensity", "Completely invisible", "Always black and white"],
+          optionsEs: ["Más vivos y brillantes", "Con muy baja intensidad", "Completamente invisibles", "Siempre en blanco y negro"],
+          correct: 0,
+          explain: "Colors closer to us feel livelier and brighter, while colors farther away have low intensity.",
+          explainEs: "Los colores más cercanos se sienten más vivos y brillantes; los lejanos tienen baja intensidad."
+        },
+        {
+          q: "In a drawing, objects with GREATER detail look...",
+          simpleEn: "If an object has lots of texture and detail, does it look close or far?",
+          es: "En un dibujo, los objetos con MAYOR detalle se ven...",
+          options: ["Closer to us", "Farther away from us", "In the background sky", "Smaller than dots"],
+          optionsEs: ["Más cerca de nosotros", "Más lejos de nosotros", "En el cielo del fondo", "Más pequeños que puntos"],
+          correct: 0,
+          explain: "By Texture: textures make objects with greater detail look closer to us.",
+          explainEs: "Por Textura: las texturas con mayor detalle hacen que los objetos se vean más cerca."
+        },
+        {
+          q: "In a landscape, the BIGGEST and closest object is on the...",
+          simpleEn: "Which spatial plane holds the biggest, closest objects?",
+          es: "En un paisaje, el objeto MÁS GRANDE y cercano está en el...",
+          options: ["First plane", "Second plane", "Third sky plane", "Asymmetrical plane"],
+          optionsEs: ["Primer plano", "Segundo plano", "Tercer plano del cielo", "Plano asimétrico"],
+          correct: 0,
+          explain: "By Size: the biggest and closest object is on the first plane.",
+          explainEs: "Por Tamaño: el objeto más grande y cercano está en el primer plano (first plane)."
+        },
+        {
+          q: "When one object in the first plane covers up part of another object behind it, this visual effect is called...",
+          simpleEn: "What is it called when a front object covers part of a back object?",
+          es: "Cuando un objeto en el primer plano cubre parte de otro objeto detrás de él, este efecto visual se llama...",
+          options: ["Overlapping", "Symmetry", "Anatomy", "Flipping"],
+          optionsEs: ["Superposición (Overlapping)", "Simetría", "Anatomía", "Volteo"],
+          correct: 0,
+          explain: "Overlapping happens when an object in the first plane covers up part of an object in the second plane.",
+          explainEs: "La superposición (Overlapping) ocurre cuando el objeto de adelante tapa parte del de atrás."
+        },
+        {
+          q: "Drawing and painting the human figure requires basic knowledge on...",
+          simpleEn: "What do you need to study to draw the human body?",
+          es: "Dibujar y pintar la figura humana requiere conocimientos básicos sobre...",
+          options: ["Human anatomy", "Animal cartoons", "Flipbook speed", "Color intensity"],
+          optionsEs: ["Anatomía humana", "Caricaturas de animales", "Velocidad de flipbook", "Intensidad del color"],
+          correct: 0,
+          explain: "Drawing and painting the human figure requires attention and basic knowledge on human anatomy.",
+          explainEs: "Dibujar y pintar la figura humana requiere mucha atención y conocimientos básicos de anatomía humana."
+        },
+        {
+          q: "What is SYMMETRY in a composition?",
+          simpleEn: "What does symmetry mean when comparing two sides of a drawing?",
+          es: "¿Qué es la SIMETRÍA en una composición?",
+          options: ["Balance between two parts of a whole", "Parts that do not match at all", "Making an animal head huge", "Flipping pages fast"],
+          optionsEs: ["Equilibrio entre dos partes de un todo", "Partes que no coinciden para nada", "Hacer enorme la cabeza de un animal", "Pasar páginas rápido"],
+          correct: 0,
+          explain: "Symmetry is the balance between two aspects or parts of a whole (for example, right matches left).",
+          explainEs: "La simetría es el equilibrio entre dos partes de un todo (por ejemplo, lado derecho e izquierdo iguales)."
+        },
+        {
+          q: "What is ASYMMETRY in a composition?",
+          simpleEn: "What happens when a composition has asymmetry?",
+          es: "¿Qué es la ASIMETRÍA en una composición?",
+          options: ["The parts do not match each other", "Both sides are identical twins", "Colors are very bright", "Objects are very small"],
+          optionsEs: ["Las partes no coinciden entre sí", "Ambos lados son gemelos idénticos", "Los colores son muy brillantes", "Los objetos son muy pequeños"],
+          correct: 0,
+          explain: "Asymmetry is the complete opposite of symmetry: the parts in a composition do not match each other.",
+          explainEs: "La asimetría es lo opuesto a la simetría: las partes en una composición no coinciden entre sí."
+        },
+        {
+          q: "What is the FIRST step when drawing an animal cartoon?",
+          simpleEn: "Before drawing simple shapes, what do you look at in Step 1?",
+          es: "¿Cuál es el PRIMER paso al dibujar una caricatura de un animal?",
+          options: ["Take a look at the realistic drawing of the animal", "Shade and color everything dark", "Flip the pages rapidly", "Erase the animal's head"],
+          optionsEs: ["Observar el dibujo realista del animal", "Sombrear y colorear todo oscuro", "Pasar las páginas rápidamente", "Borrar la cabeza del animal"],
+          correct: 0,
+          explain: "Step 1 is taking a look at the realistic drawing of the animal.",
+          explainEs: "El Paso 1 es mirar el dibujo realista del animal."
+        },
+        {
+          q: "In Step 3 of drawing an animal cartoon, why do we EXAGGERATE the size of some body parts?",
+          simpleEn: "Why do cartoon artists make the head or snout bigger?",
+          es: "En el Paso 3 de dibujar una caricatura de un animal, ¿por qué EXAGERAMOS el tamaño de algunas partes del cuerpo?",
+          options: ["To achieve cartoon-like proportions", "To make it look like a photograph", "To hide the animal in the second plane", "To create symmetry"],
+          optionsEs: ["Para lograr proporciones tipo caricatura", "Para que parezca una fotografía", "Para esconder el animal en el segundo plano", "Para crear simetría"],
+          correct: 0,
+          explain: "Exaggerating the size of some body parts helps you achieve cartoon-like proportions.",
+          explainEs: "Exagerar el tamaño de algunas partes del cuerpo permite lograr proporciones de caricatura."
+        },
+        {
+          q: "How can you animate animal cartoons using pieces of paper?",
+          simpleEn: "How do you create an effect of motion with drawings on separate papers?",
+          es: "¿Cómo puedes animar caricaturas de animales usando hojas de papel?",
+          options: ["Draw a sequence step-by-step and flip the pages quickly", "Draw only one single picture", "Paint the paper with water only", "Fold the paper into a boat"],
+          optionsEs: ["Dibujar una secuencia paso a paso y pasar las páginas rápido", "Hacer un solo dibujo", "Pintar el papel solo con agua", "Doblar el papel como un barco"],
+          correct: 0,
+          explain: "Drawing a sequence of actions step-by-step on different pieces of paper and flipping them quickly creates an effect of motion.",
+          explainEs: "Dibujar una secuencia paso a paso en hojas distintas y pasarlas rápido crea un efecto de movimiento."
+        }
+      ],
+
+      // TIER 2: 20 QUESTIONS x 5 PTS = 100 PTS
+      2: [
+        {
+          q: "As colors are FARTHER away from us, how do we perceive them?",
+          simpleEn: "Do distant colors look bright or low intensity?",
+          es: "A medida que los colores están MÁS LEJOS de nosotros, ¿cómo los percibimos?",
+          options: ["With low intensity", "Livelier and brighter", "With heavy texture", "Larger in size"],
+          optionsEs: ["Con baja intensidad", "Más vivos y brillantes", "Con textura pesada", "Más grandes de tamaño"],
+          correct: 0,
+          explain: "Farther colors are perceived with low intensity.",
+          explainEs: "Los colores más lejanos se perciben con baja intensidad (low intensity)."
+        },
+        {
+          q: "Why do colors help us perceive spatial planes?",
+          simpleEn: "What sense do colors give out in a composition?",
+          es: "¿Por qué los colores nos ayudan a percibir planos espaciales?",
+          options: ["They give out a sense of remoteness and closeness", "They create symmetry", "They exaggerate proportions", "They animate flipbooks"],
+          optionsEs: ["Dan sensación de lejanía y cercanía", "Crean simetría", "Exageran proporciones", "Animan flipbooks"],
+          correct: 0,
+          explain: "Colors give out a sense of remoteness (far) and closeness (near).",
+          explainEs: "Los colores transmiten sensación de lejanía (remoteness) y cercanía (closeness)."
+        },
+        {
+          q: "Objects with LESS detail look...",
+          simpleEn: "If an object has very little detail, where does it seem to be?",
+          es: "Los objetos con MENOS detalle se ven...",
+          options: ["Farther away from us", "Closer to us", "In the first plane", "Overlapping the front"],
+          optionsEs: ["Más lejos de nosotros", "Más cerca de nosotros", "En el primer plano", "Superpuestos al frente"],
+          correct: 0,
+          explain: "By Texture: objects with less detail look farther away from us.",
+          explainEs: "Por Textura: los objetos con menos detalle se ven más lejos de nosotros."
+        },
+        {
+          q: "In the textbook example with the little deer, where are the SMALLER and farther deer located?",
+          simpleEn: "Which spatial plane has the smaller, farther deer?",
+          es: "En el ejemplo del libro con los venados, ¿dónde están ubicados los venados MÁS PEQUEÑOS y lejanos?",
+          options: ["On the second plane", "On the first plane", "Outside the composition", "In the symmetry axis"],
+          optionsEs: ["En el segundo plano", "En el primer plano", "Fuera de la composición", "En el eje de simetría"],
+          correct: 0,
+          explain: "The biggest and closest deer is on the first plane; the smaller and farther ones are on the second plane.",
+          explainEs: "El venado más grande está en el primer plano; los más pequeños y lejanos están en el segundo plano."
+        },
+        {
+          q: "In the balloons example, the balloons in the FIRST plane...",
+          simpleEn: "What do the first-plane balloons do to the second-plane balloons?",
+          es: "En el ejemplo de los globos, los globos en el PRIMER plano...",
+          options: ["Cover up part of the balloons in the second plane", "Are smaller than the back balloons", "Have less detail than the sky", "Are completely transparent"],
+          optionsEs: ["Cubren parte de los globos en el segundo plano", "Son más pequeños que los de atrás", "Tienen menos detalle que el cielo", "Son completamente transparentes"],
+          correct: 0,
+          explain: "Overlapping occurs when the balloons in the first plane cover up part of the balloons in the second plane.",
+          explainEs: "La superposición ocurre cuando los globos del primer plano tapan parte de los del segundo plano."
+        },
+        {
+          q: "Which of these is NOT one of the 4 methods to perceive spatial planes on Page 34?",
+          simpleEn: "Find the word that is NOT one of the 4 spatial plane methods.",
+          es: "¿Cuál de estas NO es uno de los 4 métodos para percibir planos espaciales en la página 34?",
+          options: ["By Flipbook", "By Color", "By Texture", "By Overlapping"],
+          optionsEs: ["Por Flipbook", "Por Color", "Por Textura", "Por Superposición"],
+          correct: 0,
+          explain: "The 4 methods are By Color, By Texture, By Size, and By Overlapping.",
+          explainEs: "Los 4 métodos son Por Color, Por Textura, Por Tamaño y Por Superposición."
+        },
+        {
+          q: "Drawing and painting the human figure requires a lot of...",
+          simpleEn: "Besides human anatomy, what does drawing the human figure require?",
+          es: "Dibujar y pintar la figura humana requiere mucha...",
+          options: ["Attention", "Exaggeration", "Low intensity", "Flipping"],
+          optionsEs: ["Atención", "Exageración", "Baja intensidad", "Volteo"],
+          correct: 0,
+          explain: "Drawing and painting the human figure requires a lot of attention and basic knowledge on human anatomy.",
+          explainEs: "Dibujar y pintar la figura humana requiere mucha atención (attention) y conocimientos básicos de anatomía."
+        },
+        {
+          q: "An example of SYMMETRY is the balance between...",
+          simpleEn: "Which two sides balance each other in symmetry?",
+          es: "Un ejemplo de SIMETRÍA es el equilibrio entre...",
+          options: ["A figure on the right and another one on the left", "A huge head and tiny legs", "Bright colors and pale colors", "Step 1 and Step 4"],
+          optionsEs: ["Una figura a la derecha y otra a la izquierda", "Una cabeza enorme y patas diminutas", "Colores brillantes y colores pálidos", "Paso 1 y Paso 4"],
+          correct: 0,
+          explain: "Symmetry is the balance between two parts of a whole, such as a figure on the right and one on the left.",
+          explainEs: "Un ejemplo de simetría es el equilibrio entre una figura a la derecha y otra a la izquierda."
+        },
+        {
+          q: "Who created the famous artwork 'Drawing Hands' (1948) shown in Unit 10?",
+          simpleEn: "Look at the artist name under the Drawing Hands picture on page 36.",
+          es: "¿Quién creó la famosa obra 'Drawing Hands' (1948) que aparece en la Unidad 10?",
+          options: ["Maurits Cornelis Escher", "Pablo Picasso", "Leonardo da Vinci", "Walt Disney"],
+          optionsEs: ["Maurits Cornelis Escher", "Pablo Picasso", "Leonardo da Vinci", "Walt Disney"],
+          correct: 0,
+          explain: "Maurits Cornelis Escher created 'Drawing Hands' in 1948.",
+          explainEs: "Maurits Cornelis Escher creó la obra 'Drawing Hands' en 1948."
+        },
+        {
+          q: "If the left side of a painting has a giant tree and the right side has only tiny birds, the composition shows...",
+          simpleEn: "Left and right do NOT match each other. What is this called?",
+          es: "Si el lado izquierdo de una pintura tiene un árbol gigante y el derecho solo pajaritos, la composición muestra...",
+          options: ["Asymmetry", "Symmetry", "Overlapping", "Texture"],
+          optionsEs: ["Asimetría", "Simetría", "Superposición", "Textura"],
+          correct: 0,
+          explain: "When parts in a composition do not match each other, it is asymmetry.",
+          explainEs: "Cuando las partes de una composición no coinciden entre sí, es asimetría."
+        },
+        {
+          q: "Which pencils does the textbook recommend for drawing and coloring an animal cartoon?",
+          simpleEn: "Which two types of pencils are mentioned on page 38?",
+          es: "¿Qué lápices recomienda el libro para dibujar y colorear una caricatura de animal?",
+          options: ["A B pencil and colored pencils", "Only a red pen", "Watercolor markers only", "Chalk and charcoal"],
+          optionsEs: ["Un lápiz B y lápices de colores", "Solo una pluma roja", "Solo marcadores de acuarela", "Tiza y carbón"],
+          correct: 0,
+          explain: "Page 38 states: 'with a B pencil and colored pencils'.",
+          explainEs: "La página 38 indica usar un lápiz B (B pencil) y lápices de colores (colored pencils)."
+        },
+        {
+          q: "What is STEP 2 in drawing an animal cartoon?",
+          simpleEn: "After looking at the realistic drawing (Step 1), what do you draw in Step 2?",
+          es: "¿Cuál es el PASO 2 al dibujar una caricatura de un animal?",
+          options: ["Draw the simple forms defining the animal's physical features", "Shade some areas and color up", "Flip the pages rapidly", "Exaggerate the snout"],
+          optionsEs: ["Dibujar las formas simples que definen los rasgos del animal", "Sombrear algunas áreas y colorear", "Pasar las páginas rápidamente", "Exagerar el hocico"],
+          correct: 0,
+          explain: "Step 2: Draw the simple forms defining the animal's physical features.",
+          explainEs: "Paso 2: Dibujar las formas simples que definen las características físicas del animal."
+        },
+        {
+          q: "What is STEP 3 in drawing an animal cartoon?",
+          simpleEn: "What do you do to the simple forms in Step 3?",
+          es: "¿Cuál es el PASO 3 al dibujar una caricatura de un animal?",
+          options: ["Draw modified simple forms and exaggerate body part sizes", "Look at the realistic photo", "Apply colored pencils", "Erase all simple forms"],
+          optionsEs: ["Dibujar formas simples modificadas y exagerar el tamaño de partes del cuerpo", "Mirar la foto realista", "Aplicar lápices de colores", "Borrar todas las formas simples"],
+          correct: 0,
+          explain: "Step 3: Draw modified simple forms and exaggerate the size of some body parts.",
+          explainEs: "Paso 3: Dibujar formas simples modificadas y exagerar el tamaño de algunas partes del cuerpo."
+        },
+        {
+          q: "What is STEP 4 in drawing an animal cartoon?",
+          simpleEn: "What is the final step to finish the animal cartoon?",
+          es: "¿Cuál es el PASO 4 al dibujar una caricatura de un animal?",
+          options: ["Shade some areas, apply tonal features and color up", "Draw realistic anatomy", "Measure symmetry", "Cut the paper into strips"],
+          optionsEs: ["Sombrear algunas áreas, aplicar tonos y colorear", "Dibujar anatomía realista", "Medir la simetría", "Cortar el papel en tiras"],
+          correct: 0,
+          explain: "Step 4: Shade some areas, apply some tonal features and color up.",
+          explainEs: "Paso 4: Sombrear algunas áreas, aplicar rasgos tonales y colorear."
+        },
+        {
+          q: "Adding dark and light tones with a pencil on one side of a drawing is called...",
+          simpleEn: "What is the art technique of adding dark/light pencil tones?",
+          es: "Agregar tonos oscuros y claros con lápiz en un lado de un dibujo se llama...",
+          options: ["Shading", "Overlapping", "Symmetry", "Remoteness"],
+          optionsEs: ["Sombreado (Shading)", "Superposición", "Simetría", "Lejanía"],
+          correct: 0,
+          explain: "Shading adds tonal features and depth to a drawing.",
+          explainEs: "Sombrear (shading) agrega tonos y profundidad a un dibujo."
+        },
+        {
+          q: "In a flipbook animation, where do you draw the sequence of actions?",
+          simpleEn: "Do you draw all actions on one page or different pieces of paper?",
+          es: "En una animación tipo flipbook, ¿dónde dibujas la secuencia de acciones?",
+          options: ["On different pieces of paper", "All on top of the exact same spot", "On the back of a ruler", "On a single balloon"],
+          optionsEs: ["En diferentes hojas de papel", "Todo encima del mismo lugar", "En la parte de atrás de una regla", "En un solo globo"],
+          correct: 0,
+          explain: "You draw a sequence of actions step-by-step on different pieces of paper.",
+          explainEs: "Dibujas una secuencia de acciones paso a paso en diferentes hojas de papel."
+        },
+        {
+          q: "What happens when you flip the pages of your action sequence QUICKLY?",
+          simpleEn: "What visual effect do you achieve when flipping the pages fast?",
+          es: "¿Qué sucede cuando pasas las páginas de tu secuencia de acciones RÁPIDAMENTE?",
+          options: ["You achieve an effect of motion", "The colors lose intensity", "The drawing becomes symmetrical", "The paper turns realistic"],
+          optionsEs: ["Logras un efecto de movimiento", "Los colores pierden intensidad", "El dibujo se vuelve simétrico", "El papel se vuelve realista"],
+          correct: 0,
+          explain: "Flipping the pages quickly creates an effect of motion.",
+          explainEs: "Pasar las páginas rápidamente crea un efecto de movimiento (effect of motion)."
+        },
+        {
+          q: "Which spatial plane method explains why distant mountains look pale blue-gray?",
+          simpleEn: "Why do faraway mountains look pale instead of bright?",
+          es: "¿Qué método de planos espaciales explica por qué las montañas lejanas se ven azul-gris pálido?",
+          options: ["By Color (low intensity)", "By Overlapping", "By Symmetry", "By Exaggeration"],
+          optionsEs: ["Por Color (baja intensidad)", "Por Superposición", "Por Simetría", "Por Exageración"],
+          correct: 0,
+          explain: "By Color: colors farther away are perceived with low intensity.",
+          explainEs: "Por Color: los colores más lejanos se perciben con baja intensidad."
+        },
+        {
+          q: "If you draw a huge sunflower with every seed clearly visible in front of a blurry field, which method are you using?",
+          simpleEn: "Showing every tiny seed in detail makes it look close. Which method is that?",
+          es: "Si dibujas un girasol enorme con cada semilla claramente visible delante de un campo borroso, ¿qué método usas?",
+          options: ["By Texture (greater detail)", "By Asymmetry", "By Flipbook", "By Low Intensity"],
+          optionsEs: ["Por Textura (mayor detalle)", "Por Asimetría", "Por Flipbook", "Por Baja Intensidad"],
+          correct: 0,
+          explain: "By Texture: greater detail makes objects look closer to us.",
+          explainEs: "Por Textura: mayor detalle hace que los objetos se vean más cerca."
+        },
+        {
+          q: "Put the 4 Animal Cartoon steps in the exact right order:",
+          simpleEn: "Choose the list that goes from Step 1 to Step 4.",
+          es: "Pon los 4 pasos de la caricatura de animal en el orden exacto:",
+          options: [
+            "1. Realistic → 2. Simple forms → 3. Exaggerate → 4. Shade & color",
+            "1. Shade & color → 2. Exaggerate → 3. Simple forms → 4. Realistic",
+            "1. Simple forms → 2. Realistic → 3. Shade → 4. Exaggerate",
+            "1. Exaggerate → 2. Shade → 3. Realistic → 4. Simple forms"
+          ],
+          optionsEs: [
+            "1. Realista → 2. Formas simples → 3. Exagerar → 4. Sombrear y colorear",
+            "1. Sombrear y colorear → 2. Exagerar → 3. Formas simples → 4. Realista",
+            "1. Formas simples → 2. Realista → 3. Sombrear → 4. Exagerar",
+            "1. Exagerar → 2. Sombrear → 3. Realista → 4. Formas simples"
+          ],
+          correct: 0,
+          explain: "The 4 steps are: 1. Realistic drawing, 2. Simple forms, 3. Exaggerate proportions, 4. Shade and color up.",
+          explainEs: "Los 4 pasos son: 1. Dibujo realista, 2. Formas simples, 3. Exagerar proporciones, 4. Sombrear y colorear."
+        }
+      ],
+
+      // TIER 3: 5 ANALYTICAL VISUAL SCENARIO QUESTIONS x 20 PTS = 100 PTS
+      3: [
+        {
+          q: "BOSS CHALLENGE 1: Look at the visual scene above. The RED circle is covering part of the BLUE square. Which spatial plane is the RED circle in, and which method proves it?",
+          simpleEn: "Look at the red circle on top of the blue square. Which plane is it in and why?",
+          es: "DESAFÍO JEFE 1: Mira la escena visual arriba. El círculo ROJO cubre parte del cuadrado AZUL. ¿En qué plano espacial está el círculo ROJO y qué método lo demuestra?",
+          visualSvg: `<svg viewBox="0 0 300 130" class="w-full h-28"><rect x="115" y="25" width="75" height="75" fill="#00A2FF" stroke="#0C1D2D" stroke-width="3"/><circle cx="115" cy="70" r="38" fill="#E2231A" stroke="#0C1D2D" stroke-width="3"/><text x="150" y="122" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="12" fill="#0C1D2D">Red circle covers part of Blue square</text></svg>`,
+          options: [
+            "First plane — By Overlapping",
+            "Second plane — By Low Intensity Color",
+            "Second plane — By Less Texture",
+            "Asymmetrical plane — By Anatomy"
+          ],
+          optionsEs: [
+            "Primer plano — Por Superposición (Overlapping)",
+            "Segundo plano — Por Color de Baja Intensidad",
+            "Segundo plano — Por Menor Textura",
+            "Plano asimétrico — Por Anatomía"
+          ],
+          correct: 0,
+          explain: "Because the red circle covers part of the blue square, it is in the FIRST PLANE by Overlapping!",
+          explainEs: "Como el círculo rojo cubre parte del cuadrado azul, está en el PRIMER PLANO por Superposición (Overlapping)."
+        },
+        {
+          q: "BOSS CHALLENGE 2: Compare Mountain A (bright, vivid blue) and Mountain B (pale, low-intensity gray). Which mountain looks CLOSER to us?",
+          simpleEn: "Which mountain looks closer according to the 'By Color' rule?",
+          es: "DESAFÍO JEFE 2: Compara la Montaña A (azul brillante y vivo) y la Montaña B (gris pálido de baja intensidad). ¿Qué montaña se ve MÁS CERCA de nosotros?",
+          visualSvg: `<svg viewBox="0 0 300 130" class="w-full h-28"><polygon points="120,110 205,20 290,110" fill="#CBD5E1"/><text x="225" y="95" font-family="Fredoka,sans-serif" font-size="13" font-weight="700" fill="#334155">B (Pale)</text><polygon points="20,110 105,25 190,110" fill="#0077CC"/><text x="95" y="95" font-family="Fredoka,sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">A (Bright)</text></svg>`,
+          options: [
+            "Mountain A, because livelier and brighter colors feel closer",
+            "Mountain B, because pale colors are in the first plane",
+            "Both look the exact same distance",
+            "Mountain B, because it has less detail"
+          ],
+          optionsEs: [
+            "La Montaña A, porque los colores más vivos y brillantes se sienten más cerca",
+            "La Montaña B, porque los colores pálidos están en el primer plano",
+            "Ambas se ven exactamente a la misma distancia",
+            "La Montaña B, porque tiene menos detalle"
+          ],
+          correct: 0,
+          explain: "By Color: as colors are closer to us, we visually feel that they are livelier and brighter (Mountain A).",
+          explainEs: "Por Color: los colores más vivos y brillantes (Montaña A) se perciben más cerca de nosotros."
+        },
+        {
+          q: "BOSS CHALLENGE 3: Look at the composition below. The left side has a big star and a triangle, while the right side has only one small circle. Why is this composition ASYMMETRICAL?",
+          simpleEn: "Look at the left and right sides of the dashed line. Why is it asymmetry?",
+          es: "DESAFÍO JEFE 3: Mira la composición abajo. El lado izquierdo tiene una estrella grande y un triángulo, mientras que el derecho solo tiene un círculo pequeño. ¿Por qué es ASIMÉTRICA?",
+          visualSvg: `<svg viewBox="0 0 300 120" class="w-full h-28"><line x1="150" y1="10" x2="150" y2="110" stroke="#0C1D2D" stroke-width="2" stroke-dasharray="5 5"/><polygon points="60,25 70,50 95,50 75,65 82,90 60,75 38,90 45,65 25,50 50,50" fill="#F1C40F" stroke="#0C1D2D" stroke-width="2"/><polygon points="115,30 135,75 95,75" fill="#2ECC71" stroke="#0C1D2D" stroke-width="2"/><circle cx="225" cy="60" r="14" fill="#E2231A" stroke="#0C1D2D" stroke-width="2"/></svg>`,
+          options: [
+            "Because the parts on the left and right do NOT match each other",
+            "Because both sides are perfectly balanced",
+            "Because the yellow star is overlapping",
+            "Because it uses simple cartoon forms"
+          ],
+          optionsEs: [
+            "Porque las partes de la izquierda y la derecha NO coinciden entre sí",
+            "Porque ambos lados están perfectamente equilibrados",
+            "Porque la estrella amarilla está superpuesta",
+            "Porque usa formas simples de caricatura"
+          ],
+          correct: 0,
+          explain: "Asymmetry means the parts in a composition do NOT match each other.",
+          explainEs: "Asimetría significa que las partes en una composición NO coinciden entre sí."
+        },
+        {
+          q: "BOSS CHALLENGE 4: Mati drew a realistic dog (Step 1) and broke it down into circles and ovals (Step 2). What must Mati do NEXT in Step 3 before shading and coloring?",
+          simpleEn: "Mati finished Step 2 (simple forms). What is Step 3?",
+          es: "DESAFÍO JEFE 4: Mati dibujó un perro realista (Paso 1) y lo dividió en círculos y óvalos (Paso 2). ¿Qué debe hacer Mati A CONTINUACIÓN en el Paso 3 antes de sombrear y colorear?",
+          visualSvg: `<svg viewBox="0 0 300 110" class="w-full h-24"><rect x="15" y="20" width="75" height="70" rx="10" fill="#E2E8F0"/><text x="52" y="52" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="11" font-weight="700" fill="#0C1D2D">1. Realistic</text><text x="102" y="58" font-family="Fredoka,sans-serif" font-size="16" font-weight="700" fill="#00A2FF">→</text><rect x="115" y="20" width="75" height="70" rx="10" fill="#E2E8F0"/><text x="152" y="52" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="11" font-weight="700" fill="#0C1D2D">2. Simple Forms</text><text x="202" y="58" font-family="Fredoka,sans-serif" font-size="16" font-weight="700" fill="#00A2FF">→</text><rect x="215" y="20" width="75" height="70" rx="10" fill="#FEF08A" stroke="#EAB308" stroke-width="2"/><text x="252" y="55" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="13" font-weight="700" fill="#854D0E">3. ???</text></svg>`,
+          options: [
+            "Modify the simple forms and exaggerate body part sizes for cartoon proportions",
+            "Flip the paper rapidly to make it bark",
+            "Make the dog tiny so it enters the second plane",
+            "Erase the head and draw human anatomy"
+          ],
+          optionsEs: [
+            "Modificar las formas simples y exagerar el tamaño de partes del cuerpo para proporciones de caricatura",
+            "Pasar el papel rápido para que ladre",
+            "Hacer el perro diminuto para que entre al segundo plano",
+            "Borrar la cabeza y dibujar anatomía humana"
+          ],
+          correct: 0,
+          explain: "Step 3 is modifying the simple forms and exaggerating body part sizes to achieve cartoon-like proportions!",
+          explainEs: "El Paso 3 es modificar las formas simples y exagerar el tamaño de algunas partes para lograr proporciones de caricatura."
+        },
+        {
+          q: "BOSS CHALLENGE 5: Look at the 3 bird drawings on separate cards below. Why did the artist draw the wings in a slightly different position on each card?",
+          simpleEn: "Why are the wings slightly different on each separate card?",
+          es: "DESAFÍO JEFE 5: Mira los 3 dibujos del pájaro en tarjetas separadas abajo. ¿Por qué el artista dibujó las alas en una posición ligeramente diferente en cada tarjeta?",
+          visualSvg: `<svg viewBox="0 0 300 110" class="w-full h-24"><rect x="20" y="15" width="75" height="80" rx="8" fill="#F8FAFC" stroke="#0C1D2D" stroke-width="2"/><path d="M35,50 Q57,25 80,50" stroke="#E2231A" stroke-width="4" fill="none"/><text x="57" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#0C1D2D">Card 1</text><rect x="112" y="15" width="75" height="80" rx="8" fill="#F8FAFC" stroke="#0C1D2D" stroke-width="2"/><line x1="125" y1="55" x2="175" y2="55" stroke="#E2231A" stroke-width="4"/><text x="150" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#0C1D2D">Card 2</text><rect x="205" y="15" width="75" height="80" rx="8" fill="#F8FAFC" stroke="#0C1D2D" stroke-width="2"/><path d="M220,55 Q242,80 265,55" stroke="#E2231A" stroke-width="4" fill="none"/><text x="242" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#0C1D2D">Card 3</text></svg>`,
+          options: [
+            "So flipping the pages quickly creates an effect of motion (animation)",
+            "To show low intensity colors in the background",
+            "To demonstrate human figure symmetry",
+            "To make the bird look farther away by texture"
+          ],
+          optionsEs: [
+            "Para que al pasar las páginas rápidamente se cree un efecto de movimiento (animación)",
+            "Para mostrar colores de baja intensidad en el fondo",
+            "Para demostrar simetría de la figura humana",
+            "Para hacer que el pájaro se vea más lejos por textura"
+          ],
+          correct: 0,
+          explain: "Drawing a sequence of actions step-by-step on different pieces of paper and flipping them quickly achieves an effect of motion!",
+          explainEs: "Dibujar una secuencia paso a paso en hojas distintas y pasarlas rápido logra un efecto de movimiento."
+        }
+      ]
+    };
+
+    const tierMeta = {
+      1: { name: "ROOKIE / CHECKPOINT", ptsPerQ: 10 },
+      2: { name: "PRO / GRINDING", ptsPerQ: 5 },
+      3: { name: "MASTER / BOSS BATTLE", ptsPerQ: 20 }
+    };
+
+    let activeTier = 1;
+    let activeQuestions = [];
+    let currentQIdx = 0;
+    let currentObbyScore = 0;
+    let answeredCurrent = false;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startObbyTier(tier) {
+      playSound('pop');
+      activeTier = tier;
+      currentQIdx = 0;
+      currentObbyScore = 0;
+      answeredCurrent = false;
+
+      // Shuffle questions and shuffle options per question safely
+      activeQuestions = shuffleArray(obbyBank[tier]).map((qObj) => {
+        const indexedOpts = qObj.options.map((text, idx) => ({
+          text,
+          textEs: qObj.optionsEs ? qObj.optionsEs[idx] : '',
+          isCorrect: idx === qObj.correct
+        }));
+        const shuffledOpts = shuffleArray(indexedOpts);
+        return {
+          ...qObj,
+          shuffledOptions: shuffledOpts
+        };
+      });
+
+      document.getElementById('obbyLobby').classList.add('hidden');
+      document.getElementById('obbyVictoryScreen').classList.add('hidden');
+      document.getElementById('obbyArena').classList.remove('hidden');
+
+      document.getElementById('obbyTierTitle').textContent = tierMeta[tier].name;
+      renderObbyQuestion();
+    }
+
+    function exitToObbyLobby() {
+      playSound('click');
+      document.getElementById('obbyArena').classList.add('hidden');
+      document.getElementById('obbyVictoryScreen').classList.add('hidden');
+      document.getElementById('obbyLobby').classList.remove('hidden');
+    }
+
+    function toggleQuestionHelper() {
+      playSound('click');
+      document.getElementById('obbyHelperBox').classList.toggle('hidden');
+    }
+
+    function renderObbyQuestion() {
+      answeredCurrent = false;
+      const total = activeQuestions.length;
+      const pts = tierMeta[activeTier].ptsPerQ;
+      const qData = activeQuestions[currentQIdx];
+
+      document.getElementById('obbyProgressText').textContent = `Question ${currentQIdx + 1} / ${total}`;
+      document.getElementById('obbyScorePill').textContent = `Score: ${currentObbyScore} / 100`;
+      document.getElementById('obbyProgressBar').style.width = `${((currentQIdx + 1) / total) * 100}%`;
+      document.getElementById('obbyPointsBadge').textContent = `+${pts} POINTS`;
+
+      // Visual diagram for Boss Battle
+      const visBox = document.getElementById('obbyVisualContainer');
+      if (qData.visualSvg) {
+        visBox.innerHTML = qData.visualSvg;
+        visBox.classList.remove('hidden');
+      } else {
+        visBox.classList.add('hidden');
+        visBox.innerHTML = '';
+      }
+
+      document.getElementById('obbyQuestionText').textContent = qData.q;
+      document.getElementById('helperSimpleEn').textContent = qData.simpleEn;
+      document.getElementById('helperEs').textContent = qData.es;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const helperOptsList = document.getElementById('helperOptionsEs');
+      helperOptsList.innerHTML = '';
+      qData.shuffledOptions.forEach((opt, idx) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${letters[idx]}:</strong> ${opt.textEs}`;
+        helperOptsList.appendChild(li);
+      });
+
+      document.getElementById('obbyHelperBox').classList.add('hidden');
+      document.getElementById('obbyFeedbackBox').classList.add('hidden');
+
+      const grid = document.getElementById('obbyOptionsGrid');
+      grid.innerHTML = '';
+
+      qData.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-rblx btn-slate !justify-start text-left !py-3 !px-4 text-xs sm:text-sm w-full';
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-[#00A2FF] text-white font-extrabold flex items-center justify-center shrink-0">${letters[idx]}</span> <span>${opt.text}</span>`;
+        btn.onclick = () => selectObbyAnswer(idx, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectObbyAnswer(selectedIdx, clickedBtn) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const qData = activeQuestions[currentQIdx];
+      const pts = tierMeta[activeTier].ptsPerQ;
+      const isRight = qData.shuffledOptions[selectedIdx].isCorrect;
+      const allBtns = document.getElementById('obbyOptionsGrid').querySelectorAll('button');
+
+      allBtns.forEach((b, idx) => {
+        b.disabled = true;
+        if (qData.shuffledOptions[idx].isCorrect) {
+          b.className = 'btn-rblx btn-green !justify-start text-left !py-3 !px-4 text-xs sm:text-sm w-full';
+        } else if (idx === selectedIdx && !isRight) {
+          b.className = 'btn-rblx btn-red !justify-start text-left !py-3 !px-4 text-xs sm:text-sm w-full';
+        }
+      });
+
+      const fbBox = document.getElementById('obbyFeedbackBox');
+      const fbTitle = document.getElementById('obbyFeedbackTitle');
+      const fbExplain = document.getElementById('obbyFeedbackExplain');
+      const fbExplainEs = document.getElementById('obbyFeedbackExplainEs');
+
+      fbBox.classList.remove('hidden');
+
+      if (isRight) {
+        playSound('win');
+        currentObbyScore += pts;
+        addXp(pts);
+        document.getElementById('obbyScorePill').textContent = `Score: ${currentObbyScore} / 100`;
+        fbBox.className = 'mt-4 rounded-2xl p-4 border-2 border-[#2ECC71] bg-[#2ECC71]/15 text-white animate-pop';
+        fbTitle.innerHTML = `✅ CHECKPOINT CLEARED! (+${pts} pts)`;
+      } else {
+        playSound('error');
+        fbBox.className = 'mt-4 rounded-2xl p-4 border-2 border-[#E2231A] bg-[#E2231A]/15 text-white animate-pop';
+        fbTitle.innerHTML = `❌ OOF! WATCH OUT FOR THAT LAVA BLOCK!`;
+      }
+
+      fbExplain.textContent = qData.explain;
+      fbExplainEs.textContent = qData.explainEs || '';
+      const nextBtn = document.getElementById('obbyNextBtn');
+      nextBtn.textContent = currentQIdx + 1 < activeQuestions.length ? 'Next Checkpoint →' : '🏆 Claim Victory Certificate!';
+    }
+
+    function nextObbyQuestion() {
+      playSound('click');
+      if (currentQIdx + 1 < activeQuestions.length) {
+        currentQIdx++;
+        renderObbyQuestion();
+      } else {
+        showVictoryCertificate();
+      }
+    }
+
+    /* =====================================================================
+       7. VICTORY & 800x500 PNG CERTIFICATE GENERATOR
+    ===================================================================== */
+    function showVictoryCertificate() {
+      playSound('win');
+      document.getElementById('obbyArena').classList.add('hidden');
+      document.getElementById('obbyVictoryScreen').classList.remove('hidden');
+
+      let rank = 'NOOB BUILDER';
+      if (currentObbyScore >= 90) rank = 'MASTER CREATOR';
+      else if (currentObbyScore >= 70) rank = 'PRO ARTIST';
+
+      document.getElementById('victoryRankTitle').textContent = `🏆 ${rank}`;
+      document.getElementById('victoryScoreSummary').textContent = `Final Score: ${currentObbyScore} / 100 Points • ${tierMeta[activeTier].name}`;
+
+      renderCertificateCanvas(rank);
+    }
+
+    function renderCertificateCanvas(rank) {
+      const canvas = document.getElementById('certificateCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // Dark Console Background
+      ctx.fillStyle = '#0C1D2D';
+      ctx.fillRect(0, 0, 800, 500);
+
+      // Roblox Stud Grid Pattern
+      ctx.fillStyle = 'rgba(0, 162, 255, 0.12)';
+      for (let x = 20; x < 790; x += 32) {
+        for (let y = 20; y < 490; y += 32) {
+          ctx.beginPath();
+          ctx.arc(x, y, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Outer Gold & Blue Frame
+      ctx.strokeStyle = '#F1C40F';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(18, 18, 764, 464);
+
+      ctx.strokeStyle = '#00A2FF';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(30, 30, 740, 440);
+
+      // Header Banner
+      ctx.fillStyle = '#B71C1C';
+      ctx.fillRect(50, 48, 700, 54);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 24px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('R.A.D.A.R. | OFFICIAL ARTISTIC EXPRESSIONS CERTIFICATE', 400, 83);
+
+      // Student Details
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.fillText('AWARDED TO ROBLOX ARTIST:', 460, 140);
+
+      ctx.fillStyle = '#F1C40F';
+      ctx.font = 'bold 34px Fredoka, sans-serif';
+      ctx.fillText('Osvaldo Matias Obregon', 460, 182);
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '600 18px Inter, sans-serif';
+      ctx.fillText('3º Euclides • Colegio Internacional Saint George', 460, 215);
+
+      ctx.fillStyle = '#00A2FF';
+      ctx.font = 'bold 20px Fredoka, sans-serif';
+      ctx.fillText(`Level: ${tierMeta[activeTier].name}`, 460, 255);
+
+      // Score Badge Box
+      ctx.fillStyle = '#132A40';
+      ctx.fillRect(260, 278, 400, 95);
+      ctx.strokeStyle = '#2ECC71';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(260, 278, 400, 95);
+
+      ctx.fillStyle = '#2ECC71';
+      ctx.font = 'bold 36px Fredoka, sans-serif';
+      ctx.fillText(`SCORE: ${currentObbyScore} / 100 PTS`, 460, 322);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 20px Fredoka, sans-serif';
+      ctx.fillText(`RANK UNLOCKED: ${rank}`, 460, 355);
+
+      // Date & Footer
+      const todayStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 15px Inter, sans-serif';
+      ctx.fillText(`Date: ${todayStr}  •  Unit 3: Spatial Planes, Human Figure & Animal Cartoons`, 400, 425);
+
+      // Draw R.A.D.A.R. Pixel-Art Avatar SVG onto Canvas
+      const svgEl = document.getElementById('radarAvatarSvg');
+      const svgData = new XMLSerializer().serializeToString(svgEl);
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = function () {
+        ctx.drawImage(img, 65, 145, 165, 165);
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    }
+
+    function downloadCertificatePng() {
+      playSound('pop');
+      const canvas = document.getElementById('certificateCanvas');
+      const link = document.createElement('a');
+      link.download = `RADAR_Artistic_Mati_${currentObbyScore}pts.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    async function shareCertificatePng() {
+      playSound('pop');
+      const canvas = document.getElementById('certificateCanvas');
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'RADAR_Artistic_Certificate.png', { type: 'image/png' });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              title: 'R.A.D.A.R. Artistic Expressions Certificate',
+              text: `Mati scored ${currentObbyScore}/100 in Artistic Expressions (${tierMeta[activeTier].name})!`,
+              files: [file]
+            });
+          } catch (err) {
+            downloadCertificatePng();
+          }
+        } else {
+          downloadCertificatePng();
+        }
+      });
+    }
+
+    // Initialize canvases on load
+    window.addEventListener('load', () => {
+      resizeSymmetryCanvas();
+      resizeCartoonShadeCanvas();
+      renderFlipbookFrame(0);
+    });
+    window.addEventListener('resize', () => {
+      resizeSymmetryCanvas();
+      resizeCartoonShadeCanvas();
+    });
+  </script>
+</body>
+</html>

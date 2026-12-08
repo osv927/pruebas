@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R.A.D.A.R. Holiday Study Hub & Roblox Challenge — Culture & Values</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rbx-navy: #0C1D2D;
+      --rbx-slate: #162E44;
+      --rbx-cyan: #00A2FF;
+      --rbx-cyan-dark: #0077BD;
+      --rbx-red: #E2231A;
+      --rbx-red-dark: #9E140E;
+      --rbx-green: #2ECC71;
+      --rbx-green-dark: #1E9E53;
+      --rbx-gold: #F1C40F;
+      --rbx-gold-dark: #B7950B;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--rbx-navy);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(0, 162, 255, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(226, 35, 26, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(46, 204, 113, 0.12) 0%, transparent 50%),
+        linear-gradient(180deg, #091522 0%, #0C1D2D 50%, #10263B 100%);
+      color: #F8FAFC;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-game {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Roblox Tactile 3D Buttons */
+    .rbx-btn {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+      border-bottom-width: 5px;
+      border-style: solid;
+      user-select: none;
+    }
+    .rbx-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    .rbx-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      border-bottom-width: 1px;
+      margin-bottom: 4px;
+    }
+    .rbx-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .rbx-btn-cyan {
+      background: linear-gradient(180deg, #19B5FF 0%, #00A2FF 100%);
+      border-color: var(--rbx-cyan-dark);
+      color: #FFFFFF;
+    }
+    .rbx-btn-green {
+      background: linear-gradient(180deg, #3EE082 0%, #2ECC71 100%);
+      border-color: var(--rbx-green-dark);
+      color: #072915;
+    }
+    .rbx-btn-red {
+      background: linear-gradient(180deg, #F53B32 0%, #E2231A 100%);
+      border-color: var(--rbx-red-dark);
+      color: #FFFFFF;
+    }
+    .rbx-btn-gold {
+      background: linear-gradient(180deg, #F7D338 0%, #F1C40F 100%);
+      border-color: var(--rbx-gold-dark);
+      color: #2C2100;
+    }
+    .rbx-btn-dark {
+      background: linear-gradient(180deg, #21405C 0%, #162E44 100%);
+      border-color: #091522;
+      color: #E2E8F0;
+    }
+
+    /* Roblox Stud Card */
+    .rbx-card {
+      background: #13283C;
+      border: 2px solid #264869;
+      border-bottom: 6px solid #091522;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .rbx-white-card {
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 2px solid #CBD5E1;
+      border-bottom: 6px solid #94A3B8;
+      border-radius: 18px;
+    }
+
+    /* Twinkling Christmas Lights Banner */
+    .xmas-wire {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 24px,
+        #1E3A2F 24px,
+        #1E3A2F 28px
+      );
+      height: 24px;
+      overflow: hidden;
+    }
+    .bulb {
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      margin-top: 4px;
+      animation: twinkle 1.6s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #E2231A; box-shadow: 0 0 10px #E2231A; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #2ECC71; box-shadow: 0 0 10px #2ECC71; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #F1C40F; box-shadow: 0 0 10px #F1C40F; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #00A2FF; box-shadow: 0 0 10px #00A2FF; animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Snow Canvas Layer */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .app-layer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Smooth Fade-In */
+    .pop-in {
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-900">
+
+  <!-- Background Falling Pixel Snowflakes -->
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- Top Christmas Lights String -->
+  <div class="xmas-wire app-layer" aria-hidden="true" id="xmasLights"></div>
+
+  <!-- Top Navigation / Roblox HUD Bar -->
+  <header class="app-layer max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-2">
+    <div class="rbx-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand + Student Badge -->
+      <div class="flex items-center gap-3">
+        <div class="bg-red-600 border-2 border-yellow-300 rounded-xl px-2.5 py-1.5 shadow-md flex items-center gap-1.5">
+          <span class="text-xl">🎄</span>
+          <span class="font-game font-bold text-white text-sm sm:text-base tracking-wide">R.A.D.A.R.</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-game text-base sm:text-xl font-bold text-white leading-tight">
+              Culture &amp; Values: Holiday Hub
+            </h1>
+            <span class="text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full">
+              3º Euclides • Saint George
+            </span>
+          </div>
+          <p class="text-xs text-cyan-200 font-bold">
+            Player: <span class="text-yellow-300">Osvaldo Matías Obregón</span> 🎅
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="switchMainView('lobby')" id="navLobbyBtn" class="rbx-btn rbx-btn-dark px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+          <span>🏠</span><span>Lobby</span>
+        </button>
+        <button onclick="switchMainView('guide')" id="navGuideBtn" class="rbx-btn rbx-btn-cyan px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+          <span>📖</span><span>Study Guide</span>
+        </button>
+        <button onclick="switchMainView('quizSelect')" id="navQuizBtn" class="rbx-btn rbx-btn-green px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+          <span>🎮</span><span>Roblox Test</span>
+        </button>
+        <button onclick="toggleSnow()" id="snowToggleBtn" title="Toggle Snow" class="rbx-btn rbx-btn-dark px-2.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+          ❄️
+        </button>
+        <button onclick="toggleSound()" id="soundToggleBtn" title="Toggle Sound" class="rbx-btn rbx-btn-dark px-2.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="app-layer max-w-6xl mx-auto px-3 sm:px-6 py-4 pb-16">
+
+    <!-- =========================================================
+         VIEW 1: LOBBY (WELCOME & MISSION SELECT)
+         ========================================================= -->
+    <section id="viewLobby" class="pop-in space-y-6">
+      <div class="rbx-card p-5 sm:p-8 relative overflow-hidden">
+        <!-- Decorative Corner Ribbons -->
+        <div class="absolute -right-8 -top-8 w-32 h-32 bg-red-600/20 rounded-full blur-xl pointer-events-none"></div>
+        <div class="absolute -left-8 -bottom-8 w-32 h-32 bg-cyan-500/20 rounded-full blur-xl pointer-events-none"></div>
+
+        <div class="flex flex-col md:flex-row items-center gap-6">
+          <!-- Official R.A.D.A.R. Pixel Avatar -->
+          <div class="relative flex-shrink-0">
+            <div class="absolute -top-4 -left-3 text-3xl transform -rotate-12 select-none">🎅</div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="110" height="110" style="image-rendering: pixelated; shape-rendering: crispEdges;" class="rounded-2xl shadow-xl">
+              <rect width="100" height="100" rx="8" fill="#0C1D2D" stroke="#00A2FF" stroke-width="3"/>
+              <path d="M30 18 h40 v4 h2 v4 h2 v6 h-4 v-2 h-2 v-2 h-4 v-2 h-24 v2 h-6 v-4 h4 v-2 z" fill="#111111"/>
+              <path d="M32 20 h36 v2 h-4 v2 h-24 v-2 h-8 z" fill="#222222"/>
+              <rect x="28" y="28" width="44" height="26" fill="#E29A6A"/>
+              <rect x="25" y="34" width="4" height="8" fill="#D08453"/>
+              <rect x="71" y="34" width="4" height="8" fill="#D08453"/>
+              <path d="M35 33 h9 v2 h-9 z M56 33 h9 v2 h-9 z" fill="#111111"/>
+              <rect x="36" y="39" width="4" height="4" fill="#111111"/>
+              <rect x="37" y="39" width="1.5" height="1.5" fill="#FFFFFF"/>
+              <rect x="58" y="39" width="4" height="4" fill="#111111"/>
+              <rect x="59" y="39" width="1.5" height="1.5" fill="#FFFFFF"/>
+              <path d="M48 45 h4 v2 h-4 z" fill="#C37243"/>
+              <path d="M42 49 h2 v1 h12 v-1 h2 v2 h-2 v1 h-12 v-1 h-2 z" fill="#6E2C1E"/>
+              <rect x="30" y="36" width="16" height="11" rx="2" fill="none" stroke="#0E141A" stroke-width="2.5"/>
+              <path d="M46 41 h8" stroke="#0E141A" stroke-width="2.5"/>
+              <rect x="54" y="36" width="16" height="11" rx="2" fill="none" stroke="#0E141A" stroke-width="2.5"/>
+              <path d="M20 54 h60 v14 h-4 v24 h-52 v-24 h-4 z" fill="#B71C1C"/>
+              <path d="M16 64 h4 v26 h-4 z M80 64 h4 v26 h-4 z" fill="#8E1414"/>
+              <path d="M28 54 h5 v10 h-5 z M67 54 h5 v10 h-5 z" fill="#D32F2F"/>
+              <path d="M41 54 h18 v20 l-9 7 l-9 -7 z" fill="#FFFFFF"/>
+              <path d="M38 54 l6 12 l-2 2 l-6 -10 z M62 54 l-6 12 l2 2 l6 -10 z" fill="#E5E5E5"/>
+              <path d="M47 57 h6 v6 l-3 3 l-3 -3 z" fill="#6D1B2B"/>
+              <path d="M46 63 h8 v21 l-4 6 l-4 -6 z" fill="#581220"/>
+            </svg>
+            <div class="mt-2 text-center">
+              <span class="bg-yellow-400 text-slate-900 text-xs font-black px-2.5 py-0.5 rounded-full shadow">
+                COACH R.A.D.A.R.
+              </span>
+            </div>
+          </div>
+
+          <!-- Welcome Message -->
+          <div class="flex-1 text-center md:text-left space-y-3">
+            <div class="inline-flex items-center gap-2 bg-red-600/30 border border-red-400/50 text-red-200 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
+              <span>🎁</span><span>Christmas Holiday Edition • Culture &amp; Values</span>
+            </div>
+            <h2 class="font-game text-2xl sm:text-4xl font-bold text-white">
+              Welcome back, <span class="text-cyan-400">Mati</span>! Ready to master your exam?
+            </h2>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed font-semibold">
+              First, explore the <span class="text-yellow-300 font-extrabold">Interactive Comprehension Guide</span> (with Spanish logic helpers so you understand <em>why</em>, not just memorize!). Then enter the <span class="text-emerald-400 font-extrabold">3-Level Roblox Christmas Challenge</span> (40 total questions • 100 pts per level).
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
+              <button onclick="switchMainView('guide')" class="rbx-btn rbx-btn-cyan px-5 py-3 rounded-2xl font-game text-base sm:text-lg font-bold flex items-center gap-2 shadow-lg">
+                <span>📖</span><span>1. Open Study Guide (4 Worlds)</span>
+              </button>
+              <button onclick="switchMainView('quizSelect')" class="rbx-btn rbx-btn-green px-5 py-3 rounded-2xl font-game text-base sm:text-lg font-bold flex items-center gap-2 shadow-lg">
+                <span>🏆</span><span>2. Start Roblox Quiz (3 Levels)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Dashboard Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rbx-card p-4 flex items-center justify-between border-l-8 border-l-cyan-400">
+          <div>
+            <p class="text-xs uppercase font-extrabold text-cyan-300">Level 1 • Rookie</p>
+            <p class="font-game text-xl font-bold text-white">10 Questions × 10 pts</p>
+            <p class="text-xs text-slate-300 font-bold mt-1" id="lobbyScoreL1">Best Score: Not played yet</p>
+          </div>
+          <span class="text-3xl">❄️</span>
+        </div>
+        <div class="rbx-card p-4 flex items-center justify-between border-l-8 border-l-yellow-400">
+          <div>
+            <p class="text-xs uppercase font-extrabold text-yellow-300">Level 2 • Pro Builder</p>
+            <p class="font-game text-xl font-bold text-white">25 Questions × 4 pts</p>
+            <p class="text-xs text-slate-300 font-bold mt-1" id="lobbyScoreL2">Best Score: Not played yet</p>
+          </div>
+          <span class="text-3xl">⭐</span>
+        </div>
+        <div class="rbx-card p-4 flex items-center justify-between border-l-8 border-l-red-500">
+          <div>
+            <p class="text-xs uppercase font-extrabold text-red-300">Level 3 • Boss Battle</p>
+            <p class="font-game text-xl font-bold text-white">5 Boss Cases × 20 pts</p>
+            <p class="text-xs text-slate-300 font-bold mt-1" id="lobbyScoreL3">Best Score: Not played yet</p>
+          </div>
+          <span class="text-3xl">🎅</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: INTERACTIVE STUDY GUIDE ("4 MISSION WORLDS")
+         ========================================================= -->
+    <section id="viewGuide" class="hidden pop-in space-y-5">
+      <div class="rbx-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-yellow-300">🧠 Understand, Don't Just Memorize!</span>
+          <h2 class="font-game text-2xl sm:text-3xl font-bold text-white">Interactive Holiday Study Guide</h2>
+          <p class="text-xs sm:text-sm text-slate-300 font-semibold">
+            Tap <span class="text-cyan-300 font-bold">"💡 Ver lógica en Español"</span> on any card to unlock the meaning behind the English phrase!
+          </p>
+        </div>
+        <button onclick="switchMainView('quizSelect')" class="rbx-btn rbx-btn-green px-4 py-2.5 rounded-xl font-game text-sm sm:text-base font-bold self-start sm:self-auto">
+          Ready for Test! 🎮
+        </button>
+      </div>
+
+      <!-- World Selector Tabs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <button onclick="selectWorld(1)" id="worldTab1" class="rbx-btn rbx-btn-cyan p-3 rounded-2xl text-left">
+          <div class="text-xl">🍽️</div>
+          <div class="font-game font-bold text-sm sm:text-base">World 1: Table Manners</div>
+          <div class="text-xs opacity-90 font-bold">Buenos modales</div>
+        </button>
+        <button onclick="selectWorld(2)" id="worldTab2" class="rbx-btn rbx-btn-dark p-3 rounded-2xl text-left">
+          <div class="text-xl">🙋‍♂️</div>
+          <div class="font-game font-bold text-sm sm:text-base">World 2: Greetings &amp; Turns</div>
+          <div class="text-xs opacity-90 font-bold">Saludos y turnos</div>
+        </button>
+        <button onclick="selectWorld(3)" id="worldTab3" class="rbx-btn rbx-btn-dark p-3 rounded-2xl text-left">
+          <div class="text-xl">🤝</div>
+          <div class="font-game font-bold text-sm sm:text-base">World 3: Leaders &amp; Teamwork</div>
+          <div class="text-xs opacity-90 font-bold">Líderes tradicionales</div>
+        </button>
+        <button onclick="selectWorld(4)" id="worldTab4" class="rbx-btn rbx-btn-dark p-3 rounded-2xl text-left">
+          <div class="text-xl">🇵🇦</div>
+          <div class="font-game font-bold text-sm sm:text-base">World 4: November Dates</div>
+          <div class="text-xs opacity-90 font-bold">Nov 3, 4, 5, 10 &amp; 28</div>
+        </button>
+      </div>
+
+      <!-- Dynamic World Content Container -->
+      <div id="worldContent" class="space-y-4"></div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: QUIZ LEVEL SELECTOR
+         ========================================================= -->
+    <section id="viewQuizSelect" class="hidden pop-in space-y-5">
+      <div class="rbx-card p-5 text-center space-y-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider bg-red-600 text-white px-3 py-1 rounded-full">
+          🎄 Roblox Holiday Challenge Arena
+        </span>
+        <h2 class="font-game text-2xl sm:text-3xl font-bold text-white">Choose Your Challenge Level</h2>
+        <p class="text-sm text-slate-300 font-semibold max-w-2xl mx-auto">
+          Each level equals <span class="text-yellow-300 font-extrabold">100 Points</span>. Every question includes the <span class="text-cyan-300 font-bold">🌐 Understand the Question / Entender la pregunta</span> helper button!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Level 1 -->
+        <div class="rbx-card p-6 flex flex-col justify-between border-t-8 border-t-cyan-400">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 px-3 py-1 rounded-full text-xs font-extrabold">
+                LEVEL 1 • ROOKIE
+              </span>
+              <span class="text-3xl">❄️</span>
+            </div>
+            <h3 class="font-game text-2xl font-bold text-white">Winter Checkpoint</h3>
+            <p class="text-sm text-slate-300 font-semibold">
+              Core definitions, polite magic words, healthy eating habits, and main November dates.
+            </p>
+            <div class="bg-slate-900/60 rounded-xl p-3 text-xs font-bold space-y-1 text-cyan-200">
+              <div>• 10 Questions × 10 Points = 100 Pts</div>
+              <div>• Warm-up speed &amp; clear options</div>
+            </div>
+          </div>
+          <button onclick="startQuiz(1)" class="rbx-btn rbx-btn-cyan w-full mt-5 py-3 rounded-xl font-game text-lg font-bold">
+            Play Level 1 🚀
+          </button>
+        </div>
+
+        <!-- Level 2 -->
+        <div class="rbx-card p-6 flex flex-col justify-between border-t-8 border-t-yellow-400">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="bg-yellow-500/20 text-yellow-300 border border-yellow-400/40 px-3 py-1 rounded-full text-xs font-extrabold">
+                LEVEL 2 • PRO BUILDER
+              </span>
+              <span class="text-3xl">⭐</span>
+            </div>
+            <h3 class="font-game text-2xl font-bold text-white">North Pole Grinding</h3>
+            <p class="text-sm text-slate-300 font-semibold">
+              Extensive 25-question drill covering all 5 November dates (3, 4, 5, 10, 28), key spelling (<em>3rd, Anthem, cooperation</em>), and Separation vs. Independence.
+            </p>
+            <div class="bg-slate-900/60 rounded-xl p-3 text-xs font-bold space-y-1 text-yellow-200">
+              <div>• 25 Questions × 4 Points = 100 Pts</div>
+              <div>• Full exam shield &amp; spelling armor</div>
+            </div>
+          </div>
+          <button onclick="startQuiz(2)" class="rbx-btn rbx-btn-gold w-full mt-5 py-3 rounded-xl font-game text-lg font-bold">
+            Play Level 2 ⚡
+          </button>
+        </div>
+
+        <!-- Level 3 -->
+        <div class="rbx-card p-6 flex flex-col justify-between border-t-8 border-t-red-500">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="bg-red-500/20 text-red-300 border border-red-400/40 px-3 py-1 rounded-full text-xs font-extrabold">
+                LEVEL 3 • BOSS BATTLE
+              </span>
+              <span class="text-3xl">🎅</span>
+            </div>
+            <h3 class="font-game text-2xl font-bold text-white">Santa's Master Trial</h3>
+            <p class="text-sm text-slate-300 font-semibold">
+              5 deep real-world and historical cases: Colón on Nov 5, community leader problem-solving, and patriotic etiquette.
+            </p>
+            <div class="bg-slate-900/60 rounded-xl p-3 text-xs font-bold space-y-1 text-red-200">
+              <div>• 5 Boss Cases × 20 Points = 100 Pts</div>
+              <div>• High-stakes reasoning challenge</div>
+            </div>
+          </div>
+          <button onclick="startQuiz(3)" class="rbx-btn rbx-btn-red w-full mt-5 py-3 rounded-xl font-game text-lg font-bold">
+            Fight Boss Level 🔥
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: ACTIVE QUIZ ENGINE
+         ========================================================= -->
+    <section id="viewQuizActive" class="hidden pop-in max-w-3xl mx-auto space-y-4">
+      <!-- Top Quiz HUD -->
+      <div class="rbx-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="quizLevelBadge" class="bg-cyan-500 text-slate-950 font-black text-xs px-3 py-1 rounded-full uppercase">
+              LEVEL 1
+            </span>
+            <span id="quizCounterText" class="font-game font-bold text-white text-base sm:text-lg">
+              Question 1 of 10
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="quizStreakBadge" class="hidden bg-orange-500/20 border border-orange-400 text-orange-300 text-xs font-extrabold px-2.5 py-1 rounded-full">
+              🔥 Streak: 0
+            </span>
+            <div class="bg-slate-900 border border-yellow-400/50 px-3 py-1 rounded-xl font-game font-bold text-yellow-300 text-sm sm:text-base">
+              Score: <span id="quizScoreText">0</span> / 100
+            </div>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full h-3.5 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+          <div id="quizProgressBar" class="h-full bg-gradient-to-r from-red-500 via-yellow-400 to-emerald-400 transition-all duration-300" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="rbx-white-card p-5 sm:p-7 space-y-5 shadow-2xl">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="questionTopicTag" class="text-xs font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-300 px-3 py-1 rounded-full">
+            Topic
+          </span>
+          <!-- Mandatory Bilingual Scaffolding Button -->
+          <button onclick="toggleBilingualHelper()" id="bilingualBtn" class="rbx-btn rbx-btn-cyan px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow">
+            <span>🌐</span><span>Understand the Question / Entender la pregunta</span>
+          </button>
+        </div>
+
+        <!-- Bilingual Helper Drawer (Hidden by default, NO hints) -->
+        <div id="bilingualDrawer" class="hidden bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 space-y-2.5 text-slate-800 pop-in">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase text-sky-700 tracking-wide">
+              🧭 Comprehension Aid (No Hints — Just Clear Meaning)
+            </span>
+            <button onclick="toggleBilingualHelper()" class="text-xs font-bold text-slate-500 hover:text-slate-800">✕ Close</button>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-sky-200">
+            <p class="text-xs font-extrabold text-sky-700 uppercase">Simple English Breakdown:</p>
+            <p id="helperSimpleEn" class="text-sm font-bold text-slate-800 mt-0.5"></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-sky-200">
+            <p class="text-xs font-extrabold text-emerald-700 uppercase">Traducción al Español:</p>
+            <p id="helperSpanish" class="text-sm font-bold text-slate-800 mt-0.5"></p>
+          </div>
+        </div>
+
+        <!-- Question Text -->
+        <h3 id="questionPrompt" class="font-game text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+          Loading question...
+        </h3>
+
+        <!-- Options Grid -->
+        <div id="optionsContainer" class="space-y-3"></div>
+
+        <!-- Immediate Feedback Box -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 border-2 space-y-2 pop-in">
+          <div class="flex items-center gap-2">
+            <span id="feedbackIcon" class="text-2xl">✅</span>
+            <h4 id="feedbackTitle" class="font-game text-lg font-bold">Awesome!</h4>
+          </div>
+          <p id="feedbackExplainEn" class="text-sm font-bold"></p>
+          <p id="feedbackExplainEs" class="text-xs font-extrabold opacity-90"></p>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="pt-2 flex items-center justify-between">
+          <button onclick="switchMainView('quizSelect')" class="text-xs sm:text-sm font-extrabold text-slate-500 hover:text-slate-800 underline">
+            ← Exit Level
+          </button>
+          <button onclick="nextQuestion()" id="nextQuestionBtn" class="hidden rbx-btn rbx-btn-green px-6 py-3 rounded-xl font-game text-base sm:text-lg font-bold">
+            Next Question ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: CERTIFICATE & SHARE MODULE
+         ========================================================= -->
+    <section id="viewCertificate" class="hidden pop-in max-w-4xl mx-auto space-y-5">
+      <div class="rbx-card p-6 text-center space-y-3">
+        <div class="text-4xl">🎉🎄🏆</div>
+        <h2 class="font-game text-2xl sm:text-4xl font-bold text-white" id="certCongratsTitle">
+          Level Complete, Mati!
+        </h2>
+        <div class="flex flex-wrap justify-center gap-3 pt-1">
+          <span class="bg-yellow-400 text-slate-950 font-black px-4 py-1.5 rounded-full text-sm sm:text-base" id="certScoreBadge">
+            Score: 100 / 100
+          </span>
+          <span class="bg-cyan-500 text-slate-950 font-black px-4 py-1.5 rounded-full text-sm sm:text-base" id="certAccuracyBadge">
+            Accuracy: 100%
+          </span>
+          <span class="bg-emerald-500 text-slate-950 font-black px-4 py-1.5 rounded-full text-sm sm:text-base" id="certRankBadge">
+            🎄 Santa's Grand Master
+          </span>
+        </div>
+      </div>
+
+      <!-- Canvas Certificate Preview -->
+      <div class="rbx-card p-3 sm:p-5 flex flex-col items-center space-y-4">
+        <div class="w-full overflow-x-auto flex justify-center">
+          <canvas id="certificateCanvas" width="800" height="500" class="max-w-full h-auto rounded-xl border-4 border-yellow-400 shadow-2xl"></canvas>
+        </div>
+
+        <!-- Download & Share Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 w-full">
+          <button onclick="downloadCertificate()" class="rbx-btn rbx-btn-gold px-5 py-3 rounded-xl font-game text-base font-bold flex items-center gap-2">
+            <span>⬇️</span><span>Download PNG Certificate</span>
+          </button>
+          <button onclick="shareCertificateResult()" class="rbx-btn rbx-btn-cyan px-5 py-3 rounded-xl font-game text-base font-bold flex items-center gap-2">
+            <span>📤</span><span>Share Result</span>
+          </button>
+          <button onclick="switchMainView('quizSelect')" class="rbx-btn rbx-btn-green px-5 py-3 rounded-xl font-game text-base font-bold flex items-center gap-2">
+            <span>🔄</span><span>Play Another Level</span>
+          </button>
+        </div>
+        <p id="shareStatusMsg" class="hidden text-xs font-extrabold text-emerald-300 bg-emerald-950/80 border border-emerald-500/40 px-4 py-2 rounded-full"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. AUDIO ENGINE (PROCEDURAL ROBLOX & HOLIDAY CHIMES VIA WEB AUDIO API)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.06);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'correct') {
+          // Festive Holiday Bell Arpeggio (C5 - E5 - G5 - C6)
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+            gain.gain.setValueAtTime(0.16, now + idx * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.065 + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.065);
+            osc.stop(now + idx * 0.065 + 0.28);
+          });
+        } else if (type === 'wrong') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(145, now + 0.24);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'victory') {
+          const melody = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          melody.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+            gain.gain.setValueAtTime(0.18, now + idx * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.1);
+            osc.stop(now + idx * 0.1 + 0.35);
+          });
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSound('click');
+    }
+
+    // =========================================================================
+    // 2. HOLIDAY SNOWFLAKES & CHRISTMAS LIGHTS
+    // =========================================================================
+    let snowEnabled = true;
+    const snowCanvas = document.getElementById('snowCanvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    let snowflakes = [];
+
+    function initLights() {
+      const wire = document.getElementById('xmasLights');
+      const count = Math.floor(window.innerWidth / 34);
+      wire.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const bulb = document.createElement('div');
+        bulb.className = 'bulb';
+        wire.appendChild(bulb);
+      }
+    }
+
+    function resizeSnowCanvas() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function createSnowflakes() {
+      const count = Math.min(75, Math.floor(window.innerWidth / 16));
+      snowflakes = [];
+      for (let i = 0; i < count; i++) {
+        snowflakes.push({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          size: Math.floor(Math.random() * 4) + 3, // Pixel square blocks
+          speedY: Math.random() * 1.1 + 0.4,
+          speedX: (Math.random() - 0.5) * 0.5,
+          opacity: Math.random() * 0.55 + 0.25
+        });
+      }
+    }
+
+    function animateSnow() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (snowEnabled) {
+        snowflakes.forEach(flake => {
+          flake.y += flake.speedY;
+          flake.x += flake.speedX;
+          if (flake.y > snowCanvas.height) {
+            flake.y = -10;
+            flake.x = Math.random() * snowCanvas.width;
+          }
+          if (flake.x > snowCanvas.width) flake.x = 0;
+          if (flake.x < 0) flake.x = snowCanvas.width;
+
+          snowCtx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+          snowCtx.fillRect(Math.round(flake.x), Math.round(flake.y), flake.size, flake.size);
+        });
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    function toggleSnow() {
+      playSound('click');
+      snowEnabled = !snowEnabled;
+      document.getElementById('snowToggleBtn').textContent = snowEnabled ? '❄️' : '🚫❄️';
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE STUDY GUIDE DATA (4 WORLDS + NOVEMBER TIMELINE)
+    // =========================================================================
+    const studyWorlds = {
+      1: {
+        title: "World 1: Table Manners (Buenos Modales en la Mesa)",
+        subtitle: "Learn why good hygiene and table etiquette keep everyone healthy and respected.",
+        cards: [
+          {
+            icon: "🧼",
+            badge: "Before Eating",
+            enQuestion: "What should you do before eating?",
+            enAnswer: "Wash my hands with soap and water.",
+            keySpelling: "WASH (not 'clean')",
+            esLogic: "No decimos solo 'clean', decimos WASH (lavar con agua y jabón) porque el jabón elimina los gérmenes antes de tocar los alimentos."
+          },
+          {
+            icon: "😋",
+            badge: "Chewing Properly",
+            enQuestion: "How do you chew food properly?",
+            enAnswer: "Chew food slowly with my mouth closed.",
+            keySpelling: "CLOSED (c-l-o-s-e-d)",
+            esLogic: "Masticar despacio (slowly) y con la boca cerrada (mouth closed) evita que nos atragantemos y demuestra respeto hacia quienes comen con nosotros. ¡Ojo con la ortografía: se escribe CLOSED, sin 'u'!"
+          },
+          {
+            icon: "🧻",
+            badge: "Napkin Etiquette",
+            enQuestion: "How do we use a napkin at the table?",
+            enAnswer: "Place a napkin on my lap and wipe my mouth gently.",
+            keySpelling: "NAPKIN / WIPE THE MOUTH",
+            esLogic: "La servilleta (napkin) se coloca en el regazo y sirve para limpiarse la boca suavemente (wipe the mouth), nunca usando la ropa ni los dedos."
+          },
+          {
+            icon: "✨",
+            badge: "Polite Table Words",
+            enQuestion: "Mention two polite table words:",
+            enAnswer: "Please and Thank you (also Excuse me).",
+            keySpelling: "PLEASE & THANK YOU",
+            esLogic: "Son palabras de cortesía: decimos 'Please' (por favor) al pedir que nos pasen algo y 'Thank you' (gracias) cuando nos sirven. ('Good food' no es una palabra de cortesía)."
+          }
+        ]
+      },
+      2: {
+        title: "World 2: Polite Greetings & Taking Turns (Saludos y Turnos)",
+        subtitle: "How we treat teachers and classmates creates a peaceful classroom.",
+        cards: [
+          {
+            icon: "👩‍🏫",
+            badge: "Greeting Teachers",
+            enQuestion: "How do we greet teachers politely?",
+            enAnswer: '"Good morning, teacher. How are you?"',
+            keySpelling: "POLITE GREETING",
+            esLogic: "Saludar con amabilidad ('Good morning / Good afternoon, teacher') y preguntar cómo está demuestra respeto, educación y buena actitud al iniciar el día."
+          },
+          {
+            icon: "🙋‍♂️",
+            badge: "Taking Turns",
+            enQuestion: "Mention one way to take turns:",
+            enAnswer: "Wait patiently in line and raise my hand before speaking.",
+            keySpelling: "WAIT IN LINE / RAISE MY HAND",
+            esLogic: "Tomar turnos significa respetar el espacio y la voz de los demás: esperar con paciencia en la fila (wait patiently in line) y levantar la mano (raise my hand) antes de hablar."
+          }
+        ]
+      },
+      3: {
+        title: "World 3: Traditional Leaders & Teamwork (Líderes Tradicionales)",
+        subtitle: "How traditional community leaders welcome people and solve problems together.",
+        cards: [
+          {
+            icon: "🤝",
+            badge: "Leader's Greeting",
+            enQuestion: "How does a traditional leader greet people?",
+            enAnswer: "With respect, a warm welcome, and a handshake.",
+            keySpelling: "WARM WELCOME & HANDSHAKE",
+            esLogic: "Un líder tradicional (como un cacique o líder comunitario) recibe a las personas con respeto, una bienvenida cálida (warm welcome) y un apretón de manos (handshake)."
+          },
+          {
+            icon: "💬",
+            badge: "What a Leader Says",
+            enQuestion: "What might a traditional leader say to visitors?",
+            enAnswer: '"Welcome to our community. How can I help you?"',
+            keySpelling: "WELCOME & HELP",
+            esLogic: "El rol del líder es servir y cuidar a su comunidad, por eso ofrece bienvenida y pregunta cómo puede ayudar."
+          },
+          {
+            icon: "🧩",
+            badge: "Working Together",
+            enQuestion: "How do leaders work together?",
+            enAnswer: "They work with cooperation, respect, and teamwork.",
+            keySpelling: "COOPERATION (double 'o')",
+            esLogic: "COOPERATION (cooperación, escrita con doble 'o': c-o-o-p-e-r-a-t-i-o-n) significa unir fuerzas, escucharse con respeto y trabajar en equipo para resolver problemas."
+          }
+        ]
+      },
+      4: {
+        title: "World 4: Panama's Patriotic Month — All 5 November Dates",
+        subtitle: "Master the difference between Separation (1903, Colombia) and Independence (1821, Spain)!",
+        isPanamaWorld: true,
+        timeline: [
+          {
+            date: "November 3rd, 1903",
+            title: "Separation of Panama from Colombia",
+            badge: "1903 • COLOMBIA",
+            color: "border-red-500",
+            enDesc: "Panama separated from Colombia to become an independent republic.",
+            esLogic: "¡Ojo aquí! Usamos la palabra SEPARATION (Separación de Colombia en 1903) y el número ordinal 3rd (se escribe '3rd', NUNCA '3th')."
+          },
+          {
+            date: "November 4th",
+            title: "National Symbols Day (Día de los Símbolos Patrios)",
+            badge: "PATRIOTIC SYMBOLS",
+            color: "border-cyan-400",
+            enDesc: "We honor Panama's three National Symbols: the Flag, the National Anthem, and the Coat of Arms.",
+            esLogic: "El 4 de noviembre celebramos los tres símbolos que identifican a Panamá: la Bandera (Flag), el Himno Nacional (National Anthem) y el Escudo (Coat of Arms)."
+          },
+          {
+            date: "November 5th, 1903",
+            title: "Consolidation of Separation in Colón",
+            badge: "1903 • COLÓN",
+            color: "border-yellow-400",
+            enDesc: "Brave leaders in Colón convinced Colombian troops to leave peacefully, securing Panama's separation.",
+            esLogic: "¿Por qué es clave el 5 de noviembre? Porque en Colón todavía había tropas colombianas; los líderes colonenses lograron que se retiraran en paz y así aseguraron (consolidaron) lo del 3 de noviembre."
+          },
+          {
+            date: "November 10th, 1821",
+            title: "First Cry of Independence in La Villa de Los Santos",
+            badge: "1821 • LOS SANTOS",
+            color: "border-emerald-400",
+            enDesc: "The people of La Villa de Los Santos (remembered with Rufina Alfaro) shouted for freedom from Spain first.",
+            esLogic: "Fue el Primer Grito de Independencia en el interior (La Villa de Los Santos) contra España en 1821, recordado con la valentía de Rufina Alfaro."
+          },
+          {
+            date: "November 28th, 1821",
+            title: "Independence of Panama from Spain",
+            badge: "1821 • SPAIN",
+            color: "border-purple-400",
+            enDesc: "Panama officially declared full independence from Spain.",
+            esLogic: "Aquí sí usamos INDEPENDENCE (Independencia de España en 1821). Truco infalible: 1821 = Independence from Spain (Nov 10 & 28). 1903 = Separation from Colombia (Nov 3 & 5)."
+          }
+        ],
+        respectCard: {
+          icon: "🎶",
+          badge: "Respecting Panama",
+          enQuestion: "Describe one way to respect Panama:",
+          enAnswer: "Sing the National Anthem with respect and stand straight during flag ceremonies.",
+          keySpelling: "ANTHEM (A-n-t-h-e-m)",
+          esLogic: "Cantar el Himno Nacional (National Anthem — lleva 'n' antes de 'th': A-N-T-H-E-M) con postura firme y respeto demuestra amor por Panamá."
+        },
+        paragraphModel: [
+          "1. November is the patriotic month of Panama.",
+          "2. We celebrate important dates like November 3rd, 1903, our separation from Colombia.",
+          "3. We also honor National Symbols Day on November 4th and Independence from Spain on November 28th.",
+          "4. Students march in parades, wave the flag, and sing the National Anthem.",
+          "5. We show love, pride, and respect for our country."
+        ]
+      }
+    };
+
+    let currentWorld = 1;
+
+    function selectWorld(worldNum) {
+      playSound('click');
+      currentWorld = worldNum;
+      [1, 2, 3, 4].forEach(num => {
+        const btn = document.getElementById(`worldTab${num}`);
+        if (num === worldNum) {
+          btn.className = 'rbx-btn rbx-btn-cyan p-3 rounded-2xl text-left';
+        } else {
+          btn.className = 'rbx-btn rbx-btn-dark p-3 rounded-2xl text-left';
+        }
+      });
+      renderWorld(worldNum);
+    }
+
+    function toggleLogicBox(id) {
+      playSound('click');
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function renderWorld(worldNum) {
+      const container = document.getElementById('worldContent');
+      const data = studyWorlds[worldNum];
+
+      if (!data.isPanamaWorld) {
+        let html = `
+          <div class="rbx-card p-4 sm:p-5 border-l-8 border-l-cyan-400">
+            <h3 class="font-game text-xl sm:text-2xl font-bold text-white">${data.title}</h3>
+            <p class="text-xs sm:text-sm text-cyan-200 font-bold mt-1">${data.subtitle}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        `;
+
+        data.cards.forEach((card, idx) => {
+          const logicId = `logic_w${worldNum}_${idx}`;
+          html += `
+            <div class="rbx-white-card p-5 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="bg-slate-900 text-white text-xs font-extrabold px-3 py-1 rounded-full">
+                    ${card.icon} ${card.badge}
+                  </span>
+                  <span class="bg-amber-100 text-amber-900 border border-amber-300 text-xs font-black px-2.5 py-0.5 rounded-lg">
+                    Key: ${card.keySpelling}
+                  </span>
+                </div>
+                <p class="text-xs font-extrabold uppercase text-slate-500 pt-1">${card.enQuestion}</p>
+                <p class="font-game text-lg sm:text-xl font-bold text-slate-900 bg-emerald-50 border-2 border-emerald-200 rounded-xl p-3">
+                  "${card.enAnswer}"
+                </p>
+              </div>
+              <div class="space-y-2">
+                <button onclick="toggleLogicBox('${logicId}')" class="rbx-btn rbx-btn-gold w-full py-2 px-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
+                  <span>💡</span><span>Ver lógica en Español (Comprensión)</span>
+                </button>
+                <div id="${logicId}" class="hidden bg-sky-50 border-2 border-sky-200 rounded-xl p-3 text-xs sm:text-sm font-bold text-slate-800 pop-in">
+                  ${card.esLogic}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div>`;
+        container.innerHTML = html;
+      } else {
+        // World 4: All 5 November Dates + Respect Card + 5-Line Paragraph Builder
+        let html = `
+          <div class="rbx-card p-4 sm:p-5 border-l-8 border-l-red-500">
+            <h3 class="font-game text-xl sm:text-2xl font-bold text-white">${data.title}</h3>
+            <p class="text-xs sm:text-sm text-yellow-200 font-bold mt-1">${data.subtitle}</p>
+          </div>
+
+          <!-- Quick Memory Rule Banner -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rbx-card p-4 bg-red-950/60 border-red-400/50">
+              <p class="text-xs font-black uppercase text-red-300">🇨🇴 1903 = SEPARATION FROM COLOMBIA</p>
+              <p class="font-game text-lg font-bold text-white mt-0.5">November 3rd &amp; November 5th, 1903</p>
+              <p class="text-xs text-slate-200 font-bold mt-1">Panamá ya era independiente de España, y en 1903 se <strong>separó</strong> de Colombia.</p>
+            </div>
+            <div class="rbx-card p-4 bg-cyan-950/60 border-cyan-400/50">
+              <p class="text-xs font-black uppercase text-cyan-300">🇪🇸 1821 = INDEPENDENCE FROM SPAIN</p>
+              <p class="font-game text-lg font-bold text-white mt-0.5">November 10th &amp; November 28th, 1821</p>
+              <p class="text-xs text-slate-200 font-bold mt-1">Primero el grito en Los Santos (Nov 10) y luego la <strong>independencia</strong> total de España (Nov 28).</p>
+            </div>
+          </div>
+
+          <!-- 5 November Dates Timeline -->
+          <div class="space-y-3">
+        `;
+
+        data.timeline.forEach((item, idx) => {
+          const logicId = `nov_logic_${idx}`;
+          html += `
+            <div class="rbx-white-card p-4 sm:p-5 border-l-8 ${item.color} space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="bg-slate-900 text-yellow-300 font-game font-bold text-sm sm:text-base px-3 py-1 rounded-xl">
+                    📅 ${item.date}
+                  </span>
+                  <h4 class="font-game text-lg sm:text-xl font-bold text-slate-900">${item.title}</h4>
+                </div>
+                <span class="bg-slate-100 border border-slate-300 text-slate-700 text-xs font-black px-2.5 py-1 rounded-full">
+                  ${item.badge}
+                </span>
+              </div>
+              <p class="text-sm sm:text-base font-bold text-slate-700">${item.enDesc}</p>
+              <div>
+                <button onclick="toggleLogicBox('${logicId}')" class="rbx-btn rbx-btn-cyan px-3.5 py-1.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+                  <span>💡</span><span>Entender esta fecha en Español</span>
+                </button>
+                <div id="${logicId}" class="hidden mt-2 bg-amber-50 border-2 border-amber-300 rounded-xl p-3 text-xs sm:text-sm font-bold text-slate-800 pop-in">
+                  ${item.esLogic}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div>`;
+
+        // Respect Panama + 5-Line Paragraph Card
+        const rc = data.respectCard;
+        html += `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div class="rbx-white-card p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">${rc.icon} ${rc.badge}</span>
+                <span class="bg-amber-100 text-amber-900 text-xs font-black px-2.5 py-0.5 rounded-lg">Key: ${rc.keySpelling}</span>
+              </div>
+              <p class="text-xs font-extrabold uppercase text-slate-500">${rc.enQuestion}</p>
+              <p class="font-game text-lg font-bold text-slate-900 bg-emerald-50 border-2 border-emerald-200 rounded-xl p-3">
+                "${rc.enAnswer}"
+              </p>
+              <button onclick="toggleLogicBox('logic_respect_pa')" class="rbx-btn rbx-btn-gold w-full py-2 px-3 rounded-xl text-xs font-extrabold">
+                💡 Ver lógica en Español
+              </button>
+              <div id="logic_respect_pa" class="hidden bg-sky-50 border-2 border-sky-200 rounded-xl p-3 text-xs sm:text-sm font-bold text-slate-800">
+                ${rc.esLogic}
+              </div>
+            </div>
+
+            <div class="rbx-white-card p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">✍️ Question 12 Model</span>
+                <span class="text-xs font-black text-slate-500">5-Line Paragraph</span>
+              </div>
+              <p class="text-xs font-extrabold uppercase text-slate-500">Write a short paragraph (5 lines) about Panama's Patriotic Month:</p>
+              <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-3 space-y-1 text-xs sm:text-sm font-bold text-slate-800">
+                ${data.paragraphModel.map(line => `<p>${line}</p>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.innerHTML = html;
+      }
+    }
+
+    // =========================================================================
+    // 4. EXTENSIVE 3-LEVEL QUESTION BANK (100 PTS PER LEVEL)
+    // =========================================================================
+    const quizBank = {
+      // LEVEL 1: 10 Questions × 10 Points = 100 Points
+      1: [
+        {
+          topic: "Table Manners",
+          prompt: "What is the most important thing to do before eating?",
+          simpleEn: "Which action should you do with your hands before you eat food?",
+          spanish: "¿Qué es lo más importante que debes hacer antes de comer?",
+          options: [
+            "Wash my hands with soap and water",
+            "Run around the dining table",
+            "Talk with my mouth full",
+            "Put my elbows on the plate"
+          ],
+          correct: 0,
+          explainEn: "Always wash your hands with soap and water before eating to remove germs!",
+          explainEs: "Siempre lavamos las manos con agua y jabón ('wash my hands with soap and water') antes de comer."
+        },
+        {
+          topic: "Table Manners",
+          prompt: "How should you chew your food properly?",
+          simpleEn: "What is the polite and safe way to chew food?",
+          spanish: "¿Cómo debes masticar la comida adecuadamente?",
+          options: [
+            "Chew very fast with my mouth open",
+            "Chew food slowly with my mouth closed",
+            "Swallow food without chewing",
+            "Sing while chewing food"
+          ],
+          correct: 1,
+          explainEn: "Chewing slowly with your mouth closed is safe and shows great table manners.",
+          explainEs: "Masticar despacio y con la boca cerrada ('with my mouth closed') es seguro y educado."
+        },
+        {
+          topic: "Table Manners",
+          prompt: "Which two expressions are polite table words?",
+          simpleEn: "Pick the pair of magic polite words we use at the table.",
+          spanish: "¿Cuáles dos expresiones son palabras de cortesía en la mesa?",
+          options: [
+            "Good food and yummy",
+            "Give me and hurry up",
+            "Please and thank you",
+            "More juice and now"
+          ],
+          correct: 2,
+          explainEn: "'Please' and 'Thank you' are polite magic words used at the table.",
+          explainEs: "'Please' (por favor) y 'Thank you' (gracias) son palabras de cortesía; 'good food' no lo es."
+        },
+        {
+          topic: "Table Manners",
+          prompt: "What do we use a napkin for during a meal?",
+          simpleEn: "What is the purpose of a napkin when eating?",
+          spanish: "¿Para qué usamos una servilleta ('napkin') durante una comida?",
+          options: [
+            "To wipe the mouth gently",
+            "To clean the floor",
+            "To throw at friends",
+            "To cover our eyes"
+          ],
+          correct: 0,
+          explainEn: "A napkin is used to wipe the mouth gently and keep clean.",
+          explainEs: "La servilleta ('napkin') se usa para limpiarse la boca suavemente ('wipe the mouth')."
+        },
+        {
+          topic: "Greetings & Turns",
+          prompt: "Which is a polite greeting for a teacher?",
+          simpleEn: "How do you say hello politely to your teacher?",
+          spanish: "¿Cuál es un saludo cortés para un maestro?",
+          options: [
+            "Hey, give me my paper!",
+            "Good morning, teacher. How are you?",
+            "Look at me right now!",
+            "We think."
+          ],
+          correct: 1,
+          explainEn: "'Good morning, teacher. How are you?' is respectful and polite.",
+          explainEs: "'Good morning, teacher. How are you?' es un saludo respetuoso y amable."
+        },
+        {
+          topic: "Greetings & Turns",
+          prompt: "What is one good way to take turns in class or in line?",
+          simpleEn: "How do you show patience when waiting for your turn?",
+          spanish: "¿Cuál es una buena manera de tomar turnos en clase o en la fila?",
+          options: [
+            "Push everyone to go first",
+            "Shout the answer without waiting",
+            "Wait patiently in line and raise my hand",
+            "Interrupt the teacher"
+          ],
+          correct: 2,
+          explainEn: "Waiting patiently in line and raising your hand gives everyone a fair turn.",
+          explainEs: "Esperar con paciencia en la fila ('wait patiently in line') y levantar la mano ('raise my hand') es tomar turnos."
+        },
+        {
+          topic: "Traditional Leaders",
+          prompt: "How does a traditional leader greet people?",
+          simpleEn: "In what way does a community leader welcome visitors?",
+          spanish: "¿Cómo saluda un líder tradicional a las personas?",
+          options: [
+            "By ignoring them",
+            "With respect, a warm welcome, and a handshake",
+            "By turning their back",
+            "By yelling angrily"
+          ],
+          correct: 1,
+          explainEn: "Traditional leaders greet people with respect, a warm welcome, and a handshake.",
+          explainEs: "Un líder tradicional saluda con respeto, una bienvenida cálida y un apretón de manos."
+        },
+        {
+          topic: "Traditional Leaders",
+          prompt: "How do leaders work together to help their community?",
+          simpleEn: "What value do leaders use when working as a team?",
+          spanish: "¿Cómo trabajan juntos los líderes para ayudar a su comunidad?",
+          options: [
+            "Through cooperation, respect, and teamwork",
+            "By working alone and fighting",
+            "By keeping secrets",
+            "By refusing to listen"
+          ],
+          correct: 0,
+          explainEn: "Leaders work together through cooperation, respect, and teamwork.",
+          explainEs: "Los líderes trabajan juntos mediante la cooperación ('cooperation'), el respeto y el trabajo en equipo."
+        },
+        {
+          topic: "Panama's Patriotic Month",
+          prompt: "When is Panama's Separation from Colombia celebrated?",
+          simpleEn: "Pick the exact date when Panama separated from Colombia.",
+          spanish: "¿Cuándo se celebra la Separación de Panamá de Colombia?",
+          options: [
+            "December 25th, 1903",
+            "November 3rd, 1903",
+            "November 3th, 1903",
+            "October 12th, 1821"
+          ],
+          correct: 1,
+          explainEn: "Panama's separation from Colombia happened on November 3rd, 1903 (spelled '3rd', not '3th').",
+          explainEs: "La separación de Colombia ocurrió el 3 de noviembre de 1903 ('November 3rd, 1903', con '3rd')."
+        },
+        {
+          topic: "Panama's Patriotic Month",
+          prompt: "What is one important way to show respect for Panama?",
+          simpleEn: "How do students show respect during patriotic ceremonies?",
+          spanish: "¿Cuál es una forma importante de mostrar respeto por Panamá?",
+          options: [
+            "Sing the National Anthem with respect",
+            "Talk and laugh during the flag ceremony",
+            "Throw trash on the street",
+            "Sit down during the National Anthem"
+          ],
+          correct: 0,
+          explainEn: "Singing the National Anthem with respect honors our country.",
+          explainEs: "Cantar el Himno Nacional ('National Anthem') con respeto honra a nuestro país."
+        }
+      ],
+
+      // LEVEL 2: 25 Questions × 4 Points = 100 Points
+      2: [
+        {
+          topic: "November Dates",
+          prompt: "Which event happened on November 3rd, 1903?",
+          simpleEn: "What historic event do Panamanians celebrate on November 3rd?",
+          spanish: "¿Qué acontecimiento histórico ocurrió el 3 de noviembre de 1903?",
+          options: [
+            "Separation of Panama from Colombia",
+            "Independence of Panama from Spain",
+            "National Symbols Day",
+            "First Cry in La Villa de Los Santos"
+          ],
+          correct: 0,
+          explainEn: "November 3rd, 1903 is the Separation of Panama from Colombia.",
+          explainEs: "El 3 de noviembre de 1903 se celebra la Separación de Panamá de Colombia."
+        },
+        {
+          topic: "November Dates",
+          prompt: "What do we celebrate on November 4th in Panama?",
+          simpleEn: "Which holiday comes right after November 3rd?",
+          spanish: "¿Qué celebramos el 4 de noviembre en Panamá?",
+          options: [
+            "Independence from Spain",
+            "National Symbols Day (Día de los Símbolos Patrios)",
+            "Consolidation in Colón",
+            "First Cry in Los Santos"
+          ],
+          correct: 1,
+          explainEn: "November 4th is National Symbols Day, honoring our Flag, Anthem, and Coat of Arms.",
+          explainEs: "El 4 de noviembre es el Día de los Símbolos Patrios (Bandera, Himno y Escudo)."
+        },
+        {
+          topic: "November Dates",
+          prompt: "What happened on November 5th, 1903 in the city of Colón?",
+          simpleEn: "Why is November 5th important in Panama's history?",
+          spanish: "¿Qué ocurrió el 5 de noviembre de 1903 en la ciudad de Colón?",
+          options: [
+            "Consolidation of Separation from Colombia",
+            "First Cry of Independence from Spain",
+            "Discovery of the Pacific Ocean",
+            "Flag Day celebration"
+          ],
+          correct: 0,
+          explainEn: "On November 5th, 1903, leaders in Colón consolidated Panama's separation peacefully.",
+          explainEs: "El 5 de noviembre de 1903 se consolidó en Colón la separación de Panamá de Colombia."
+        },
+        {
+          topic: "November Dates",
+          prompt: "Which event happened on November 10th, 1821?",
+          simpleEn: "What took place in La Villa de Los Santos on November 10th, 1821?",
+          spanish: "¿Qué acontecimiento ocurrió el 10 de noviembre de 1821?",
+          options: [
+            "Separation from Colombia",
+            "First Cry of Independence in La Villa de Los Santos",
+            "National Symbols Day",
+            "Consolidation in Colón"
+          ],
+          correct: 1,
+          explainEn: "November 10th, 1821 was the First Cry of Independence from Spain in La Villa de Los Santos.",
+          explainEs: "El 10 de noviembre de 1821 fue el Primer Grito de Independencia en La Villa de Los Santos."
+        },
+        {
+          topic: "November Dates",
+          prompt: "What do Panamanians celebrate on November 28th, 1821?",
+          simpleEn: "Which historic independence is celebrated at the end of November?",
+          spanish: "¿Qué celebran los panameños el 28 de noviembre de 1821?",
+          options: [
+            "Independence of Panama from Spain",
+            "Separation of Panama from Colombia",
+            "National Symbols Day",
+            "Teacher's Day"
+          ],
+          correct: 0,
+          explainEn: "On November 28th, 1821, Panama declared full Independence from Spain.",
+          explainEs: "El 28 de noviembre de 1821 Panamá proclamó su Independencia de España."
+        },
+        {
+          topic: "History Logic",
+          prompt: "In 1821, Panama gained Independence from which country?",
+          simpleEn: "Which European country ruled Panama before November 28th, 1821?",
+          spanish: "En 1821, ¿de qué país se independizó Panamá?",
+          options: [
+            "Spain",
+            "Colombia",
+            "France",
+            "Portugal"
+          ],
+          correct: 0,
+          explainEn: "1821 = Independence from Spain (November 10th & November 28th).",
+          explainEs: "En 1821 Panamá obtuvo su independencia de España (Spain)."
+        },
+        {
+          topic: "History Logic",
+          prompt: "In 1903, Panama separated from which country?",
+          simpleEn: "Which neighboring country did Panama separate from on November 3rd, 1903?",
+          spanish: "En 1903, ¿de qué país se separó Panamá?",
+          options: [
+            "Spain",
+            "Colombia",
+            "Costa Rica",
+            "Mexico"
+          ],
+          correct: 1,
+          explainEn: "1903 = Separation from Colombia (November 3rd & November 5th).",
+          explainEs: "En 1903 Panamá se separó de Colombia (November 3rd & 5th)."
+        },
+        {
+          topic: "Spelling Armor",
+          prompt: "Choose the sentence with the CORRECT spelling for November 3:",
+          simpleEn: "Look carefully at how the ordinal number 3 is spelled in English.",
+          spanish: "Elige la oración con la ortografía CORRECTA para el 3 de noviembre:",
+          options: [
+            "Panama's separation was on November 3th, 1903.",
+            "Panama's separation was on November 3rd, 1903.",
+            "Panama's separation was on November 3st, 1903.",
+            "Panama's separation was on November 3nd, 1903."
+          ],
+          correct: 1,
+          explainEn: "In English, 3rd ends in '-rd' (third), never '-th'.",
+          explainEs: "En inglés se escribe '3rd' (third), nunca '3th'."
+        },
+        {
+          topic: "Spelling Armor",
+          prompt: "Choose the CORRECT spelling of the patriotic song of Panama:",
+          simpleEn: "Pick the exact spelling of the English word for 'Himno'.",
+          spanish: "Elige la ortografía CORRECTA de la palabra en inglés para 'Himno':",
+          options: [
+            "National Athem",
+            "National Anthem",
+            "National Antem",
+            "National Anthen"
+          ],
+          correct: 1,
+          explainEn: "It is spelled A-N-T-H-E-M (National Anthem).",
+          explainEs: "Se escribe A-N-T-H-E-M ('National Anthem'), con 'n' antes de 'th'."
+        },
+        {
+          topic: "Spelling Armor",
+          prompt: "Choose the CORRECT spelling for working together:",
+          simpleEn: "Look closely at the double 'o' in the word for working together.",
+          spanish: "Elige la ortografía CORRECTA de la palabra para trabajar juntos:",
+          options: [
+            "Coperation",
+            "Cooperation",
+            "Cooperashun",
+            "Coparation"
+          ],
+          correct: 1,
+          explainEn: "'Cooperation' has two o's: c-o-o-p-e-r-a-t-i-o-n.",
+          explainEs: "'Cooperation' se escribe con doble 'o': c-o-o-p-e-r-a-t-i-o-n."
+        },
+        {
+          topic: "Spelling Armor",
+          prompt: "Choose the CORRECT sentence about chewing food:",
+          simpleEn: "Check the spelling of the word 'closed' carefully.",
+          spanish: "Elige la oración CORRECTA sobre masticar la comida:",
+          options: [
+            "I clouse my mouth with eating.",
+            "I chew food slowly with my mouth closed.",
+            "I close my mout wen eating.",
+            "I chew fast with mouth open."
+          ],
+          correct: 1,
+          explainEn: "'Closed' is spelled c-l-o-s-e-d (no 'u').",
+          explainEs: "'Closed' se escribe c-l-o-s-e-d, sin la letra 'u'."
+        },
+        {
+          topic: "Table Manners",
+          prompt: "Which verb best describes cleaning your hands with soap and water before eating?",
+          simpleEn: "Choose the best English action verb for using soap and water on hands.",
+          spanish: "¿Qué verbo describe mejor limpiar tus manos con agua y jabón antes de comer?",
+          options: [
+            "Wash my hands",
+            "Paint my hands",
+            "Hide my hands",
+            "Wave my hands"
+          ],
+          correct: 0,
+          explainEn: "We say 'Wash my hands with soap and water' before eating.",
+          explainEs: "Decimos 'Wash my hands' (lavar mis manos) con agua y jabón."
+        },
+        {
+          topic: "Table Manners",
+          prompt: "Where should you place your napkin when you sit down to eat?",
+          simpleEn: "Where does a polite person put their napkin at the table?",
+          spanish: "¿Dónde debes colocar tu servilleta cuando te sientas a comer?",
+          options: [
+            "On my lap",
+            "On my head",
+            "Under my shoe",
+            "Inside my cup"
+          ],
+          correct: 0,
+          explainEn: "Place your napkin neatly on your lap and use it to wipe your mouth.",
+          explainEs: "Se coloca sobre el regazo ('on my lap') y se usa para limpiarse la boca."
+        },
+        {
+          topic: "Table Manners",
+          prompt: "Why should we chew food slowly?",
+          simpleEn: "What is a good reason to eat and chew slowly?",
+          spanish: "¿Por qué debemos masticar la comida despacio?",
+          options: [
+            "To stay safe, digest well, and show good manners",
+            "So we never finish dinner",
+            "To talk louder at the table",
+            "To spill food on the table"
+          ],
+          correct: 0,
+          explainEn: "Chewing slowly prevents choking and shows good table manners.",
+          explainEs: "Masticar despacio evita atragantarse y demuestra buenos modales."
+        },
+        {
+          topic: "Table Manners",
+          prompt: "If you need someone to pass the water at the table, what should you say?",
+          simpleEn: "Which polite phrase should you use when asking for water?",
+          spanish: "Si necesitas que alguien te pase el agua en la mesa, ¿qué debes decir?",
+          options: [
+            "Please pass the water. Thank you!",
+            "Give me the water right now!",
+            "Good food!",
+            "Hey, water!"
+          ],
+          correct: 0,
+          explainEn: "Using 'Please' when asking and 'Thank you' when receiving shows respect.",
+          explainEs: "Usar 'Please' al pedir y 'Thank you' al recibir demuestra buena educación."
+        },
+        {
+          topic: "Greetings & Turns",
+          prompt: "You arrive at school in the morning and see your teacher. What do you say?",
+          simpleEn: "Pick the best morning greeting for your teacher.",
+          spanish: "Llegas a la escuela en la mañana y ves a tu maestro. ¿Qué dices?",
+          options: [
+            "Good morning, teacher. How are you?",
+            "Goodbye, teacher!",
+            "We think.",
+            "Give me recess!"
+          ],
+          correct: 0,
+          explainEn: "'Good morning, teacher. How are you?' is a warm, polite morning greeting.",
+          explainEs: "'Good morning, teacher. How are you?' es un saludo matutino educado."
+        },
+        {
+          topic: "Greetings & Turns",
+          prompt: "During class discussion, you know the answer. How do you take turns?",
+          simpleEn: "What should you do before speaking in class?",
+          spanish: "Durante la clase sabes la respuesta. ¿Cómo tomas tu turno?",
+          options: [
+            "Raise my hand and wait for the teacher to call on me",
+            "Yell the answer over my classmates",
+            "Stand on my chair",
+            "Interrupt my friend"
+          ],
+          correct: 0,
+          explainEn: "Raising your hand and waiting patiently respects everyone's turn to speak.",
+          explainEs: "Levantar la mano ('raise my hand') y esperar respeta el turno de todos."
+        },
+        {
+          topic: "Greetings & Turns",
+          prompt: "Students are lining up to enter the classroom. How do you show good turn-taking?",
+          simpleEn: "What is the right behavior when standing in a school line?",
+          spanish: "Los estudiantes hacen fila para entrar al salón. ¿Cómo muestras respeto por los turnos?",
+          options: [
+            "Wait patiently in line without pushing",
+            "Cut in front of everyone",
+            "Run past the line",
+            "Push my classmate"
+          ],
+          correct: 0,
+          explainEn: "Waiting patiently in line is a key rule for taking turns.",
+          explainEs: "Esperar con paciencia en la fila ('wait patiently in line') es respetar los turnos."
+        },
+        {
+          topic: "Traditional Leaders",
+          prompt: "What might a traditional leader say to welcome guests to the community?",
+          simpleEn: "Pick the welcoming phrase a traditional leader would say.",
+          spanish: "¿Qué podría decir un líder tradicional para dar la bienvenida a los visitantes?",
+          options: [
+            '"Welcome to our community. How can I help you?"',
+            '"Go away, we are busy."',
+            '"Help."',
+            '"You cannot stay here."'
+          ],
+          correct: 0,
+          explainEn: "A traditional leader offers hospitality: 'Welcome to our community. How can I help you?'",
+          explainEs: "Un líder tradicional ofrece hospitalidad: 'Welcome to our community. How can I help you?'"
+        },
+        {
+          topic: "Traditional Leaders",
+          prompt: "Which gesture often accompanies a traditional leader's warm welcome?",
+          simpleEn: "What polite physical greeting does a leader use?",
+          spanish: "¿Qué gesto suele acompañar la cálida bienvenida de un líder tradicional?",
+          options: [
+            "A respectful handshake",
+            "Crossing arms and looking away",
+            "Turning around",
+            "Stomping feet"
+          ],
+          correct: 0,
+          explainEn: "A respectful handshake shows warmth, peace, and trust.",
+          explainEs: "Un apretón de manos respetuoso ('handshake') demuestra calidez y confianza."
+        },
+        {
+          topic: "Traditional Leaders",
+          prompt: "Why is cooperation important when leaders work together?",
+          simpleEn: "What happens when community leaders cooperate?",
+          spanish: "¿Por qué es importante la cooperación cuando los líderes trabajan juntos?",
+          options: [
+            "They solve problems peacefully and help everyone",
+            "They create more arguments",
+            "Nobody listens to each other",
+            "Work never gets finished"
+          ],
+          correct: 0,
+          explainEn: "Cooperation allows leaders to combine ideas and help the whole community.",
+          explainEs: "La cooperación permite unir ideas y resolver problemas en paz para ayudar a todos."
+        },
+        {
+          topic: "Panama's Symbols",
+          prompt: "Which three symbols are honored on National Symbols Day (November 4th)?",
+          simpleEn: "Pick the group that lists Panama's 3 National Symbols.",
+          spanish: "¿Qué tres símbolos se honran el Día de los Símbolos Patrios (4 de noviembre)?",
+          options: [
+            "The Flag, the National Anthem, and the Coat of Arms",
+            "The Canal, the Bridge, and the Metro",
+            "The Pollera, the Hat, and the Tamborito",
+            "The Eagle, the Tree, and the Frog"
+          ],
+          correct: 0,
+          explainEn: "Panama's three National Symbols are the Flag (Bandera), National Anthem (Himno), and Coat of Arms (Escudo).",
+          explainEs: "Los tres Símbolos Patrios son la Bandera (Flag), el Himno Nacional (National Anthem) y el Escudo (Coat of Arms)."
+        },
+        {
+          topic: "Panama's Symbols",
+          prompt: "Who is the brave Panamanian heroine remembered on November 10th in La Villa de Los Santos?",
+          simpleEn: "Name the famous woman associated with the First Cry of Independence on Nov 10.",
+          spanish: "¿Quién es la heroína panameña recordada el 10 de noviembre en La Villa de Los Santos?",
+          options: [
+            "Rufina Alfaro",
+            "Amelia Denis de Icaza",
+            "Clara González",
+            "Reina Torres de Araúz"
+          ],
+          correct: 0,
+          explainEn: "Rufina Alfaro is remembered for the First Cry of Independence in La Villa de Los Santos on November 10th, 1821.",
+          explainEs: "Rufina Alfaro es recordada por el Primer Grito de Independencia en La Villa de Los Santos (10 de noviembre de 1821)."
+        },
+        {
+          topic: "Respecting Panama",
+          prompt: "How should you stand when the Panamanian flag is raised or the National Anthem plays?",
+          simpleEn: "What is the respectful body posture during the National Anthem?",
+          spanish: "¿Cómo debes pararte cuando se iza la bandera o suena el Himno Nacional?",
+          options: [
+            "Stand straight and still with respect",
+            "Jump and play with friends",
+            "Chew gum and talk",
+            "Look at the ground and slouch"
+          ],
+          correct: 0,
+          explainEn: "Standing straight and still shows deep respect for Panama's symbols.",
+          explainEs: "Pararse derecho y firme ('stand straight') demuestra respeto por nuestros símbolos patrios."
+        },
+        {
+          topic: "November Review",
+          prompt: "Which month is known as the Patriotic Month of Panama?",
+          simpleEn: "In which month do Panamanians celebrate November 3, 4, 5, 10, and 28?",
+          spanish: "¿Qué mes se conoce como el Mes de la Patria en Panamá?",
+          options: [
+            "November",
+            "December",
+            "January",
+            "July"
+          ],
+          correct: 0,
+          explainEn: "November is Panama's Patriotic Month, filled with historic celebrations!",
+          explainEs: "Noviembre ('November') es el Mes de la Patria en Panamá."
+        }
+      ],
+
+      // LEVEL 3: 5 Boss Analytical Questions × 20 Points = 100 Points
+      3: [
+        {
+          topic: "Boss Case 1 • History Analysis",
+          prompt: "Panama declared separation from Colombia on November 3rd, 1903. Why was November 5th, 1903 in Colón equally critical for Panama?",
+          simpleEn: "Explain why what happened in Colón two days after November 3rd saved Panama's separation.",
+          spanish: "Panamá declaró su separación de Colombia el 3 de noviembre de 1903. ¿Por qué fue igualmente decisivo el 5 de noviembre de 1903 en Colón?",
+          options: [
+            "Leaders in Colón convinced Colombian troops to leave peacefully, consolidating the separation",
+            "Because Spain invaded Colón on November 5th",
+            "Because the Panama Canal opened on November 5th",
+            "Because Colón declared independence from Panama City"
+          ],
+          correct: 0,
+          explainEn: "Colombian soldiers were still in Colón; brave local leaders convinced them to depart peacefully on Nov 5, securing Panama's freedom!",
+          explainEs: "En Colón aún quedaban tropas colombianas; los líderes colonenses lograron que se retiraran en paz el 5 de noviembre, consolidando la separación."
+        },
+        {
+          topic: "Boss Case 2 • Timeline Mastery",
+          prompt: "A classmate says: 'Panama gained independence from Colombia on November 28th, 1821.' What are the TWO historical errors in that statement?",
+          simpleEn: "Find both mistakes in the sentence: 'independence from Colombia on November 28th, 1821.'",
+          spanish: "Un compañero dice: 'Panamá obtuvo su independencia de Colombia el 28 de noviembre de 1821'. ¿Cuáles son los DOS errores históricos en esa frase?",
+          options: [
+            "1821 was Independence from SPAIN (not Colombia), and Separation from Colombia happened in 1903 (Nov 3rd)",
+            "November 28th is National Symbols Day and it happened in 1950",
+            "Panama never separated from Colombia and 1821 was from France",
+            "There are no errors in the statement"
+          ],
+          correct: 0,
+          explainEn: "Mastery check! 1821 (Nov 28) was Independence from SPAIN; 1903 (Nov 3) was Separation from COLOMBIA.",
+          explainEs: "¡Excelente análisis! En 1821 (28 de nov) fue la Independencia de ESPAÑA, mientras que la Separación de COLOMBIA ocurrió en 1903 (3 de nov)."
+        },
+        {
+          topic: "Boss Case 3 • Community Leadership",
+          prompt: "Two traditional leaders need to organize a clean-water project for their villages, but they have different ideas. How should they resolve this?",
+          simpleEn: "How do good traditional leaders solve disagreements when working on a community project?",
+          spanish: "Dos líderes tradicionales deben organizar un proyecto de agua limpia para sus comunidades, pero tienen ideas distintas. ¿Cómo deben resolverlo?",
+          options: [
+            "Greet each other with respect, listen carefully, and use cooperation and teamwork to combine the best ideas",
+            "Stop talking to each other and cancel the clean-water project",
+            "Argue loudly in front of visitors",
+            "Ignore the community's needs"
+          ],
+          correct: 0,
+          explainEn: "True leaders use respect, communication, and cooperation so the whole community benefits.",
+          explainEs: "Los verdaderos líderes usan el respeto, el diálogo y la cooperación ('cooperation') para beneficiar a toda la comunidad."
+        },
+        {
+          topic: "Boss Case 4 • School & Table Etiquette",
+          prompt: "During lunch at school, Mati finishes washing his hands, sits down, puts his napkin on his lap, and waits for everyone before eating. Which values is he demonstrating?",
+          simpleEn: "Which combination of hygiene, table manners, and patience is Mati showing?",
+          spanish: "Durante el almuerzo escolar, Mati se lava las manos, se sienta, pone la servilleta en su regazo y espera a todos antes de comer. ¿Qué valores demuestra?",
+          options: [
+            "Personal hygiene, proper table manners, patience, and respect for others",
+            "Rushing to finish first without manners",
+            "Forgetting to use a napkin",
+            "Interrupting his classmates"
+          ],
+          correct: 0,
+          explainEn: "Washing hands shows hygiene, using a napkin shows table manners, and waiting shows patience and respect!",
+          explainEs: "Lavarse las manos muestra higiene, usar servilleta buenos modales y esperar demuestra paciencia y respeto."
+        },
+        {
+          topic: "Boss Case 5 • Civic Values",
+          prompt: "During a November school assembly, the National Anthem begins to play while students are walking in the hallway. What is the most respectful action?",
+          simpleEn: "What should students do immediately if they are walking when the National Anthem starts?",
+          spanish: "Durante un acto cívico en noviembre, empieza a sonar el Himno Nacional mientras los estudiantes caminan por el pasillo. ¿Cuál es la acción más respetuosa?",
+          options: [
+            "Stop walking, stand straight in silence, and sing the National Anthem with pride and respect",
+            "Keep running to the classroom while talking",
+            "Put on headphones and ignore the ceremony",
+            "Laugh with friends until the song ends"
+          ],
+          correct: 0,
+          explainEn: "Stopping to stand straight and sing the National Anthem with respect honors Panama's patriotic spirit.",
+          explainEs: "Detenerse, pararse firme y cantar el Himno Nacional con respeto honra nuestros símbolos patrios."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 5. QUIZ STATE & ENGINE
+    // =========================================================================
+    let activeLevel = 1;
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let currentScore = 0;
+    let correctCount = 0;
+    let streak = 0;
+    let questionAnswered = false;
+    const bestScores = { 1: null, 2: null, 3: null };
+
+    function switchMainView(viewName) {
+      playSound('click');
+      const views = ['viewLobby', 'viewGuide', 'viewQuizSelect', 'viewQuizActive', 'viewCertificate'];
+      views.forEach(v => document.getElementById(v).classList.add('hidden'));
+      document.getElementById('view' + viewName.charAt(0).toUpperCase() + viewName.slice(1)).classList.remove('hidden');
+
+      if (viewName === 'guide') {
+        renderWorld(currentWorld);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuiz(level) {
+      playSound('click');
+      activeLevel = level;
+      // Clone questions so original array stays intact
+      currentQuestions = quizBank[level].map(q => ({ ...q }));
+      currentIndex = 0;
+      currentScore = 0;
+      correctCount = 0;
+      streak = 0;
+      questionAnswered = false;
+
+      const levelNames = {
+        1: "LEVEL 1 • ROOKIE (10 pts/q)",
+        2: "LEVEL 2 • PRO BUILDER (4 pts/q)",
+        3: "LEVEL 3 • BOSS BATTLE (20 pts/q)"
+      };
+      document.getElementById('quizLevelBadge').textContent = levelNames[level];
+      switchMainView('quizActive');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      questionAnswered = false;
+      const total = currentQuestions.length;
+      const q = currentQuestions[currentIndex];
+
+      document.getElementById('quizCounterText').textContent = `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById('quizScoreText').textContent = currentScore;
+      const pct = Math.round(((currentIndex) / total) * 100);
+      document.getElementById('quizProgressBar').style.width = `${Math.max(5, pct)}%`;
+
+      const streakBadge = document.getElementById('quizStreakBadge');
+      if (streak >= 2) {
+        streakBadge.classList.remove('hidden');
+        streakBadge.textContent = `🔥 Streak: ${streak}`;
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+
+      document.getElementById('questionTopicTag').textContent = `🎄 ${q.topic}`;
+      document.getElementById('questionPrompt').textContent = q.prompt;
+
+      // Reset Bilingual Helper Drawer
+      document.getElementById('bilingualDrawer').classList.add('hidden');
+      document.getElementById('helperSimpleEn').textContent = q.simpleEn;
+      document.getElementById('helperSpanish').textContent = q.spanish;
+
+      // Hide Feedback & Next button
+      document.getElementById('feedbackBox').classList.add('hidden');
+      document.getElementById('nextQuestionBtn').classList.add('hidden');
+
+      // Render Options
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'rbx-btn rbx-btn-dark w-full text-left p-4 rounded-2xl flex items-center gap-3 text-sm sm:text-base font-extrabold';
+        btn.id = `optBtn_${idx}`;
+        btn.onclick = () => selectAnswer(idx);
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-slate-900 text-cyan-300 border border-cyan-400/40 flex items-center justify-center font-game font-bold flex-shrink-0">
+            ${letters[idx]}
+          </span>
+          <span class="flex-1">${optText}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function toggleBilingualHelper() {
+      playSound('click');
+      document.getElementById('bilingualDrawer').classList.toggle('hidden');
+    }
+
+    function selectAnswer(selectedIdx) {
+      if (questionAnswered) return;
+      questionAnswered = true;
+
+      const q = currentQuestions[currentIndex];
+      const pointsPerQ = Math.round(100 / currentQuestions.length);
+      const isCorrect = selectedIdx === q.correct;
+
+      // Style all buttons
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`optBtn_${idx}`);
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.className = 'rbx-btn rbx-btn-green w-full text-left p-4 rounded-2xl flex items-center gap-3 text-sm sm:text-base font-extrabold';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'rbx-btn rbx-btn-red w-full text-left p-4 rounded-2xl flex items-center gap-3 text-sm sm:text-base font-extrabold';
+        }
+      });
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      const feedbackIcon = document.getElementById('feedbackIcon');
+      const feedbackTitle = document.getElementById('feedbackTitle');
+      const feedbackExplainEn = document.getElementById('feedbackExplainEn');
+      const feedbackExplainEs = document.getElementById('feedbackExplainEs');
+
+      if (isCorrect) {
+        playSound('correct');
+        currentScore += pointsPerQ;
+        correctCount++;
+        streak++;
+        document.getElementById('quizScoreText').textContent = currentScore;
+
+        feedbackBox.className = 'rounded-2xl p-4 border-2 border-emerald-400 bg-emerald-50 text-emerald-950 space-y-1.5 pop-in';
+        feedbackIcon.textContent = '🌟';
+        feedbackTitle.textContent = `Awesome job, Mati! (+${pointsPerQ} pts)`;
+      } else {
+        playSound('wrong');
+        streak = 0;
+        feedbackBox.className = 'rounded-2xl p-4 border-2 border-red-400 bg-red-50 text-red-950 space-y-1.5 pop-in';
+        feedbackIcon.textContent = '💡';
+        feedbackTitle.textContent = 'Good try! Check the right answer above:';
+      }
+
+      feedbackExplainEn.textContent = q.explainEn;
+      feedbackExplainEs.textContent = `🇪🇸 Comprensión: ${q.explainEs}`;
+      feedbackBox.classList.remove('hidden');
+
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      nextBtn.textContent = currentIndex === currentQuestions.length - 1 ? 'See Holiday Certificate 🏆' : 'Next Question ➔';
+      nextBtn.classList.remove('hidden');
+
+      // Update progress bar to reflect completed question
+      const pct = Math.round(((currentIndex + 1) / currentQuestions.length) * 100);
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+    }
+
+    function nextQuestion() {
+      playSound('click');
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishLevel();
+      }
+    }
+
+    function finishLevel() {
+      playSound('victory');
+      const total = currentQuestions.length;
+      const accuracy = Math.round((correctCount / total) * 100);
+
+      // Save best score
+      if (bestScores[activeLevel] === null || currentScore > bestScores[activeLevel]) {
+        bestScores[activeLevel] = currentScore;
+        document.getElementById(`lobbyScoreL${activeLevel}`).textContent = `Best Score: ${currentScore} / 100 pts ⭐`;
+      }
+
+      let rank = '❄️ Winter Rookie Scout';
+      if (currentScore >= 90) {
+        rank = "🎄 Santa's Grand Master";
+      } else if (currentScore >= 70) {
+        rank = '⭐ Holiday Pro Builder';
+      }
+
+      document.getElementById('certCongratsTitle').textContent =
+        currentScore >= 80 ? `Legendary Run, Mati! 🎉` : `Great Practice, Mati! Keep Going! 💪`;
+      document.getElementById('certScoreBadge').textContent = `Score: ${currentScore} / 100`;
+      document.getElementById('certAccuracyBadge').textContent = `Accuracy: ${accuracy}% (${correctCount}/${total})`;
+      document.getElementById('certRankBadge').textContent = rank;
+
+      switchMainView('certificate');
+      drawCertificateCanvas(activeLevel, currentScore, accuracy, rank);
+    }
+
+    // =========================================================================
+    // 6. HTML5 CANVAS CERTIFICATE GENERATOR (800×500 PX)
+    // =========================================================================
+    function drawCertificateCanvas(level, score, accuracy, rank) {
+      const canvas = document.getElementById('certificateCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 800;
+      const H = 500;
+
+      // Background Navy Gradient
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#091522');
+      grad.addColorStop(0.5, '#0C1D2D');
+      grad.addColorStop(1, '#142E47');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Decorative Pixel Snowflakes on Certificate
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      const snowCoords = [
+        [60, 70, 8], [140, 420, 10], [720, 80, 9], [740, 410, 8],
+        [400, 45, 7], [650, 210, 6], [90, 250, 7], [520, 440, 9]
+      ];
+      snowCoords.forEach(([sx, sy, sz]) => {
+        ctx.fillRect(sx, sy, sz, sz);
+        ctx.fillRect(sx - sz, sy + sz, sz, sz);
+        ctx.fillRect(sx + sz, sy + sz, sz, sz);
+      });
+
+      // Outer Festive Gold & Red Roblox Frame
+      ctx.strokeStyle = '#F1C40F';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(14, 14, W - 28, H - 28);
+
+      ctx.strokeStyle = '#E2231A';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+
+      // Top Holiday Banner Pill
+      ctx.fillStyle = '#E2231A';
+      ctx.beginPath();
+      ctx.roundRect(190, 38, 420, 36, 18);
+      ctx.fill();
+      ctx.strokeStyle = '#F1C40F';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 16px "Nunito", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🎄 R.A.D.A.R. HOLIDAY ACHIEVEMENT AWARD 🎄', W / 2, 62);
+
+      // Main Title
+      ctx.fillStyle = '#00A2FF';
+      ctx.font = 'bold 34px "Fredoka", sans-serif';
+      ctx.fillText('CULTURE & VALUES CHALLENGE', W / 2, 114);
+
+      // Subtitle
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = 'bold 15px "Nunito", sans-serif';
+      ctx.fillText('THIS OFFICIAL ROBLOX CERTIFICATE IS PROUDLY AWARDED TO', W / 2, 146);
+
+      // Student Name
+      ctx.fillStyle = '#F1C40F';
+      ctx.font = 'bold 36px "Fredoka", sans-serif';
+      ctx.fillText('OSVALDO MATÍAS OBREGÓN', W / 2, 194);
+
+      // Underline below Name
+      ctx.strokeStyle = 'rgba(241, 196, 15, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(160, 206);
+      ctx.lineTo(640, 206);
+      ctx.stroke();
+
+      // School & Grade Line
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = 'bold 17px "Nunito", sans-serif';
+      ctx.fillText('3º Euclides • Saint George International School (Panama)', W / 2, 234);
+
+      // Draw R.A.D.A.R. Pixel Avatar on Left Side
+      drawRadarPixelAvatarOnCanvas(ctx, 64, 265, 1.35);
+
+      // Stats Panel Box on Right of Avatar
+      ctx.fillStyle = 'rgba(15, 35, 54, 0.9)';
+      ctx.beginPath();
+      ctx.roundRect(230, 265, 505, 138, 16);
+      ctx.fill();
+      ctx.strokeStyle = '#00A2FF';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const levelTitles = {
+        1: 'Level 1: Winter Rookie Checkpoint',
+        2: 'Level 2: North Pole Pro Builder (25 Qs)',
+        3: "Level 3: Santa's Master Boss Battle"
+      };
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#7DD3FC';
+      ctx.font = 'bold 14px "Nunito", sans-serif';
+      ctx.fillText('COMPLETED MISSION:', 252, 294);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 20px "Fredoka", sans-serif';
+      ctx.fillText(levelTitles[level], 252, 320);
+
+      ctx.fillStyle = '#2ECC71';
+      ctx.font = 'bold 22px "Fredoka", sans-serif';
+      ctx.fillText(`FINAL SCORE: ${score} / 100 PTS  (${accuracy}%)`, 252, 354);
+
+      ctx.fillStyle = '#F1C40F';
+      ctx.font = 'bold 18px "Nunito", sans-serif';
+      ctx.fillText(`RANK: ${rank}`, 252, 384);
+
+      // Footer Date & Coach Signature
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = 'bold 14px "Nunito", sans-serif';
+      ctx.fillText('Issued: December 7, 2026  •  Coach R.A.D.A.R. Academic System', W / 2, 444);
+    }
+
+    function drawRadarPixelAvatarOnCanvas(ctx, ox, oy, scale) {
+      ctx.save();
+      ctx.translate(ox, oy);
+      ctx.scale(scale, scale);
+
+      // Background Box
+      ctx.fillStyle = '#0C1D2D';
+      ctx.strokeStyle = '#00A2FF';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 100, 100, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Hair
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(30, 18, 40, 10);
+      ctx.fillRect(28, 22, 44, 6);
+
+      // Face & Ears
+      ctx.fillStyle = '#E29A6A';
+      ctx.fillRect(28, 28, 44, 26);
+      ctx.fillStyle = '#D08453';
+      ctx.fillRect(25, 34, 4, 8);
+      ctx.fillRect(71, 34, 4, 8);
+
+      // Eyebrows & Eyes
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(35, 33, 9, 2);
+      ctx.fillRect(56, 33, 9, 2);
+      ctx.fillRect(36, 39, 4, 4);
+      ctx.fillRect(58, 39, 4, 4);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(37, 39, 1.5, 1.5);
+      ctx.fillRect(59, 39, 1.5, 1.5);
+
+      // Nose & Smile
+      ctx.fillStyle = '#C37243';
+      ctx.fillRect(48, 45, 4, 2);
+      ctx.fillStyle = '#6E2C1E';
+      ctx.fillRect(44, 50, 12, 2);
+
+      // Glasses
+      ctx.strokeStyle = '#0E141A';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(30, 36, 16, 11);
+      ctx.strokeRect(54, 36, 16, 11);
+      ctx.beginPath();
+      ctx.moveTo(46, 41);
+      ctx.lineTo(54, 41);
+      ctx.stroke();
+
+      // Red Blazer & White Shirt & Tie
+      ctx.fillStyle = '#B71C1C';
+      ctx.fillRect(20, 54, 60, 14);
+      ctx.fillRect(24, 68, 52, 24);
+      ctx.fillStyle = '#8E1414';
+      ctx.fillRect(16, 64, 4, 26);
+      ctx.fillRect(80, 64, 4, 26);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(41, 54, 18, 22);
+
+      ctx.fillStyle = '#581220';
+      ctx.fillRect(47, 57, 6, 26);
+
+      ctx.restore();
+    }
+
+    function downloadCertificate() {
+      playSound('click');
+      const canvas = document.getElementById('certificateCanvas');
+      const link = document.createElement('a');
+      link.download = `RADAR_CultureValues_Level${activeLevel}_Mati.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function shareCertificateResult() {
+      playSound('click');
+      const shareText = `🎄 R.A.D.A.R. Culture & Values Roblox Challenge!\nPlayer: Osvaldo Matías Obregón (3º Euclides)\nLevel ${activeLevel} Score: ${currentScore} / 100 pts! 🏆`;
+      const statusEl = document.getElementById('shareStatusMsg');
+
+      if (navigator.share) {
+        navigator.share({
+          title: 'R.A.D.A.R. Culture & Values Result',
+          text: shareText
+        }).catch(() => {});
+      } else {
+        // Fallback clipboard copy via execCommand
+        const tempInput = document.createElement('textarea');
+        tempInput.value = shareText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          statusEl.textContent = '✅ Result copied to clipboard! Ready to paste on WhatsApp.';
+          statusEl.classList.remove('hidden');
+        } catch (err) {
+          statusEl.textContent = '📸 Download the PNG certificate above to share it!';
+          statusEl.classList.remove('hidden');
+        }
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      initLights();
+      resizeSnowCanvas();
+      createSnowflakes();
+      animateSnow();
+      renderWorld(1);
+    };
+
+    window.addEventListener('resize', () => {
+      initLights();
+      resizeSnowCanvas();
+    });
+  </script>
+</body>
+</html>
